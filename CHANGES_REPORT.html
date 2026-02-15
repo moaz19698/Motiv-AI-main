@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير التغييرات - MotivAI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #fff;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #6366f1;
+        }
+        
+        .header h1 {
+            color: #6366f1;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header .date {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .header .project {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        h2 {
+            color: #6366f1;
+            margin: 30px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 .icon {
+            font-size: 1.2em;
+        }
+        
+        h3 {
+            color: #4f46e5;
+            margin: 20px 0 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border: 1px solid #e5e7eb;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        tr:hover {
+            background: #f3f4f6;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+        }
+        
+        .code-block .comment {
+            color: #6a9955;
+        }
+        
+        .code-block .keyword {
+            color: #569cd6;
+        }
+        
+        .code-block .string {
+            color: #ce9178;
+        }
+        
+        .code-block .type {
+            color: #4ec9b0;
+        }
+        
+        .flow-diagram {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 2px solid #0ea5e9;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .flow-box {
+            background: white;
+            border: 2px solid #6366f1;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 10px auto;
+            max-width: 500px;
+        }
+        
+        .flow-box.logged-out {
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+        
+        .flow-box.logged-in {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+        
+        .flow-box h4 {
+            color: #6366f1;
+            margin-bottom: 10px;
+        }
+        
+        .flow-box.logged-out h4 {
+            color: #f59e0b;
+        }
+        
+        .flow-box.logged-in h4 {
+            color: #10b981;
+        }
+        
+        .flow-arrow {
+            font-size: 2em;
+            color: #6366f1;
+            margin: 10px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 10px 15px;
+            margin: 5px 0;
+            background: #ecfdf5;
+            border-right: 4px solid #10b981;
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checklist .check {
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .file-badge {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85em;
+        }
+        
+        .new-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-right: 5px;
+        }
+        
+        .modified-badge {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-right: 5px;
+        }
+        
+        @media print {
+            body {
+                padding: 20px;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+            
+            table {
+                page-break-inside: avoid;
+            }
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📋 تقرير التغييرات</h1>
+        <div class="project">MotivAI Project</div>
+        <div class="date">التاريخ: 14 فبراير 2026</div>
+    </div>
+
+    <!-- Section 1: New Files -->
+    <div class="section">
+        <h2><span class="icon">🆕</span> الملفات الجديدة التي تم إنشاؤها</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>الملف</th>
+                    <th>الوصف</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="file-badge">src/context/auth-context.tsx</span></td>
+                    <td>سياق المصادقة للتحكم في حالة تسجيل الدخول على مستوى التطبيق</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">src/services/taskService.ts</span></td>
+                    <td>خدمة API للمهام - عمليات CRUD (إنشاء، قراءة، تحديث، حذف)</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">src/services/goalService.ts</span></td>
+                    <td>خدمة API للأهداف - عمليات CRUD (إنشاء، قراءة، تحديث، حذف)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Section 2: Modified Frontend Files -->
+    <div class="section">
+        <h2><span class="icon">📝</span> الملفات المعدلة - Frontend (React)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>الملف</th>
+                    <th>التغييرات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="file-badge">src/App.tsx</span></td>
+                    <td>إضافة AuthProvider لتغليف التطبيق بالكامل</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">src/context/tasks-context.tsx</span></td>
+                    <td>دمج مع Backend API + دعم isLoading, error, fetchTasks</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">src/context/goals-context.tsx</span></td>
+                    <td>دمج مع Backend API + دعم addGoal, updateGoalData, removeGoal, fetchGoals</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">src/pages/Dashboard.tsx</span></td>
+                    <td>إحصائيات حقيقية من البيانات الفعلية بدلاً من القيم الثابتة</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">src/pages/Settings.tsx</span></td>
+                    <td>حفظ الملف الشخصي للخادم + تغيير المظهر مع الحفظ</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">src/pages/Login.tsx</span></td>
+                    <td>دمج مع useAuth context لتحديث حالة المصادقة</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">src/pages/Register.tsx</span></td>
+                    <td>دمج مع useAuth context لتحديث حالة المصادقة</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Section 3: Modified Backend Files -->
+    <div class="section">
+        <h2><span class="icon">⚙️</span> الملفات المعدلة - Backend (Node.js/Express)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>الملف</th>
+                    <th>التغييرات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="file-badge">server/models/Task.js</span></td>
+                    <td>إضافة حقول: time, completionNote، تعديل category ليكون اختياري</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">server/models/Goal.js</span></td>
+                    <td>إضافة: StepSchema للأهداف الفرعية، steps[], startDate, aiSuggestion</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">server/controllers/taskController.js</span></td>
+                    <td>دعم الحقول الجديدة في عمليات الإنشاء والتحديث</td>
+                </tr>
+                <tr>
+                    <td><span class="file-badge">server/controllers/goalController.js</span></td>
+                    <td>دعم steps, startDate, aiSuggestion في جميع العمليات</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Section 4: Auth Context Details -->
+    <div class="section">
+        <h2><span class="icon">🔐</span> تفاصيل Auth Context</h2>
+        <div class="code-block">
+<span class="comment">// الوظائف المتاحة في useAuth():</span>
+
+<span class="keyword">interface</span> <span class="type">AuthContextValue</span> {
+  <span class="keyword">user</span>: User | null;           <span class="comment">// بيانات المستخدم</span>
+  <span class="keyword">token</span>: string | null;        <span class="comment">// رمز المصادقة JWT</span>
+  <span class="keyword">isAuthenticated</span>: boolean;   <span class="comment">// هل مسجل الدخول؟</span>
+  <span class="keyword">isLoading</span>: boolean;          <span class="comment">// جاري التحميل؟</span>
+  <span class="keyword">login</span>(user, token): void;    <span class="comment">// تسجيل الدخول</span>
+  <span class="keyword">logout</span>(): void;              <span class="comment">// تسجيل الخروج</span>
+  <span class="keyword">updateUser</span>(data): void;      <span class="comment">// تحديث البيانات</span>
+}
+        </div>
+    </div>
+
+    <!-- Section 5: Tasks Context Changes -->
+    <div class="section">
+        <h2><span class="icon">📋</span> تغييرات Tasks Context</h2>
+        <div class="code-block">
+<span class="comment">// قبل التعديل:</span>
+addTask(data): <span class="type">void</span>
+updateTask(id, patch): <span class="type">void</span>
+removeTask(id): <span class="type">void</span>
+
+<span class="comment">// بعد التعديل:</span>
+addTask(data): <span class="type">Promise&lt;void&gt;</span>      <span class="comment">// يرسل للخادم</span>
+updateTask(id, patch): <span class="type">Promise&lt;void&gt;</span>
+removeTask(id): <span class="type">Promise&lt;void&gt;</span>
+fetchTasks(): <span class="type">Promise&lt;void&gt;</span>       <span class="comment">// جلب من الخادم</span>
+<span class="keyword">isLoading</span>: <span class="type">boolean</span>              <span class="comment">// جديد</span>
+<span class="keyword">error</span>: <span class="type">string | null</span>           <span class="comment">// جديد</span>
+        </div>
+    </div>
+
+    <!-- Section 6: Goals Context Changes -->
+    <div class="section">
+        <h2><span class="icon">🎯</span> تغييرات Goals Context</h2>
+        <div class="code-block">
+<span class="comment">// الوظائف الجديدة:</span>
+addGoal(goal): <span class="type">Promise&lt;void&gt;</span>
+updateGoalData(id, data): <span class="type">Promise&lt;void&gt;</span>
+removeGoal(id): <span class="type">Promise&lt;void&gt;</span>
+fetchGoals(): <span class="type">Promise&lt;void&gt;</span>
+<span class="keyword">isLoading</span>: <span class="type">boolean</span>
+<span class="keyword">error</span>: <span class="type">string | null</span>
+        </div>
+    </div>
+
+    <!-- Section 7: Dashboard Stats -->
+    <div class="section">
+        <h2><span class="icon">📊</span> Dashboard - الإحصائيات الحقيقية</h2>
+        <div class="code-block">
+<span class="comment">// قبل: قيم ثابتة</span>
+الأهداف المحققة: <span class="string">3/5</span>
+مستوى الإنتاجية: <span class="string">88%</span>
+
+<span class="comment">// بعد: قيم ديناميكية</span>
+الأهداف المحققة: {stats.<span class="keyword">completedGoals</span>}/{stats.<span class="keyword">totalGoals</span>}
+مستوى الإنتاجية: {stats.<span class="keyword">productivity</span>}%  
+<span class="comment">// محسوبة من: (المهام المكتملة / إجمالي المهام) × 100</span>
+        </div>
+    </div>
+
+    <!-- Section 8: Goal Model -->
+    <div class="section">
+        <h2><span class="icon">🗃️</span> Goal Model - الهيكل الجديد</h2>
+        <div class="code-block">
+<span class="comment">// إضافة StepSchema للأهداف الفرعية</span>
+<span class="keyword">const</span> StepSchema = {
+  title: <span class="type">String</span>,
+  description: <span class="type">String</span>,
+  dueDate: <span class="type">Date</span>,
+  time: <span class="type">String</span>,
+  estimatedTime: <span class="type">String</span>,
+  completed: <span class="type">Boolean</span>
+}
+
+<span class="comment">// الحقول الجديدة في Goal</span>
+startDate: <span class="type">Date</span>
+steps: [<span class="type">StepSchema</span>]
+aiSuggestion: <span class="type">String</span>
+        </div>
+    </div>
+
+    <!-- Section 9: Task Model -->
+    <div class="section">
+        <h2><span class="icon">📝</span> Task Model - الحقول الجديدة</h2>
+        <div class="code-block">
+<span class="comment">// الحقول الجديدة</span>
+time: <span class="type">String</span>              <span class="comment">// وقت المهمة (HH:MM)</span>
+completionNote: <span class="type">String</span>    <span class="comment">// ملاحظة عند الإكمال</span>
+
+<span class="comment">// تعديل</span>
+category: { default: <span class="string">'عامة'</span> }  <span class="comment">// أصبح اختياري</span>
+        </div>
+    </div>
+
+    <!-- Section 10: Flow Diagram -->
+    <div class="section">
+        <h2><span class="icon">🔄</span> كيفية العمل</h2>
+        <div class="flow-diagram">
+            <div class="flow-box logged-out">
+                <h4>⚠️ غير مسجل الدخول</h4>
+                <ul style="text-align: right; list-style: none; padding: 0;">
+                    <li>• يظهر زر "تسجيل الدخول" و "إنشاء حساب"</li>
+                    <li>• البيانات تُحفظ في localStorage</li>
+                    <li>• يعمل بشكل كامل بدون خادم</li>
+                </ul>
+            </div>
+            
+            <div class="flow-arrow">⬇️</div>
+            <div style="background: #6366f1; color: white; padding: 10px 20px; border-radius: 20px; display: inline-block;">
+                تسجيل الدخول
+            </div>
+            <div class="flow-arrow">⬇️</div>
+            
+            <div class="flow-box logged-in">
+                <h4>✅ مسجل الدخول</h4>
+                <ul style="text-align: right; list-style: none; padding: 0;">
+                    <li>• يظهر زر "تسجيل الخروج"</li>
+                    <li>• البيانات تُجلب من الخادم (Backend API)</li>
+                    <li>• المزامنة تلقائية عند إضافة/تعديل/حذف</li>
+                    <li>• الإحصائيات حقيقية من قاعدة البيانات</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 11: Completed Features -->
+    <div class="section">
+        <h2><span class="icon">✅</span> الميزات المكتملة</h2>
+        <ul class="checklist">
+            <li><span class="check">✓</span> <strong>تسجيل الدخول/الخروج</strong> - يظهر الزر المناسب حسب حالة المستخدم</li>
+            <li><span class="check">✓</span> <strong>Dashboard بإحصائيات حقيقية</strong> - من بيانات المهام والأهداف الفعلية</li>
+            <li><span class="check">✓</span> <strong>المهام متصلة بالخادم</strong> - CRUD كامل مع Backend API</li>
+            <li><span class="check">✓</span> <strong>الأهداف مع الخطوات الفرعية</strong> - كل هدف يمكن أن يحتوي على خطوات متعددة</li>
+            <li><span class="check">✓</span> <strong>الإعدادات تحفظ البيانات</strong> - الملف الشخصي + المظهر</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>تم إنشاء هذا التقرير تلقائياً</p>
+        <p style="color: #6366f1; font-weight: bold;">MotivAI - نظام إدارة المهام والأهداف</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">
+            💡 لحفظ كـ PDF: اضغط <strong>Ctrl+P</strong> ثم اختر "Save as PDF"
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* أنماط المساعد الذكي */
+
+.bg-gradient-ai {
+  background: var(--gradient-ai);
+  box-shadow: var(--assistant-glow);
+}
+
+.rtl {
+  direction: rtl;
+}
+
+/* أنماط الرسوم البيانية الدائرية */
+.circle-progress {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* تأثيرات الحركة */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}

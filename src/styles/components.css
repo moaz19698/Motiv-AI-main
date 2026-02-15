@@ -1,0 +1,19 @@
+/* Component-specific styles */
+
+/* Progress bar widths */
+.mood-progress {
+  width: var(--mood-percentage);
+}
+
+.energy-progress {
+  width: var(--energy-percentage);
+}
+
+.productivity-progress {
+  width: var(--productivity-percentage);
+}
+
+/* Register page styles */
+.register-background {
+  background-image: var(--register-bg-image);
+}
