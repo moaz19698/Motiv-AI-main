@@ -39,7 +39,7 @@ const Dashboard = () => {
     }
   }, [isAuthenticated, fetchTasks, fetchGoals]);
 
-  // ✅ مهام اليوم الحقيقي
+  // ✅ Today's tasks
   const todayTasks = getTodayTasks();
 
   // Calculate real stats

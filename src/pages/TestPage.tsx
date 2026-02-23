@@ -6,9 +6,11 @@ import { CheckCircle, XCircle, AlertCircle, Database, MousePointer, Brain } from
 import { runAllTests, testApiConnection, testButtonFunctionality, testDatabaseOperations } from '@/utils/testUtils';
 import { useToast } from '@/components/ui/use-toast';
 import { useAIAssistantStore } from '@/services/aiAssistantService';
+import { useLanguage } from '@/i18n';
 
 const TestPage = () => {
   const { toast } = useToast();
+  const { t, dir, isRTL } = useLanguage();
   const [testResults, setTestResults] = useState<{ success: boolean; results: Record<string, boolean> } | null>(null);
   const [apiConnectionStatus, setApiConnectionStatus] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -21,17 +23,17 @@ const TestPage = () => {
       setTestResults(results);
       
       toast({
-        title: results.success ? 'نجاح الاختبارات' : 'فشل بعض الاختبارات',
+        title: results.success ? t('test.toasts.testsSuccessTitle') : t('test.toasts.testsFailureTitle'),
         description: results.success 
-          ? 'تم اجتياز جميع الاختبارات بنجاح!' 
-          : 'فشلت بعض الاختبارات. يرجى مراجعة النتائج.',
+          ? t('test.toasts.testsSuccessDesc')
+          : t('test.toasts.testsFailureDesc'),
         variant: results.success ? 'default' : 'destructive',
       });
     } catch (error) {
-      console.error('خطأ أثناء تشغيل الاختبارات:', error);
+      console.error(t('test.errors.runTests'), error);
       toast({
-        title: 'خطأ',
-        description: 'حدث خطأ أثناء تشغيل الاختبارات.',
+        title: t('test.toasts.errorTitle'),
+        description: t('test.toasts.errorRunningTestsDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -46,17 +48,17 @@ const TestPage = () => {
       setApiConnectionStatus(isConnected);
       
       toast({
-        title: isConnected ? 'نجاح الاتصال' : 'فشل الاتصال',
+        title: isConnected ? t('test.toasts.apiSuccessTitle') : t('test.toasts.apiFailureTitle'),
         description: isConnected 
-          ? 'تم الاتصال بخادم API بنجاح!' 
-          : 'فشل الاتصال بخادم API. يرجى التحقق من إعدادات الاتصال.',
+          ? t('test.toasts.apiSuccessDesc')
+          : t('test.toasts.apiFailureDesc'),
         variant: isConnected ? 'default' : 'destructive',
       });
     } catch (error) {
-      console.error('خطأ أثناء اختبار اتصال API:', error);
+      console.error(t('test.errors.testApi'), error);
       toast({
-        title: 'خطأ',
-        description: 'حدث خطأ أثناء اختبار اتصال API.',
+        title: t('test.toasts.errorTitle'),
+        description: t('test.toasts.errorTestingApiDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -66,20 +68,20 @@ const TestPage = () => {
 
   const handleTestAIAssistant = () => {
     toast({
-      title: 'تم تفعيل المساعد الذكي',
-      description: 'يمكنك الآن استخدام المساعد الذكي من خلال الزر الموجود في أسفل الشاشة',
+      title: t('test.toasts.aiActivatedTitle'),
+      description: t('test.toasts.aiActivatedDesc'),
     });
   };
 
   return (
-    <div className="container mx-auto py-8 rtl">
-      <h1 className="text-3xl font-bold mb-6">صفحة اختبار التطبيق</h1>
+    <div className={`container mx-auto py-8 ${isRTL ? 'rtl' : 'ltr'}`} dir={dir}>
+      <h1 className="text-3xl font-bold mb-6">{t('test.pageTitle')}</h1>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         <Card>
           <CardHeader>
-            <CardTitle>اختبارات الوظائف الأساسية</CardTitle>
-            <CardDescription>اختبار وظائف المصادقة والوظائف الأساسية</CardDescription>
+            <CardTitle>{t('test.cards.basicTests.title')}</CardTitle>
+            <CardDescription>{t('test.cards.basicTests.description')}</CardDescription>
           </CardHeader>
           <CardContent>
             {testResults && (
@@ -93,15 +95,14 @@ const TestPage = () => {
                         <XCircle className="h-5 w-5 text-destructive" />
                       )}
                       <span className="font-medium">
-                        {testName === 'login' && 'اختبار تسجيل الدخول'}
-                        {testName === 'logout' && 'اختبار تسجيل الخروج'}
-                        {/* تم إزالة اختبار الإشعارات */}
-                        {testName === 'buttons' && 'اختبار وظائف الأزرار'}
-                        {testName === 'database' && 'اختبار قاعدة البيانات'}
+                        {testName === 'login' && t('test.tests.login')}
+                        {testName === 'logout' && t('test.tests.logout')}
+                        {testName === 'buttons' && t('test.tests.buttons')}
+                        {testName === 'database' && t('test.tests.database')}
                       </span>
                     </div>
                     <span className={result ? 'text-success' : 'text-destructive'}>
-                      {result ? 'نجاح' : 'فشل'}
+                      {result ? t('test.status.success') : t('test.status.failure')}
                     </span>
                   </div>
                 ))}
@@ -110,15 +111,15 @@ const TestPage = () => {
           </CardContent>
           <CardFooter>
             <Button onClick={handleRunTests} disabled={isLoading} className="w-full">
-              {isLoading ? 'جاري التشغيل...' : 'تشغيل الاختبارات'}
+              {isLoading ? t('test.actions.running') : t('test.actions.runTests')}
             </Button>
           </CardFooter>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>اختبار اتصال API</CardTitle>
-            <CardDescription>التحقق من الاتصال بخادم API</CardDescription>
+            <CardTitle>{t('test.cards.api.title')}</CardTitle>
+            <CardDescription>{t('test.cards.api.description')}</CardDescription>
           </CardHeader>
           <CardContent>
             {apiConnectionStatus !== null && (
@@ -130,20 +131,20 @@ const TestPage = () => {
                     <AlertCircle className="h-5 w-5" />
                   )}
                   <AlertTitle>
-                    {apiConnectionStatus ? 'تم الاتصال بنجاح' : 'فشل الاتصال'}
+                    {apiConnectionStatus ? t('test.apiStatus.connectedTitle') : t('test.apiStatus.failedTitle')}
                   </AlertTitle>
                 </div>
                 <AlertDescription>
                   {apiConnectionStatus
-                    ? 'تم الاتصال بخادم API بنجاح. يمكنك الآن استخدام وظائف التطبيق.'
-                    : 'فشل الاتصال بخادم API. يرجى التحقق من إعدادات الاتصال أو المحاولة مرة أخرى لاحقًا.'}
+                    ? t('test.apiStatus.connectedDesc')
+                    : t('test.apiStatus.failedDesc')}
                 </AlertDescription>
               </Alert>
             )}
           </CardContent>
           <CardFooter>
             <Button onClick={handleTestApiConnection} disabled={isLoading} className="w-full">
-              {isLoading ? 'جاري الاختبار...' : 'اختبار الاتصال'}
+              {isLoading ? t('test.actions.testing') : t('test.actions.testConnection')}
             </Button>
           </CardFooter>
         </Card>
@@ -152,8 +153,8 @@ const TestPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         <Card>
           <CardHeader>
-            <CardTitle>اختبار المساعد الذكي</CardTitle>
-            <CardDescription>اختبار وظائف المساعد الذكي</CardDescription>
+            <CardTitle>{t('test.cards.ai.title')}</CardTitle>
+            <CardDescription>{t('test.cards.ai.description')}</CardDescription>
           </CardHeader>
           <CardContent className="flex items-center justify-center py-6">
             <div className="text-center">
@@ -161,15 +162,15 @@ const TestPage = () => {
                 <Brain className="h-12 w-12 text-primary" />
               </div>
               <div className="space-y-2 mb-4">
-                <p><strong>عدد الرسائل:</strong> {messages.length}</p>
-                <p><strong>تحليل الإنتاجية:</strong> {productivityAnalysis ? 'متاح' : 'غير متاح'}</p>
-                <p><strong>تحليل المزاج:</strong> {moodAnalysis ? 'متاح' : 'غير متاح'}</p>
-                <p><strong>تحليل الأهداف:</strong> {goalBreakdowns.length} هدف</p>
+                <p><strong>{t('test.aiStats.messages')}:</strong> {messages.length}</p>
+                <p><strong>{t('test.aiStats.productivity')}:</strong> {productivityAnalysis ? t('test.aiStats.available') : t('test.aiStats.notAvailable')}</p>
+                <p><strong>{t('test.aiStats.mood')}:</strong> {moodAnalysis ? t('test.aiStats.available') : t('test.aiStats.notAvailable')}</p>
+                <p><strong>{t('test.aiStats.goals')}:</strong> {t('test.aiStats.goalsCount', { count: goalBreakdowns.length })}</p>
               </div>
               <Button 
                 onClick={handleTestAIAssistant}
                 className="w-full">
-                تفعيل المساعد الذكي
+                {t('test.actions.activateAi')}
               </Button>
             </div>
           </CardContent>
@@ -177,8 +178,8 @@ const TestPage = () => {
         
         <Card>
           <CardHeader>
-            <CardTitle>اختبار وظائف الأزرار</CardTitle>
-            <CardDescription>اختبار تفاعل الأزرار في التطبيق</CardDescription>
+            <CardTitle>{t('test.cards.buttons.title')}</CardTitle>
+            <CardDescription>{t('test.cards.buttons.description')}</CardDescription>
           </CardHeader>
           <CardContent className="flex items-center justify-center py-6">
             <div className="text-center">
@@ -189,16 +190,16 @@ const TestPage = () => {
                 onClick={() => {
                   const result = testButtonFunctionality();
                   toast({
-                    title: result ? 'نجاح الاختبار' : 'فشل الاختبار',
+                    title: result ? t('test.toasts.testSuccessTitle') : t('test.toasts.testFailureTitle'),
                     description: result 
-                      ? 'تم اختبار وظائف الأزرار بنجاح!' 
-                      : 'فشل اختبار وظائف الأزرار.',
+                      ? t('test.toasts.buttonsSuccessDesc')
+                      : t('test.toasts.buttonsFailureDesc'),
                     variant: result ? 'default' : 'destructive',
                   });
                 }}
                 className="w-full"
               >
-                اختبار وظائف الأزرار
+                {t('test.actions.testButtons')}
               </Button>
             </div>
           </CardContent>
@@ -206,8 +207,8 @@ const TestPage = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle>اختبار قاعدة البيانات</CardTitle>
-            <CardDescription>اختبار عمليات قاعدة البيانات</CardDescription>
+            <CardTitle>{t('test.cards.database.title')}</CardTitle>
+            <CardDescription>{t('test.cards.database.description')}</CardDescription>
           </CardHeader>
           <CardContent className="flex items-center justify-center py-6">
             <div className="text-center">
@@ -218,16 +219,16 @@ const TestPage = () => {
                 onClick={() => {
                   const result = testDatabaseOperations();
                   toast({
-                    title: result ? 'نجاح الاختبار' : 'فشل الاختبار',
+                    title: result ? t('test.toasts.testSuccessTitle') : t('test.toasts.testFailureTitle'),
                     description: result 
-                      ? 'تم اختبار عمليات قاعدة البيانات بنجاح!' 
-                      : 'فشل اختبار عمليات قاعدة البيانات.',
+                      ? t('test.toasts.databaseSuccessDesc')
+                      : t('test.toasts.databaseFailureDesc'),
                     variant: result ? 'default' : 'destructive',
                   });
                 }}
                 className="w-full"
               >
-                اختبار قاعدة البيانات
+                {t('test.actions.testDatabase')}
               </Button>
             </div>
           </CardContent>
@@ -236,31 +237,29 @@ const TestPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>حالة التطبيق</CardTitle>
-          <CardDescription>ملخص حالة التطبيق والاختبارات</CardDescription>
+          <CardTitle>{t('test.cards.appStatus.title')}</CardTitle>
+          <CardDescription>{t('test.cards.appStatus.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             <div className="p-4 border rounded-md">
-              <h3 className="text-lg font-medium mb-2">المصادقة</h3>
+              <h3 className="text-lg font-medium mb-2">{t('test.appStatus.auth.title')}</h3>
               <p className="text-muted-foreground">
-                تم ربط صفحات تسجيل الدخول والتسجيل بخدمات المصادقة. يمكن للمستخدمين إنشاء حسابات جديدة وتسجيل الدخول.
+                {t('test.appStatus.auth.description')}
               </p>
             </div>
             
-            {/* تم إزالة قسم الإشعارات */}
-            
             <div className="p-4 border rounded-md">
-              <h3 className="text-lg font-medium mb-2">التوافق مع الأجهزة المحمولة</h3>
+              <h3 className="text-lg font-medium mb-2">{t('test.appStatus.mobile.title')}</h3>
               <p className="text-muted-foreground">
-                تم تحسين واجهة المستخدم لتكون متوافقة مع الأجهزة المحمولة. يمكن للمستخدمين الوصول إلى التطبيق من أي جهاز.
+                {t('test.appStatus.mobile.description')}
               </p>
             </div>
 
             <div className="p-4 border rounded-md">
-              <h3 className="text-lg font-medium mb-2">وظائف الأزرار وقاعدة البيانات</h3>
+              <h3 className="text-lg font-medium mb-2">{t('test.appStatus.buttonsDb.title')}</h3>
               <p className="text-muted-foreground">
-                تم اختبار وظائف الأزرار وعمليات قاعدة البيانات للتأكد من عملها بشكل صحيح. يمكن للمستخدمين التفاعل مع التطبيق بسلاسة.
+                {t('test.appStatus.buttonsDb.description')}
               </p>
             </div>
           </div>

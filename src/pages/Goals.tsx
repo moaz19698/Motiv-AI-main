@@ -35,6 +35,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { calcGoalProgress, Goal, Step, useGoals } from "@/context/goals-context";
+import { useLanguage } from "@/i18n";
 
 
 type Filter = "all" | "active" | "completed";
@@ -56,6 +57,10 @@ const isDateWithin = (date: string, start: string, end: string) => {
 };
 
 const Goals = () => {
+  const { t, dir, isRTL, language } = useLanguage();
+  const locale = language === "ar" ? "ar-SA" : language === "fr" ? "fr-FR" : "en-US";
+  const formatDate = (isoDate: string) => new Date(isoDate).toLocaleDateString(locale);
+
   const [filter, setFilter] = useState<Filter>("all");
 
   // =========================
@@ -63,7 +68,7 @@ const Goals = () => {
   // =========================
   const { goals, setGoals } = useGoals();
 
-  // تحديث progress تلقائيًا لما steps تتغير
+  // Recalculate progress whenever steps change
   const computedGoals = useMemo(() => {
     return goals.map((g) => ({
       ...g,
@@ -154,8 +159,8 @@ const Goals = () => {
                 description: goalDescription.trim(),
                 startDate: goalStart,
                 endDate: goalEnd,
-                // لو فيه خطوات خارج المدى بعد تعديل التواريخ، هنسيبها زي ما هي،
-                // لكن إضافة/تعديل الخطوة نفسها هتتقيّد بالمدى.
+                // If some steps end up outside the date range after editing,
+                // keep them as-is; but adding/editing steps should be constrained by the range.
               }
             : g
         )
@@ -165,7 +170,7 @@ const Goals = () => {
   };
 
   // =========================
-  // ✅ Step Dialog State (Add/Edit) — نفس ستايل Tasks
+  // ✅ Step Dialog State (Add/Edit) — same style as Tasks
   // =========================
   const [isStepDialogOpen, setIsStepDialogOpen] = useState(false);
   const [stepMode, setStepMode] = useState<"add" | "edit">("add");
@@ -196,7 +201,7 @@ const Goals = () => {
     setStepMode("add");
     setStepGoalId(goal.id);
     resetStepForm();
-    // افتراضي تاريخ داخل المدى
+    // Default date within the goal range
     setStepDate(clamp(todayISO() as any, goal.startDate as any, goal.endDate as any) as any);
     setStepTime("10:00");
     setIsStepDialogOpen(true);
@@ -339,28 +344,28 @@ const Goals = () => {
   // ✅ UI
   // =========================
   return (
-    <div className="min-h-screen bg-background p-3 sm:p-6 rtl">
+    <div className={`min-h-screen bg-background p-3 sm:p-6 ${isRTL ? "rtl" : "ltr"}`} dir={dir}>
       <div className="max-w-7xl mx-auto space-y-3 sm:space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
           <div>
             <h1 className="text-xl sm:text-3xl font-bold text-foreground mb-3">
-              إدارة الأهداف الذكية
+              {t("goals.headerTitle")}
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground">
-              كل هدف Roadmap بخطوات واضحة + تواريخ محددة
+              {t("goals.headerSubtitle")}
             </p>
           </div>
 
           <div className="flex gap-2">
             <Select value={filter} onValueChange={(v) => setFilter(v as Filter)}>
               <SelectTrigger className="w-[160px] h-10">
-                <SelectValue placeholder="تصفية" />
+                <SelectValue placeholder={t("common.filter")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">جميع الأهداف</SelectItem>
-                <SelectItem value="active">نشطة</SelectItem>
-                <SelectItem value="completed">مكتملة</SelectItem>
+                <SelectItem value="all">{t("goals.filters.all")}</SelectItem>
+                <SelectItem value="active">{t("goals.filters.active")}</SelectItem>
+                <SelectItem value="completed">{t("goals.filters.completed")}</SelectItem>
               </SelectContent>
             </Select>
 
@@ -369,8 +374,8 @@ const Goals = () => {
               className="bg-gradient-ai hover:opacity-90 h-10"
               onClick={openAddGoal}
             >
-              <Plus className="w-4 h-4 ml-2" />
-              هدف جديد
+              <Plus className={`w-4 h-4 ${isRTL ? "ml-2" : "mr-2"}`} />
+              {t("goals.addGoal")}
             </Button>
           </div>
         </div>
@@ -382,7 +387,7 @@ const Goals = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs sm:text-sm text-muted-foreground">
-                    إجمالي الأهداف
+                    {t("goals.stats.total")}
                   </p>
                   <p className="text-xl sm:text-2xl font-bold">{stats.total}</p>
                 </div>
@@ -396,7 +401,7 @@ const Goals = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs sm:text-sm text-muted-foreground">
-                    أهداف نشطة
+                    {t("goals.stats.active")}
                   </p>
                   <p className="text-xl sm:text-2xl font-bold">{stats.active}</p>
                 </div>
@@ -410,7 +415,7 @@ const Goals = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs sm:text-sm text-muted-foreground">
-                    مكتملة
+                    {t("goals.stats.completed")}
                   </p>
                   <p className="text-xl sm:text-2xl font-bold">
                     {stats.completed}
@@ -429,10 +434,10 @@ const Goals = () => {
           <div className="flex justify-end">
             <TabsList className="grid w-fit grid-cols-2 h-9">
               <TabsTrigger value="list" className="px-4 text-sm">
-                عرض قائمة
+                {t("goals.views.list")}
               </TabsTrigger>
               <TabsTrigger value="kanban" className="px-4 text-sm">
-                عرض لوحة
+                {t("goals.views.board")}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -442,41 +447,41 @@ const Goals = () => {
             {filteredGoals.length === 0 ? (
               <Card className="p-10 text-center">
                 <AlertCircle className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-                <p className="text-muted-foreground">لا توجد أهداف مطابقة للتصفية.</p>
+                <p className="text-muted-foreground">{t("goals.empty.filtered")}</p>
               </Card>
             ) : (
               filteredGoals.map((goal) => (
                 <Card key={goal.id} className="hover:shadow-medium transition-all">
                   <CardContent className="p-4 sm:p-6 space-y-4">
-                    {/* Header — زر تعديل الهدف ناحية الشمال */}
+                    {/* Header — edit goal button on the left */}
                     <div className="flex flex-col sm:flex-row-reverse items-start justify-between gap-3">
-                      {/* محتوى الهدف ناحية اليمين */}
+                      {/* Goal content on the right */}
                       <div className="flex-1 w-full">
                         <h3 className="text-lg sm:text-xl font-semibold text-right">
                           {goal.title}
                         </h3>
 
-                        {/* وصف الهدف TextArea */}
+                        {/* Goal description */}
                         <p className="text-muted-foreground mt-2 whitespace-pre-wrap">
                           {goal.description}
                         </p>
 
-                        {/* تاريخ البداية/النهاية تحت الوصف */}
+                        {/* Start/end dates under the description */}
                         <div className="flex flex-wrap items-center gap-2 mt-3 justify-end">
                           <Badge variant="outline" className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
-                            بداية:{" "}
-                            {new Date(goal.startDate).toLocaleDateString("ar-SA")}
+                            {t("goals.dates.start")}:{" "}
+                            {formatDate(goal.startDate)}
                           </Badge>
                           <Badge variant="outline" className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
-                            نهاية:{" "}
-                            {new Date(goal.endDate).toLocaleDateString("ar-SA")}
+                            {t("goals.dates.end")}:{" "}
+                            {formatDate(goal.endDate)}
                           </Badge>
                         </div>
                       </div>
 
-                      {/* أزرار التحكم (يسار بصرياً) */}
+                      {/* Action buttons (visually left) */}
                       <div className="flex items-center gap-2 shrink-0">
                         <Button
                           type="button"
@@ -485,7 +490,7 @@ const Goals = () => {
                           className="gap-2"
                           onClick={() => openDeleteGoal(goal)}
                         >
-                          حذف
+                          {t("common.delete")}
                         </Button>
                         <Button
                           type="button"
@@ -495,7 +500,7 @@ const Goals = () => {
                           onClick={() => openEditGoal(goal)}
                         >
                           <Pencil className="w-4 h-4" />
-                          تعديل
+                          {t("common.edit")}
                         </Button>
                       </div>
                     </div>
@@ -503,7 +508,7 @@ const Goals = () => {
                     {/* Progress */}
                     <div className="space-y-2">
                       <div className="flex justify-between items-center">
-                        <span className="text-sm font-medium">التقدم</span>
+                        <span className="text-sm font-medium">{t("goals.progress")}</span>
                         <span className="text-sm font-medium">{goal.progress}%</span>
                       </div>
                       <Progress value={goal.progress} className="h-3" />
@@ -511,15 +516,15 @@ const Goals = () => {
 
                     {/* Steps Header */}
                     <div className="flex items-center justify-between">
-                      <h4 className="font-medium">الخطوات</h4>
+                      <h4 className="font-medium">{t("goals.steps")}</h4>
                       <Button
                         type="button"
                         variant="outline"
                         size="sm"
                         onClick={() => openAddStep(goal)}
                       >
-                        <Plus className="w-4 h-4 ml-2" />
-                        إضافة خطوة
+                        <Plus className={`w-4 h-4 ${isRTL ? "ml-2" : "mr-2"}`} />
+                        {t("goals.addStep")}
                       </Button>
                     </div>
 
@@ -527,7 +532,7 @@ const Goals = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3" dir="rtl">
                       {goal.steps.length === 0 ? (
                         <div className="text-sm text-muted-foreground">
-                          لا توجد خطوات بعد — ابدأ بإضافة خطوة ✅
+                          {t("goals.stepsEmpty")}
                         </div>
                       ) : (
                         goal.steps.map((step) => (
@@ -539,9 +544,9 @@ const Goals = () => {
                                 : "bg-card hover:bg-accent/50"
                             }`}
                           >
-                            {/* ✅ المطلوب: check يمين + قلم شمال */}
+                            {/* Desired layout: check on the right, pencil on the left */}
                             <div className="flex flex-row-reverse items-start justify-between gap-3">
-                              {/* check (يمين بصرياً) */}
+                              {/* check (visually right) */}
                               <button
                                 type="button"
                                 onClick={() => toggleStepComplete(goal.id, step.id)}
@@ -577,7 +582,7 @@ const Goals = () => {
                                 <div className="flex flex-wrap items-center gap-2 mt-2">
                                   <span className="text-xs text-muted-foreground flex items-center gap-1">
                                     <Calendar className="w-3 h-3" />
-                                    {new Date(step.dueDate).toLocaleDateString("ar-SA")}
+                                    {formatDate(step.dueDate)}
                                   </span>
                                   <span className="text-xs text-muted-foreground flex items-center gap-1">
                                     <Clock className="w-3 h-3" />
@@ -589,14 +594,14 @@ const Goals = () => {
                                 </div>
                               </div>
 
-                              {/* pencil (شمال بصرياً) */}
+                              {/* pencil (visually left) */}
                               <Button
                                 type="button"
                                 variant="ghost"
                                 size="icon"
                                 className="shrink-0"
                                 onClick={() => openEditStep(goal, step)}
-                                title="تعديل"
+                                title={t("common.edit")}
                               >
                                 <Pencil className="w-4 h-4" />
                               </Button>
@@ -611,7 +616,7 @@ const Goals = () => {
                       <div className="bg-gradient-ai/10 rounded-lg p-3 border border-primary/20">
                         <div className="flex items-center gap-2">
                           <Brain className="w-4 h-4 text-primary" />
-                          <span className="text-sm font-medium">اقتراح ذكي:</span>
+                          <span className="text-sm font-medium">{t("goals.aiSuggestionLabel")}:</span>
                         </div>
                         <p className="text-sm text-muted-foreground mt-1">
                           {goal.aiSuggestion}
@@ -630,7 +635,7 @@ const Goals = () => {
               {/* Planning */}
               <div className="space-y-4">
                 <h3 className="font-semibold text-center p-4 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg">
-                  التخطيط ({filteredGoals.filter((g) => g.progress < 30).length})
+                  {t("goals.kanban.planning")} ({filteredGoals.filter((g) => g.progress < 30).length})
                 </h3>
                 {filteredGoals
                   .filter((g) => g.progress < 30)
@@ -640,7 +645,7 @@ const Goals = () => {
                         <h4 className="font-medium">{g.title}</h4>
                         <Progress value={g.progress} className="h-2" />
                         <p className="text-xs text-muted-foreground">
-                          {g.progress}% — {new Date(g.endDate).toLocaleDateString("ar-SA")}
+                          {g.progress}% — {formatDate(g.endDate)}
                         </p>
                       </CardContent>
                     </Card>
@@ -650,7 +655,7 @@ const Goals = () => {
               {/* In Progress */}
               <div className="space-y-4">
                 <h3 className="font-semibold text-center p-4 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-lg">
-                  قيد التنفيذ ({filteredGoals.filter((g) => g.progress >= 30 && g.progress < 80).length})
+                  {t("goals.kanban.inProgress")} ({filteredGoals.filter((g) => g.progress >= 30 && g.progress < 80).length})
                 </h3>
                 {filteredGoals
                   .filter((g) => g.progress >= 30 && g.progress < 80)
@@ -660,7 +665,7 @@ const Goals = () => {
                         <h4 className="font-medium">{g.title}</h4>
                         <Progress value={g.progress} className="h-2" />
                         <p className="text-xs text-muted-foreground">
-                          {g.progress}% — {new Date(g.endDate).toLocaleDateString("ar-SA")}
+                          {g.progress}% — {formatDate(g.endDate)}
                         </p>
                       </CardContent>
                     </Card>
@@ -670,7 +675,7 @@ const Goals = () => {
               {/* Completed */}
               <div className="space-y-4">
                 <h3 className="font-semibold text-center p-4 bg-gradient-to-r from-green-500/20 to-cyan-500/20 rounded-lg">
-                  مكتملة ({filteredGoals.filter((g) => g.progress === 100).length})
+                  {t("goals.kanban.completed")} ({filteredGoals.filter((g) => g.progress === 100).length})
                 </h3>
                 {filteredGoals
                   .filter((g) => g.progress === 100)
@@ -680,7 +685,7 @@ const Goals = () => {
                         <h4 className="font-medium">{g.title}</h4>
                         <Progress value={g.progress} className="h-2" />
                         <p className="text-xs text-muted-foreground">
-                          {g.progress}% — {new Date(g.endDate).toLocaleDateString("ar-SA")}
+                          {g.progress}% — {formatDate(g.endDate)}
                         </p>
                       </CardContent>
                     </Card>
@@ -697,34 +702,34 @@ const Goals = () => {
       <Dialog open={isGoalDialogOpen} onOpenChange={setIsGoalDialogOpen}>
         <DialogContent className="sm:max-w-lg rtl">
           <DialogHeader>
-            <DialogTitle>{goalMode === "add" ? "إضافة هدف جديد" : "تعديل الهدف"}</DialogTitle>
+            <DialogTitle>{goalMode === "add" ? t("goals.newGoal") : t("goals.editGoal")}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="goalTitle">اسم الهدف</Label>
+              <Label htmlFor="goalTitle">{t("goals.goalName")}</Label>
               <Input
                 id="goalTitle"
                 value={goalTitle}
                 onChange={(e) => setGoalTitle(e.target.value)}
-                placeholder="اكتب اسم الهدف"
+                placeholder={t("goals.goalNamePlaceholder")}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="goalDesc">وصف الهدف</Label>
+              <Label htmlFor="goalDesc">{t("goals.description")}</Label>
               <textarea
                 id="goalDesc"
                 value={goalDescription}
                 onChange={(e) => setGoalDescription(e.target.value)}
                 className="w-full min-h-[110px] rounded-md border bg-background px-3 py-2 text-sm"
-                placeholder="اكتب وصف الهدف"
+                placeholder={t("goals.descriptionPlaceholder")}
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label htmlFor="goalStart">تاريخ البداية</Label>
+                <Label htmlFor="goalStart">{t("goals.startDate")}</Label>
                 <Input
                   id="goalStart"
                   type="date"
@@ -732,14 +737,14 @@ const Goals = () => {
                   onChange={(e) => {
                     const v = e.target.value;
                     setGoalStart(v);
-                    // لو البداية اتغيرت وبقت بعد النهاية، خلّي النهاية تساوي البداية
+                    // If start date becomes after end date, align end date with start date
                     if (goalEnd && v > goalEnd) setGoalEnd(v);
                   }}
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="goalEnd">تاريخ النهاية</Label>
+                <Label htmlFor="goalEnd">{t("goals.endDate")}</Label>
                 <Input
                   id="goalEnd"
                   type="date"
@@ -752,17 +757,17 @@ const Goals = () => {
 
             {!goalValid && (goalTitle || goalStart || goalEnd) ? (
               <p className="text-xs text-destructive">
-                تأكد من كتابة اسم الهدف وأن تاريخ البداية ≤ تاريخ النهاية.
+                {t("goals.validation.invalidGoalDates")}
               </p>
             ) : null}
           </div>
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={closeGoalDialog}>
-              إلغاء
+              {t("common.cancel")}
             </Button>
             <Button type="button" onClick={saveGoal} disabled={!goalValid}>
-              {goalMode === "add" ? "إضافة" : "حفظ"}
+              {goalMode === "add" ? t("common.add") : t("common.save")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -774,34 +779,34 @@ const Goals = () => {
       <Dialog open={isStepDialogOpen} onOpenChange={setIsStepDialogOpen}>
         <DialogContent className="sm:max-w-lg rtl">
           <DialogHeader>
-            <DialogTitle>{stepMode === "add" ? "إضافة خطوة جديدة" : "تعديل الخطوة"}</DialogTitle>
+            <DialogTitle>{stepMode === "add" ? t("goals.stepDialog.new") : t("goals.stepDialog.edit")}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="stepTitle">اسم الخطوة</Label>
+              <Label htmlFor="stepTitle">{t("goals.stepDialog.stepName")}</Label>
               <Input
                 id="stepTitle"
                 value={stepTitle}
                 onChange={(e) => setStepTitle(e.target.value)}
-                placeholder="اكتب اسم الخطوة"
+                placeholder={t("goals.stepDialog.stepNamePlaceholder")}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="stepDesc">وصف الخطوة</Label>
+              <Label htmlFor="stepDesc">{t("goals.stepDialog.stepDescription")}</Label>
               <textarea
                 id="stepDesc"
                 value={stepDescription}
                 onChange={(e) => setStepDescription(e.target.value)}
                 className="w-full min-h-[110px] rounded-md border bg-background px-3 py-2 text-sm"
-                placeholder="وصف مختصر للخطوة (اختياري)"
+                placeholder={t("goals.stepDialog.stepDescriptionPlaceholder")}
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label htmlFor="stepDate">التاريخ</Label>
+                <Label htmlFor="stepDate">{t("tasks.dueDate")}</Label>
                 <Input
                   id="stepDate"
                   type="date"
@@ -812,13 +817,16 @@ const Goals = () => {
                 />
                 {currentGoalForStep ? (
                   <p className="text-[11px] text-muted-foreground">
-                    مسموح من {currentGoalForStep.startDate} إلى {currentGoalForStep.endDate}
+                    {t("goals.stepDialog.allowedRange", {
+                      start: currentGoalForStep.startDate,
+                      end: currentGoalForStep.endDate,
+                    })}
                   </p>
                 ) : null}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="stepTime">الساعة</Label>
+                <Label htmlFor="stepTime">{t("tasks.dueTime")}</Label>
                 <Input
                   id="stepTime"
                   type="time"
@@ -829,28 +837,28 @@ const Goals = () => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="stepHours">عدد الساعات (اختياري)</Label>
+              <Label htmlFor="stepHours">{t("tasks.estimatedTime")}</Label>
               <Input
                 id="stepHours"
                 value={stepEstimated}
                 onChange={(e) => setStepEstimated(e.target.value)}
-                placeholder='مثال: "2 ساعة"'
+                placeholder={t("tasks.estimatedTimePlaceholder")}
               />
             </div>
 
             {currentGoalForStep && stepDate && !isDateWithin(stepDate, currentGoalForStep.startDate, currentGoalForStep.endDate) ? (
               <p className="text-xs text-destructive">
-                تاريخ الخطوة لازم يكون داخل فترة الهدف (من تاريخ البداية إلى تاريخ النهاية).
+                {t("goals.validation.stepOutOfRange")}
               </p>
             ) : null}
           </div>
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={closeStepDialog}>
-              إلغاء
+              {t("common.cancel")}
             </Button>
             <Button type="button" onClick={saveStep} disabled={!stepValid}>
-              {stepMode === "add" ? "إضافة" : "حفظ"}
+              {stepMode === "add" ? t("common.add") : t("common.save")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -865,23 +873,21 @@ const Goals = () => {
       >
         <DialogContent className="sm:max-w-md rtl">
           <DialogHeader>
-            <DialogTitle>تأكيد الحذف</DialogTitle>
+            <DialogTitle>{t("common.confirm")}</DialogTitle>
           </DialogHeader>
 
           <p className="text-sm text-muted-foreground">
-            هل أنت متأكد من حذف الهدف
-            {deletingGoal?.title ? (
-              <span className="font-medium text-foreground"> "{deletingGoal.title}"</span>
-            ) : null}
-            ؟ لن يمكنك التراجع.
+            {deletingGoal?.title
+              ? t("goals.deleteConfirmWithTitle", { title: deletingGoal.title })
+              : t("goals.deleteConfirm")}
           </p>
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={closeDeleteGoal}>
-              إلغاء
+              {t("common.cancel")}
             </Button>
             <Button type="button" variant="destructive" onClick={confirmDeleteGoal}>
-              حذف
+              {t("common.delete")}
             </Button>
           </DialogFooter>
         </DialogContent>

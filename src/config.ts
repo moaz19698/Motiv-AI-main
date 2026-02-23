@@ -1,18 +1,18 @@
-// تكوين التطبيق
+// App configuration
 
-// عنوان API الخاص بالخادم
+// Server API base URL
 export const API_URL = 'http://localhost:5000/api';
 
-// إعدادات التخزين المحلي
+// Local storage keys
 export const STORAGE_KEYS = {
   TOKEN: 'token',
   USER: 'user',
 };
 
-// إعدادات الجلسة
+// Session configuration
 export const SESSION_CONFIG = {
-  // مدة صلاحية الجلسة بالمللي ثانية (7 أيام)
+  // Session expiry duration in milliseconds (7 days)
   EXPIRY: 7 * 24 * 60 * 60 * 1000,
 };
 
-// تم إزالة إعدادات الإشعارات
+// Notification settings removed

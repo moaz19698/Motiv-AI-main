@@ -1,5 +1,6 @@
 import axios from "axios";
 import { API_URL, STORAGE_KEYS } from "@/config";
+import { tFromStorage } from "@/i18n/serviceTranslator";
 
 export type TaskData = {
   _id?: string;
@@ -42,9 +43,9 @@ export const getTasks = async (): Promise<TaskData[]> => {
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "حدث خطأ في جلب المهام");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.tasks.fetch"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 
@@ -55,9 +56,9 @@ export const getTaskById = async (id: string): Promise<TaskData> => {
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "المهمة غير موجودة");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.tasks.notFound"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 
@@ -66,14 +67,14 @@ export const createTask = async (taskData: TaskData): Promise<TaskData> => {
   try {
     const response = await api.post("/tasks", {
       ...taskData,
-      category: taskData.category || "عامة",
+      category: taskData.category || tFromStorage("tasks.defaults.generalCategory"),
     });
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "حدث خطأ في إنشاء المهمة");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.tasks.create"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 
@@ -87,9 +88,9 @@ export const updateTask = async (
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "حدث خطأ في تحديث المهمة");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.tasks.update"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 
@@ -99,9 +100,9 @@ export const deleteTask = async (id: string): Promise<void> => {
     await api.delete(`/tasks/${id}`);
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "حدث خطأ في حذف المهمة");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.tasks.delete"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 

@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/dialog";
 
 import { useTasks, Task } from "@/context/tasks-context";
+import { useLanguage } from "@/i18n";
 
 // helper: today => YYYY-MM-DD
 const getTodayISODate = () => {
@@ -44,6 +45,10 @@ const getTodayISODate = () => {
 
 const Tasks = () => {
   const { tasks, addTask, updateTask, removeTask, toggleComplete } = useTasks();
+  const { t, dir, isRTL, language } = useLanguage();
+
+  const locale = language === "ar" ? "ar-SA" : language === "fr" ? "fr-FR" : "en-US";
+  const formatDate = (isoDate: string) => new Date(isoDate).toLocaleDateString(locale);
 
   const [filter, setFilter] = useState<"all" | "completed" | "pending">("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -169,7 +174,7 @@ const Tasks = () => {
   const openCompletionNote = (task: Task) => {
     setNoteTaskId(task.id);
 
-    // لو عندك حقل completionNote في Task، خليه يظهر عند فتح الديالوج
+    // If Task has a completionNote field, show it when opening the dialog
     // @ts-ignore
     setCompletionNote((task as any).completionNote || "");
 
@@ -185,11 +190,11 @@ const Tasks = () => {
   const saveCompletionNote = () => {
     if (!noteTaskId) return;
 
-    // نخزن النوت في نفس التاسك (لازم تضيف completionNote في الـ Task type داخل context)
+    // Store the note on the task itself (you may want to add completionNote to the Task type in context)
     updateTask(noteTaskId, {
       // @ts-ignore
       completionNote: completionNote.trim(),
-      // لو حابب تسجل تاريخ الإكمال:
+      // If you'd like to store the completion timestamp:
       // completedAt: new Date().toISOString(),
     });
 
@@ -197,16 +202,16 @@ const Tasks = () => {
   };
 
   /**
-   * ✅ المطلوب:
-   * - أول ما يعلّم "Completed" نفتح Dialog الملاحظات
-   * - لو شال علامة completed (رجعها pending) من غير dialog
+    * Desired behavior:
+    * - When marking "Completed", open the notes dialog
+    * - When unmarking (back to pending), do it without the dialog
    */
   const handleToggleComplete = (task: Task) => {
     const willBecomeCompleted = !task.completed;
     toggleComplete(task.id);
 
     if (willBecomeCompleted) {
-      // افتح الديالوج بعد التغيير مباشرة
+      // Open the dialog immediately after the change
       openCompletionNote(task);
     }
   };
@@ -234,16 +239,16 @@ const Tasks = () => {
   const doneTasks = filteredTasks.filter((t) => t.completed);
 
   return (
-    <div className="min-h-screen bg-background p-3 sm:p-6 rtl">
+    <div className={`min-h-screen bg-background p-3 sm:p-6 ${isRTL ? "rtl" : "ltr"}`} dir={dir}>
       <div className="max-w-7xl mx-auto space-y-3 sm:space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
           <div>
             <h1 className="text-xl sm:text-3xl font-bold text-foreground mb-3">
-              إدارة المهام الذكية
+              {t("tasks.headerTitle")}
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground">
-              نظم مهامك بسهولة
+              {t("tasks.headerSubtitle")}
             </p>
           </div>
 
@@ -253,8 +258,8 @@ const Tasks = () => {
               className="bg-gradient-ai hover:opacity-90 text-sm sm:text-base flex-1 sm:flex-none"
               onClick={openAdd}
             >
-              <Plus className="w-3 h-3 sm:w-4 sm:h-4 ml-1 sm:ml-2" />
-              مهمة جديدة
+              <Plus className={`w-3 h-3 sm:w-4 sm:h-4 ${isRTL ? "ml-1 sm:ml-2" : "mr-1 sm:mr-2"}`} />
+              {t("tasks.newTask")}
             </Button>
           </div>
         </div>
@@ -264,12 +269,12 @@ const Tasks = () => {
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
             <div className="flex-1">
               <div className="relative">
-                <Search className="absolute right-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Search className={`absolute ${isRTL ? "right-3" : "left-3"} top-2.5 h-4 w-4 text-muted-foreground`} />
                 <Input
-                  placeholder="ابحث في المهام..."
+                  placeholder={t("tasks.searchPlaceholder")}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pr-10 w-full h-9 sm:h-10 text-sm"
+                  className={`${isRTL ? "pr-10" : "pl-10"} w-full h-9 sm:h-10 text-sm`}
                 />
               </div>
             </div>
@@ -277,12 +282,12 @@ const Tasks = () => {
             <div className="hidden sm:flex gap-2 w-full sm:w-auto">
               <Select value={filter} onValueChange={(v) => setFilter(v as any)}>
                 <SelectTrigger className="flex-1 sm:w-[170px] h-10">
-                  <SelectValue placeholder="تصفية" />
+                  <SelectValue placeholder={t("common.filter")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">جميع المهام</SelectItem>
-                  <SelectItem value="completed">مكتملة</SelectItem>
-                  <SelectItem value="pending">قيد التنفيذ</SelectItem>
+                  <SelectItem value="all">{t("tasks.filters.all")}</SelectItem>
+                  <SelectItem value="completed">{t("tasks.filters.completed")}</SelectItem>
+                  <SelectItem value="pending">{t("tasks.filters.pending")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -298,10 +303,10 @@ const Tasks = () => {
           <div className="flex justify-end">
             <TabsList className="grid w-fit grid-cols-2 h-8 sm:h-10">
               <TabsTrigger value="list" className="text-xs sm:text-sm px-4">
-                عرض قائمة
+                {t("tasks.views.list")}
               </TabsTrigger>
               <TabsTrigger value="board" className="text-xs sm:text-sm px-4">
-                عرض لوحة
+                {t("tasks.views.board")}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -317,7 +322,7 @@ const Tasks = () => {
               >
                 <CardContent className="p-4 sm:p-6">
                   <div className="flex items-start gap-4 ltr">
-                    {/* زرار تعديل/حذف شمال */}
+                    {/* Edit/Delete buttons on the left */}
                     <div className="flex items-center gap-2 mt-1">
                       <Button
                         type="button"
@@ -326,7 +331,7 @@ const Tasks = () => {
                         onClick={() => openDeleteTask(task)}
                         className="gap-2 shrink-0"
                       >
-                        حذف
+                        {t("common.delete")}
                       </Button>
                       {!task.completed ? (
                         <Button
@@ -337,12 +342,12 @@ const Tasks = () => {
                           className="gap-2 shrink-0"
                         >
                           <Pencil className="w-4 h-4" />
-                          تعديل
+                          {t("common.edit")}
                         </Button>
                       ) : null}
                     </div>
 
-                    {/* المحتوى */}
+                    {/* Content */}
                     <div className="flex-1 space-y-3 rtl">
                       <div className="flex items-start gap-3">
                         <div className="flex-1">
@@ -362,11 +367,11 @@ const Tasks = () => {
                             </p>
                           ) : null}
 
-                          {/* لو عندك completionNote وعايز تعرضه بعد الإكمال */}
+                          {/* Show completionNote after completion (if available) */}
                           {/* @ts-ignore */}
                           {(task as any).completionNote ? (
                             <p className="text-xs text-muted-foreground mt-2">
-                              <span className="font-medium">ملاحظة:</span>{" "}
+                              <span className="font-medium">{t("tasks.completionNoteLabel")}:</span>{" "}
                               {/* @ts-ignore */}
                               {(task as any).completionNote}
                             </p>
@@ -378,7 +383,7 @@ const Tasks = () => {
                               className="flex items-center gap-1"
                             >
                               <Calendar className="w-3 h-3" />
-                              {new Date(task.dueDate).toLocaleDateString("ar-SA")}
+                              {formatDate(task.dueDate)}
                             </Badge>
 
                             <Badge
@@ -397,12 +402,12 @@ const Tasks = () => {
                       </div>
                     </div>
 
-                    {/* ✅ check يمين + يفتح Dialog عند الإكمال */}
+                    {/* Check button: opens the dialog on completion */}
                     <button
                       type="button"
                       className="mt-1 shrink-0"
                       onClick={() => handleToggleComplete(task)}
-                      title={task.completed ? "إلغاء الإكمال" : "تم التنفيذ"}
+                      title={task.completed ? t("tasks.markIncomplete") : t("tasks.markComplete")}
                     >
                       {task.completed ? (
                         <CheckCircle2 className="w-5 h-5 text-success" />
@@ -421,7 +426,7 @@ const Tasks = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
                 <h3 className="font-semibold text-center p-4 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg">
-                  قيد التنفيذ ({pendingTasks.length})
+                  {t("tasks.board.pending")} ({pendingTasks.length})
                 </h3>
 
                 {pendingTasks.map((task) => (
@@ -439,7 +444,7 @@ const Tasks = () => {
                           <div className="flex flex-wrap items-center gap-2 mt-3">
                             <span className="text-xs text-muted-foreground flex items-center gap-1">
                               <Calendar className="w-3 h-3" />
-                              {new Date(task.dueDate).toLocaleDateString("ar-SA")}
+                              {formatDate(task.dueDate)}
                             </span>
                             <span className="text-xs text-muted-foreground flex items-center gap-1">
                               <Clock className="w-3 h-3" />
@@ -458,7 +463,7 @@ const Tasks = () => {
 
               <div className="space-y-4">
                 <h3 className="font-semibold text-center p-4 bg-gradient-to-r from-green-500/20 to-cyan-500/20 rounded-lg">
-                  مكتملة ({doneTasks.length})
+                  {t("tasks.board.completed")} ({doneTasks.length})
                 </h3>
 
                 {doneTasks.map((task) => (
@@ -476,7 +481,7 @@ const Tasks = () => {
                           {/* @ts-ignore */}
                           {(task as any).completionNote ? (
                             <p className="text-xs text-muted-foreground mt-2">
-                              <span className="font-medium">ملاحظة:</span>{" "}
+                              <span className="font-medium">{t("tasks.completionNoteLabel")}:</span>{" "}
                               {/* @ts-ignore */}
                               {(task as any).completionNote}
                             </p>
@@ -495,13 +500,13 @@ const Tasks = () => {
         {filteredTasks.length === 0 && (
           <Card className="p-12 text-center">
             <AlertCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">لا توجد مهام</h3>
+            <h3 className="text-lg font-semibold mb-2">{t("tasks.noTasks")}</h3>
             <p className="text-muted-foreground mb-4">
-              {searchTerm ? "لم يتم العثور على مهام تطابق البحث" : "ابدأ بإضافة مهمة جديدة"}
+              {searchTerm ? t("tasks.empty.search") : t("tasks.addFirstTask")}
             </p>
             <Button type="button" onClick={openAdd}>
-              <Plus className="w-4 h-4 ml-2" />
-              إضافة مهمة
+              <Plus className={`w-4 h-4 ${isRTL ? "ml-2" : "mr-2"}`} />
+              {t("tasks.addTask")}
             </Button>
           </Card>
         )}
@@ -514,33 +519,33 @@ const Tasks = () => {
       >
         <DialogContent className="sm:max-w-lg rtl">
           <DialogHeader>
-            <DialogTitle>{mode === "add" ? "إضافة مهمة جديدة" : "تعديل المهمة"}</DialogTitle>
+            <DialogTitle>{mode === "add" ? t("tasks.newTask") : t("tasks.editTask")}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="title">اسم المهمة</Label>
+              <Label htmlFor="title">{t("tasks.taskName")}</Label>
               <Input
                 id="title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="اكتب اسم المهمة"
+                placeholder={t("tasks.taskNamePlaceholder")}
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="desc">وصف المهمة</Label>
+              <Label htmlFor="desc">{t("tasks.description")}</Label>
               <Input
                 id="desc"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="وصف مختصر للمهمة (اختياري)"
+                placeholder={t("tasks.descriptionPlaceholder")}
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label htmlFor="date">التاريخ</Label>
+                <Label htmlFor="date">{t("tasks.dueDate")}</Label>
                 <Input
                   id="date"
                   type="date"
@@ -550,7 +555,7 @@ const Tasks = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="time">الساعة</Label>
+                <Label htmlFor="time">{t("tasks.dueTime")}</Label>
                 <Input
                   id="time"
                   type="time"
@@ -561,22 +566,22 @@ const Tasks = () => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="hours">عدد الساعات (اختياري)</Label>
+              <Label htmlFor="hours">{t("tasks.estimatedTime")}</Label>
               <Input
                 id="hours"
                 value={estimatedTime}
                 onChange={(e) => setEstimatedTime(e.target.value)}
-                placeholder='مثال: "2 ساعة"'
+                placeholder={t("tasks.estimatedTimePlaceholder")}
               />
             </div>
           </div>
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={closeDialog}>
-              إلغاء
+              {t("common.cancel")}
             </Button>
             <Button type="button" onClick={handleSave} disabled={!isValid}>
-              {mode === "add" ? "إضافة" : "حفظ"}
+              {mode === "add" ? t("common.add") : t("common.save")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -589,51 +594,49 @@ const Tasks = () => {
       >
         <DialogContent className="sm:max-w-md rtl">
           <DialogHeader>
-            <DialogTitle>تأكيد الحذف</DialogTitle>
+            <DialogTitle>{t("common.confirm")}</DialogTitle>
           </DialogHeader>
 
           <p className="text-sm text-muted-foreground">
-            هل أنت متأكد من حذف المهمة
-            {deletingTask?.title ? (
-              <span className="font-medium text-foreground"> "{deletingTask.title}"</span>
-            ) : null}
-            ؟ لن يمكنك التراجع.
+            {deletingTask?.title
+              ? t("tasks.deleteConfirmWithTitle", { title: deletingTask.title })
+              : t("tasks.deleteConfirm")}
           </p>
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={closeDeleteTask}>
-              إلغاء
+              {t("common.cancel")}
             </Button>
             <Button type="button" variant="destructive" onClick={confirmDeleteTask}>
-              حذف
+              {t("common.delete")}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      {/* ✅ Completion Note Dialog (Input مش Textarea) */}
+      {/* Completion Note Dialog (Input, not Textarea) */}
       <Dialog open={isNoteOpen} onOpenChange={(open) => (open ? setIsNoteOpen(true) : closeCompletionNote())}>
         <DialogContent className="sm:max-w-md rtl">
           <DialogHeader>
-            <DialogTitle className="text-right pr-5">الحالة</DialogTitle>
+            <DialogTitle className="text-right pr-5">{t("tasks.completionDialog.title")}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
               {noteTask?.title ? (
                 <>
-                  تم إنهاء المهمة:{" "}
+                  {t("tasks.completionDialog.completedTask")}{" "}
                   <span className="font-medium text-foreground">"{noteTask.title}"</span>
                 </>
               ) : (
-                "تم إنهاء المهمة"
+                t("tasks.completionDialog.completed")
               )}
             </p>
 
             <Input
               value={completionNote}
               onChange={(e) => setCompletionNote(e.target.value)}
-              placeholder="اوصف شعورك"
+              placeholder={t("tasks.completionDialog.notePlaceholder")}
               className="h-11 bg-background/60"
             />
 
@@ -642,7 +645,7 @@ const Tasks = () => {
               onClick={saveCompletionNote}
               className="w-full h-11 bg-gradient-ai hover:opacity-90"
             >
-              حفظ التسجيل
+              {t("tasks.completionDialog.save")}
             </Button>
           </div>
         </DialogContent>

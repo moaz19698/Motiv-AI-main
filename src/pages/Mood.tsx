@@ -1,27 +1,36 @@
-import { useState } from "react";
-import { Plus, Calendar, TrendingUp, Brain, BarChart3, Smile, Frown, Meh, Heart, Zap } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+import { Plus, Calendar, TrendingUp, Brain, BarChart3, Heart, Zap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useLanguage } from "@/i18n";
 
 const Mood = () => {
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [currentMood, setCurrentMood] = useState(7);
   const [energy, setEnergy] = useState(6);
   const [notes, setNotes] = useState("");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const { t, dir, isRTL, language } = useLanguage();
+
+  const locale = language === 'ar' ? 'ar-SA' : language === 'fr' ? 'fr-FR' : 'en-US';
+  // Aug 1, 2021 is a Sunday; used only to generate localized weekday names.
+  const weekDayNamesLong = Array.from({ length: 7 }, (_, i) =>
+    new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(new Date(2021, 7, 1 + i))
+  );
+
+  const formatWeekDayDate = (dateString: string) =>
+    new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'short', day: 'numeric' }).format(new Date(dateString));
 
   const moodData = [
-    { date: "2024-01-10", mood: 8, energy: 7, productivity: 85, notes: "يوم رائع! أنجزت مهامي بسهولة" },
-    { date: "2024-01-11", mood: 6, energy: 5, productivity: 70, notes: "شعور بالتعب قليلاً" },
-    { date: "2024-01-12", mood: 9, energy: 9, productivity: 95, notes: "في أفضل حالاتي! طاقة عالية جداً" },
-    { date: "2024-01-13", mood: 7, energy: 6, productivity: 80, notes: "يوم جيد ومتوازن" },
-    { date: "2024-01-14", mood: 5, energy: 4, productivity: 60, notes: "صعوبة في التركيز" },
-    { date: "2024-01-15", mood: 8, energy: 8, productivity: 88, notes: "أشعر بالحماس والإنجاز" },
+    { date: "2024-01-10", mood: 8, energy: 7, productivity: 85, notes: t('mood.sampleNotes.greatDay') },
+    { date: "2024-01-11", mood: 6, energy: 5, productivity: 70, notes: t('mood.sampleNotes.bitTired') },
+    { date: "2024-01-12", mood: 9, energy: 9, productivity: 95, notes: t('mood.sampleNotes.bestState') },
+    { date: "2024-01-13", mood: 7, energy: 6, productivity: 80, notes: t('mood.sampleNotes.goodBalanced') },
+    { date: "2024-01-14", mood: 5, energy: 4, productivity: 60, notes: t('mood.sampleNotes.hardToFocus') },
+    { date: "2024-01-15", mood: 8, energy: 8, productivity: 88, notes: t('mood.sampleNotes.excitedAchievement') },
   ];
 
   const weeklyAverage = {
@@ -31,17 +40,17 @@ const Mood = () => {
   };
 
   const moodEmojis = [
-    { value: 1, emoji: "😰", label: "سيء جداً", color: "text-red-500" },
-    { value: 2, emoji: "😔", label: "سيء", color: "text-red-400" },
-    { value: 3, emoji: "😕", label: "ليس جيد", color: "text-orange-500" },
-    { value: 4, emoji: "😐", label: "مقبول", color: "text-yellow-500" },
-    { value: 5, emoji: "🙂", label: "جيد", color: "text-yellow-400" },
-    { value: 6, emoji: "😊", label: "جيد جداً", color: "text-green-400" },
-    { value: 7, emoji: "😄", label: "ممتاز", color: "text-green-500" },
-    { value: 8, emoji: "😁", label: "رائع", color: "text-blue-400" },
-    { value: 9, emoji: "🤩", label: "مذهل", color: "text-blue-500" },
-    { value: 10, emoji: "🥳", label: "في القمة", color: "text-purple-500" },
-  ];
+    { value: 1, emoji: "😰", labelKey: "mood.moodLevels.veryBad", color: "text-red-500" },
+    { value: 2, emoji: "😔", labelKey: "mood.moodLevels.bad", color: "text-red-400" },
+    { value: 3, emoji: "😕", labelKey: "mood.moodLevels.notGood", color: "text-orange-500" },
+    { value: 4, emoji: "😐", labelKey: "mood.moodLevels.okay", color: "text-yellow-500" },
+    { value: 5, emoji: "🙂", labelKey: "mood.moodLevels.good", color: "text-yellow-400" },
+    { value: 6, emoji: "😊", labelKey: "mood.moodLevels.veryGood", color: "text-green-400" },
+    { value: 7, emoji: "😄", labelKey: "mood.moodLevels.excellent", color: "text-green-500" },
+    { value: 8, emoji: "😁", labelKey: "mood.moodLevels.great", color: "text-blue-400" },
+    { value: 9, emoji: "🤩", labelKey: "mood.moodLevels.amazing", color: "text-blue-500" },
+    { value: 10, emoji: "🥳", labelKey: "mood.moodLevels.onTop", color: "text-purple-500" },
+  ] as const;
 
   const getMoodEmoji = (value: number) => {
     const mood = moodEmojis.find(m => m.value === Math.round(value));
@@ -61,41 +70,41 @@ const Mood = () => {
     
     if (moodProductivityCorr > 600) {
       return {
-        title: "ارتباط قوي إيجابي",
-        description: "مزاجك يؤثر بشكل كبير على إنتاجيتك",
+        title: t('mood.correlation.strong.title'),
+        description: t('mood.correlation.strong.description'),
         color: "text-green-400",
-        suggestion: "حافظ على الأنشطة التي تحسن مزاجك"
+        suggestion: t('mood.correlation.strong.suggestion')
       };
     }
     return {
-      title: "ارتباط متوسط",
-      description: "هناك تأثير متوسط للمزاج على الإنتاجية",
+      title: t('mood.correlation.moderate.title'),
+      description: t('mood.correlation.moderate.description'),
       color: "text-blue-400",
-      suggestion: "ركز على تقنيات إدارة المزاج"
+      suggestion: t('mood.correlation.moderate.suggestion')
     };
   };
 
   const correlation = getCorrelationInsight();
 
   return (
-    <div className="min-h-screen bg-background p-3 sm:p-6 rtl">
+    <div dir={dir} className={`min-h-screen bg-background p-3 sm:p-6 ${isRTL ? 'rtl' : 'ltr'}`}>
       <div className="max-w-7xl mx-auto space-y-3 sm:space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-ai bg-clip-text text-transparent">
-              تتبع المزاج والطاقة
+              {t('mood.headerTitle')}
             </h1>
-            <p className="text-sm sm:text-base text-muted-foreground">افهم حالتك النفسية وعلاقتها بالإنتاجية</p>
+            <p className="text-sm sm:text-base text-muted-foreground">{t('mood.headerSubtitle')}</p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" className="text-xs sm:text-sm h-8 sm:h-10" onClick={() => setShowMobileFilters(!showMobileFilters)}>
-              <BarChart3 className="w-3 h-3 sm:w-4 sm:h-4 ml-1 sm:ml-2" />
-              فلتر
+              <BarChart3 className={`w-3 h-3 sm:w-4 sm:h-4 ${isRTL ? 'mr-1 sm:mr-2' : 'ml-1 sm:ml-2'}`} />
+              {t('common.filter')}
             </Button>
             <Button className="bg-gradient-ai hover:opacity-90 text-xs sm:text-sm h-8 sm:h-10">
-              <Plus className="w-3 h-3 sm:w-4 sm:h-4 ml-1 sm:ml-2" />
-              تسجيل سريع
+              <Plus className={`w-3 h-3 sm:w-4 sm:h-4 ${isRTL ? 'mr-1 sm:mr-2' : 'ml-1 sm:ml-2'}`} />
+              {t('mood.quickLog')}
             </Button>
           </div>
         </div>
@@ -103,13 +112,13 @@ const Mood = () => {
         {/* Mobile Filters */}
         {showMobileFilters && (
           <div className="sm:hidden p-3 bg-muted/30 rounded-lg">
-            <p className="text-xs font-medium mb-2">تصفية السجلات</p>
+            <p className="text-xs font-medium mb-2">{t('mood.filters.title')}</p>
             <div className="flex flex-wrap gap-2">
-              <Badge variant="outline" className="cursor-pointer hover:bg-muted">الكل</Badge>
-              <Badge variant="outline" className="cursor-pointer hover:bg-muted">هذا الأسبوع</Badge>
-              <Badge variant="outline" className="cursor-pointer hover:bg-muted">هذا الشهر</Badge>
-              <Badge variant="outline" className="cursor-pointer hover:bg-muted">مزاج مرتفع</Badge>
-              <Badge variant="outline" className="cursor-pointer hover:bg-muted">مزاج منخفض</Badge>
+              <Badge variant="outline" className="cursor-pointer hover:bg-muted">{t('mood.filters.all')}</Badge>
+              <Badge variant="outline" className="cursor-pointer hover:bg-muted">{t('mood.filters.thisWeek')}</Badge>
+              <Badge variant="outline" className="cursor-pointer hover:bg-muted">{t('mood.filters.thisMonth')}</Badge>
+              <Badge variant="outline" className="cursor-pointer hover:bg-muted">{t('mood.filters.highMood')}</Badge>
+              <Badge variant="outline" className="cursor-pointer hover:bg-muted">{t('mood.filters.lowMood')}</Badge>
             </div>
           </div>
         )}
@@ -120,7 +129,7 @@ const Mood = () => {
             <CardContent className="p-3 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs sm:text-sm text-muted-foreground">متوسط المزاج</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{t('mood.stats.avgMood')}</p>
                   <p className="text-xl sm:text-2xl font-bold">{weeklyAverage.mood.toFixed(1)}/10</p>
                 </div>
                 <div className="text-xl sm:text-2xl">{getMoodEmoji(weeklyAverage.mood).emoji}</div>
@@ -132,7 +141,7 @@ const Mood = () => {
             <CardContent className="p-3 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs sm:text-sm text-muted-foreground">متوسط الطاقة</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{t('mood.stats.avgEnergy')}</p>
                   <p className="text-xl sm:text-2xl font-bold">{weeklyAverage.energy.toFixed(1)}/10</p>
                 </div>
                 <Zap className="w-6 h-6 sm:w-8 sm:h-8 text-orange-400" />
@@ -144,7 +153,7 @@ const Mood = () => {
             <CardContent className="p-3 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs sm:text-sm text-muted-foreground">متوسط الإنتاجية</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{t('mood.stats.avgProductivity')}</p>
                   <p className="text-xl sm:text-2xl font-bold">{weeklyAverage.productivity.toFixed(0)}%</p>
                 </div>
                 <TrendingUp className="w-6 h-6 sm:w-8 sm:h-8 text-success" />
@@ -156,7 +165,7 @@ const Mood = () => {
             <CardContent className="p-3 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs sm:text-sm text-muted-foreground">أيام التتبع</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{t('mood.stats.trackingDays')}</p>
                   <p className="text-xl sm:text-2xl font-bold">{moodData.length}</p>
                 </div>
                 <Calendar className="w-6 h-6 sm:w-8 sm:h-8 text-purple-400" />
@@ -171,17 +180,17 @@ const Mood = () => {
             <CardHeader className="px-3 py-2 sm:px-6 sm:py-4">
               <CardTitle className="flex items-center gap-2">
                 <Heart className="w-5 h-5" />
-                تسجيل اليوم
+                {t('mood.today.title')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               {/* Mood Input */}
               <div className="space-y-3">
-                <label className="text-sm font-medium">كيف تشعر اليوم؟</label>
+                <label className="text-sm font-medium">{t('mood.today.howFeel')}</label>
                 <div className="text-center">
                   <div className="text-6xl mb-2">{getMoodEmoji(currentMood).emoji}</div>
                   <p className={`text-sm font-medium ${getMoodEmoji(currentMood).color}`}>
-                    {getMoodEmoji(currentMood).label}
+                    {t(getMoodEmoji(currentMood).labelKey)}
                   </p>
                 </div>
                 <Slider
@@ -193,14 +202,14 @@ const Mood = () => {
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>سيء</span>
-                  <span>ممتاز</span>
+                  <span>{t('mood.scale.bad')}</span>
+                  <span>{t('mood.scale.excellent')}</span>
                 </div>
               </div>
 
               {/* Energy Input */}
               <div className="space-y-3">
-                <label className="text-sm font-medium">مستوى الطاقة</label>
+                <label className="text-sm font-medium">{t('mood.today.energyLevel')}</label>
                 <div className="text-center">
                   <div className="text-2xl mb-2">⚡</div>
                   <p className="text-sm font-medium">{energy}/10</p>
@@ -214,25 +223,23 @@ const Mood = () => {
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>منخفض</span>
-                  <span>عالي</span>
+                  <span>{t('mood.scale.low')}</span>
+                  <span>{t('mood.scale.high')}</span>
                 </div>
               </div>
 
               {/* Notes */}
               <div className="space-y-3">
-                <label className="text-sm font-medium">ملاحظات (اختيارية)</label>
+                <label className="text-sm font-medium">{t('mood.today.notesOptional')}</label>
                 <Textarea
-                  placeholder="كيف كان يومك؟ ما الذي أثر على مزاجك؟"
+                  placeholder={t('mood.today.notesPlaceholder')}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="min-h-[80px]"
                 />
               </div>
 
-              <Button className="w-full bg-gradient-ai hover:opacity-90">
-                حفظ التسجيل
-              </Button>
+              <Button className="w-full bg-gradient-ai hover:opacity-90">{t('mood.today.saveEntry')}</Button>
             </CardContent>
           </Card>
 
@@ -246,7 +253,7 @@ const Mood = () => {
                     <Brain className="w-6 h-6 text-white" />
                   </div>
                   <div className="flex-1 w-full">
-                    <h3 className="font-semibold mb-2">تحليل ذكي للمزاج</h3>
+                    <h3 className="font-semibold mb-2">{t('mood.ai.title')}</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                       <div className="bg-glass rounded-lg p-3">
                         <p className="text-sm font-medium mb-1 flex items-center gap-1">
@@ -256,7 +263,7 @@ const Mood = () => {
                         <p className="text-xs text-muted-foreground">{correlation.description}</p>
                       </div>
                       <div className="bg-glass rounded-lg p-3">
-                        <p className="text-sm font-medium mb-1">💡 نصيحة</p>
+                        <p className="text-sm font-medium mb-1">{t('mood.ai.tipLabel')}</p>
                         <p className="text-xs text-muted-foreground">{correlation.suggestion}</p>
                       </div>
                     </div>
@@ -268,9 +275,9 @@ const Mood = () => {
             {/* Mood History */}
             <Tabs defaultValue="week" className="w-full">
               <TabsList className="grid w-full max-w-xs mx-auto grid-cols-3">
-                <TabsTrigger value="week">الأسبوع</TabsTrigger>
-                <TabsTrigger value="month">الشهر</TabsTrigger>
-                <TabsTrigger value="year">السنة</TabsTrigger>
+                <TabsTrigger value="week">{t('mood.tabs.week')}</TabsTrigger>
+                <TabsTrigger value="month">{t('mood.tabs.month')}</TabsTrigger>
+                <TabsTrigger value="year">{t('mood.tabs.year')}</TabsTrigger>
               </TabsList>
 
               <TabsContent value="week">
@@ -278,7 +285,7 @@ const Mood = () => {
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <TrendingUp className="w-5 h-5" />
-                      آخر 7 أيام
+                      {t('mood.history.last7Days')}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
@@ -289,24 +296,20 @@ const Mood = () => {
                             <div className="text-2xl">{getMoodEmoji(day.mood).emoji}</div>
                             <div>
                               <p className="font-medium">
-                                {new Date(day.date).toLocaleDateString('ar-SA', { 
-                                  weekday: 'long', 
-                                  month: 'short', 
-                                  day: 'numeric' 
-                                })}
+                                {formatWeekDayDate(day.date)}
                               </p>
                               <p className="text-sm text-muted-foreground">{day.notes}</p>
                             </div>
                           </div>
                           <div className="text-left space-y-1">
                             <Badge variant="outline" className="text-xs">
-                              مزاج: {day.mood}/10
+                              {t('mood.history.badges.mood', { value: day.mood })}
                             </Badge>
                             <Badge variant="outline" className="text-xs">
-                              طاقة: {day.energy}/10
+                              {t('mood.history.badges.energy', { value: day.energy })}
                             </Badge>
                             <Badge variant="outline" className="text-xs">
-                              إنتاجية: {day.productivity}%
+                              {t('mood.history.badges.productivity', { value: day.productivity })}
                             </Badge>
                           </div>
                         </div>
@@ -314,35 +317,35 @@ const Mood = () => {
                         {/* Mini chart visualization */}
                         <div className="flex items-center gap-4 mt-3">
                           <div className="flex-1">
-                            <div className="text-xs text-muted-foreground mb-1">المزاج</div>
+                            <div className="text-xs text-muted-foreground mb-1">{t('mood.history.mini.mood')}</div>
                             <div className="h-2 bg-muted rounded-full overflow-hidden">
                               <div 
                                 className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-all mood-progress"
                                 style={{
                                   '--mood-percentage': `${day.mood * 10}%`
-                                } as React.CSSProperties}
+                                } as CSSProperties}
                               />
                             </div>
                           </div>
                           <div className="flex-1">
-                            <div className="text-xs text-muted-foreground mb-1">الطاقة</div>
+                            <div className="text-xs text-muted-foreground mb-1">{t('mood.history.mini.energy')}</div>
                             <div className="h-2 bg-muted rounded-full overflow-hidden">
                               <div 
                                 className="h-full bg-gradient-to-r from-orange-500 to-red-500 rounded-full transition-all energy-progress"
                                 style={{
                                   '--energy-percentage': `${day.energy * 10}%`
-                                } as React.CSSProperties}
+                                } as CSSProperties}
                               />
                             </div>
                           </div>
                           <div className="flex-1">
-                            <div className="text-xs text-muted-foreground mb-1">الإنتاجية</div>
+                            <div className="text-xs text-muted-foreground mb-1">{t('mood.history.mini.productivity')}</div>
                             <div className="h-2 bg-muted rounded-full overflow-hidden">
                               <div 
                                 className="h-full bg-gradient-to-r from-green-500 to-cyan-500 rounded-full transition-all productivity-progress"
                                 style={{
                                   '--productivity-percentage': `${day.productivity}%`
-                                } as React.CSSProperties}
+                                } as CSSProperties}
                               />
                             </div>
                           </div>
@@ -356,11 +359,11 @@ const Mood = () => {
               <TabsContent value="month">
                 <Card>
                   <CardHeader>
-                    <CardTitle>عرض التقويم</CardTitle>
+                    <CardTitle>{t('mood.history.calendarView')}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-7 gap-2 mb-4">
-                      {['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'].map(day => (
+                      {weekDayNamesLong.map(day => (
                         <div key={day} className="text-center text-sm font-medium p-2">
                           {day}
                         </div>
@@ -401,40 +404,43 @@ const Mood = () => {
               <TabsContent value="year">
                 <Card>
                   <CardHeader>
-                    <CardTitle>إحصائيات سنوية</CardTitle>
+                    <CardTitle>{t('mood.year.title')}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="text-center p-4 bg-gradient-to-br from-green-500/20 to-blue-500/20 rounded-lg">
                         <div className="text-2xl mb-2">😊</div>
-                        <div className="text-sm text-muted-foreground">أفضل مزاج</div>
+                        <div className="text-sm text-muted-foreground">{t('mood.year.bestMood')}</div>
                         <div className="text-xl font-bold">9/10</div>
                       </div>
                       <div className="text-center p-4 bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-lg">
                         <div className="text-2xl mb-2">⚡</div>
-                        <div className="text-sm text-muted-foreground">أعلى طاقة</div>
+                        <div className="text-sm text-muted-foreground">{t('mood.year.highestEnergy')}</div>
                         <div className="text-xl font-bold">9/10</div>
                       </div>
                       <div className="text-center p-4 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg">
                         <div className="text-2xl mb-2">📈</div>
-                        <div className="text-sm text-muted-foreground">أيام التتبع</div>
+                        <div className="text-sm text-muted-foreground">{t('mood.year.trackingDays')}</div>
                         <div className="text-xl font-bold">128</div>
                       </div>
                     </div>
                     
                     <div className="space-y-4">
-                      <h4 className="font-medium">الاتجاهات الشهرية</h4>
+                      <h4 className="font-medium">{t('mood.year.monthlyTrends')}</h4>
                       <div className="space-y-3">
-                        {['يناير', 'ديسمبر', 'نوفمبر'].map((month, index) => (
-                          <div key={month} className="flex items-center justify-between p-3 bg-accent/50 rounded-lg">
-                            <span className="font-medium">{month}</span>
+                        {[0, 11, 10].map((monthIndex, index) => {
+                          const monthName = new Intl.DateTimeFormat(locale, { month: 'long' }).format(new Date(2024, monthIndex, 1));
+                          return (
+                          <div key={monthIndex} className="flex items-center justify-between p-3 bg-accent/50 rounded-lg">
+                            <span className="font-medium">{monthName}</span>
                             <div className="flex items-center gap-4">
-                              <span className="text-sm">مزاج: {(7.5 + index * 0.3).toFixed(1)}</span>
-                              <span className="text-sm">طاقة: {(6.8 + index * 0.2).toFixed(1)}</span>
-                              <span className="text-sm">إنتاجية: {(82 + index * 3)}%</span>
+                              <span className="text-sm">{t('mood.year.row.mood')}: {(7.5 + index * 0.3).toFixed(1)}</span>
+                              <span className="text-sm">{t('mood.year.row.energy')}: {(6.8 + index * 0.2).toFixed(1)}</span>
+                              <span className="text-sm">{t('mood.year.row.productivity')}: {(82 + index * 3)}%</span>
                             </div>
                           </div>
-                        ))}
+                        );
+                        })}
                       </div>
                     </div>
                   </CardContent>

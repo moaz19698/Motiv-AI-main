@@ -127,41 +127,6 @@ const Settings = () => {
     });
   };
 
-  const integrations = [
-    {
-      name: "Google Calendar",
-      icon: "📅",
-      connected: true,
-      description: "مزامنة المهام والأحداث مع Google Calendar",
-      status: "متصل",
-      lastSync: "منذ 5 دقائق"
-    },
-    {
-      name: "Microsoft Outlook",
-      icon: "📧",
-      connected: false,
-      description: "ربط البريد الإلكتروني والتقويم",
-      status: "غير متصل",
-      lastSync: "لم يتم"
-    },
-    {
-      name: "Notion",
-      icon: "📝",
-      connected: false,
-      description: "مزامنة الملاحظات والمشاريع",
-      status: "غير متصل",
-      lastSync: "لم يتم"
-    },
-    {
-      name: "Slack",
-      icon: "💬",
-      connected: false,
-      description: "مشاركة المهام في قنوات Slack",
-      status: "غير متصل",
-      lastSync: "لم يتم"
-    }
-  ];
-
   return (
     <div className={`min-h-screen bg-background p-3 sm:p-6 ${isRTL ? 'rtl' : 'ltr'}`} dir={dir}>
       <div className="max-w-4xl mx-auto space-y-3 sm:space-y-6">
@@ -203,40 +168,40 @@ const Settings = () => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="lastName">الاسم الأخير</Label>
+                    <Label htmlFor="lastName">{t('settings.lastName')}</Label>
                     <Input 
                       id="lastName" 
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      placeholder="أدخل الاسم الأخير"
+                      placeholder={t('settings.lastNamePlaceholder')}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email">البريد الإلكتروني</Label>
+                    <Label htmlFor="email">{t('settings.email')}</Label>
                     <Input 
                       id="email" 
                       type="email" 
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="example@email.com"
+                      placeholder={t('settings.emailPlaceholder')}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="phone">رقم الهاتف</Label>
+                    <Label htmlFor="phone">{t('settings.phone')}</Label>
                     <Input 
                       id="phone" 
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+966501234567"
+                      placeholder={t('settings.phonePlaceholder')}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="bio">نبذة شخصية</Label>
+                  <Label htmlFor="bio">{t('settings.bio')}</Label>
                   <Textarea 
                     id="bio" 
-                    placeholder="اكتب نبذة عن نفسك..."
+                    placeholder={t('settings.bioPlaceholder')}
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
                   />
@@ -249,8 +214,8 @@ const Settings = () => {
                 >
                   {isSaving ? (
                     <>
-                      <Loader2 className="w-4 h-4 ml-2 animate-spin" />
-                      جاري الحفظ...
+                      <Loader2 className={`w-4 h-4 ${isRTL ? 'ml-2' : 'mr-2'} animate-spin`} />
+                      {t('settings.saving')}
                     </>
                   ) : (
                     <>

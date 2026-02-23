@@ -30,20 +30,20 @@ const Login = () => {
     setIsLoading(true);
     
     try {
-      // استدعاء خدمة تسجيل الدخول
+      // Call login service
       const userData = await authService.login({ email, password });
       
-      // تحديث حالة المصادقة
+      // Update auth state
       login(userData, userData.token);
       
-      // عرض رسالة نجاح
+      // Show success toast
       toast({
         title: t('auth.loginSuccess'),
         description: t('auth.loginWelcome'),
         variant: "success",
       });
       
-      // الانتقال إلى لوحة التحكم
+      // Navigate to dashboard
       navigate("/dashboard");
     } catch (err) {
       if (err instanceof Error) {

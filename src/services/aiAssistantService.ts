@@ -2,8 +2,9 @@ import axios from 'axios';
 import { API_URL, STORAGE_KEYS } from '@/config';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { tFromStorage } from '@/i18n/serviceTranslator';
 
-// أنواع البيانات
+// Data types
 export type AssistantMessageType = 'text' | 'suggestion' | 'analysis' | 'motivation';
 
 export interface AssistantMessage {
@@ -42,7 +43,7 @@ export interface GoalBreakdown {
   }[];
 }
 
-// مخزن Zustand للمساعد الذكي
+// Zustand store for AI assistant
 interface AIAssistantStore {
   messages: AssistantMessage[];
   isAnalyzing: boolean;
@@ -58,7 +59,7 @@ interface AIAssistantStore {
   removeGoalBreakdown: (goalId: string) => void;
 }
 
-export const useAIAssistantStore = create<AIAssistantStore>(
+export const useAIAssistantStore = create<AIAssistantStore>()(
   persist(
     (set) => ({
       messages: [],
@@ -66,197 +67,206 @@ export const useAIAssistantStore = create<AIAssistantStore>(
       productivityAnalysis: null,
       moodAnalysis: null,
       goalBreakdowns: [],
-      addMessage: (message) => set((state) => ({
-        messages: [...state.messages, message]
-      })),
+      addMessage: (message) =>
+        set((state) => ({
+          messages: [...state.messages, message],
+        })),
       clearMessages: () => set({ messages: [] }),
       setIsAnalyzing: (isAnalyzing) => set({ isAnalyzing }),
       setProductivityAnalysis: (analysis) => set({ productivityAnalysis: analysis }),
       setMoodAnalysis: (analysis) => set({ moodAnalysis: analysis }),
-      addGoalBreakdown: (breakdown) => set((state) => ({
-        goalBreakdowns: [...state.goalBreakdowns.filter(b => b.goalId !== breakdown.goalId), breakdown]
-      })),
-      removeGoalBreakdown: (goalId) => set((state) => ({
-        goalBreakdowns: state.goalBreakdowns.filter(b => b.goalId !== goalId)
-      }))
+      addGoalBreakdown: (breakdown) =>
+        set((state) => ({
+          goalBreakdowns: [...state.goalBreakdowns.filter((b) => b.goalId !== breakdown.goalId), breakdown],
+        })),
+      removeGoalBreakdown: (goalId) =>
+        set((state) => ({
+          goalBreakdowns: state.goalBreakdowns.filter((b) => b.goalId !== goalId),
+        })),
     }),
     {
       name: 'ai-assistant-storage',
       partialize: (state) => ({
-        messages: state.messages.slice(-20), // حفظ آخر 20 رسالة فقط
+        messages: state.messages.slice(-20), // Keep last 20 messages only
         productivityAnalysis: state.productivityAnalysis,
         moodAnalysis: state.moodAnalysis,
-        goalBreakdowns: state.goalBreakdowns
-      })
+        goalBreakdowns: state.goalBreakdowns,
+      }),
     }
   )
 );
 
-// بيانات تجريبية للتحليلات
-const mockProductivityAnalysis: ProductivityAnalysis = {
-  mostProductiveDay: 'الثلاثاء',
-  mostProductiveTime: '10:00 - 12:00',
+// Mock analysis data (localized at runtime)
+const createMockProductivityAnalysis = (): ProductivityAnalysis => ({
+  mostProductiveDay: tFromStorage('aiAssistant.mock.productivity.mostProductiveDay'),
+  mostProductiveTime: tFromStorage('aiAssistant.mock.productivity.mostProductiveTime'),
   completionRate: 78,
   suggestedImprovements: [
-    'جدولة المهام الصعبة في فترة الصباح',
-    'أخذ استراحات قصيرة كل 45 دقيقة',
-    'تقليل الاجتماعات في فترة ما بعد الظهر'
-  ]
-};
+    tFromStorage('aiAssistant.mock.productivity.suggestedImprovements.morningHardTasks'),
+    tFromStorage('aiAssistant.mock.productivity.suggestedImprovements.shortBreaks'),
+    tFromStorage('aiAssistant.mock.productivity.suggestedImprovements.fewerAfternoonMeetings'),
+  ],
+});
 
-const mockMoodAnalysis: MoodAnalysis = {
+const createMockMoodAnalysis = (): MoodAnalysis => ({
   averageMood: 7.5,
   moodTrend: 'improving',
   correlations: {
     productivity: 0.8,
     sleep: 0.7,
-    exercise: 0.6
+    exercise: 0.6,
   },
   suggestions: [
-    'ممارسة التأمل لمدة 10 دقائق يومياً',
-    'زيادة النشاط البدني',
-    'الحفاظ على روتين نوم منتظم'
-  ]
-};
+    tFromStorage('aiAssistant.mock.mood.suggestions.meditation'),
+    tFromStorage('aiAssistant.mock.mood.suggestions.moreActivity'),
+    tFromStorage('aiAssistant.mock.mood.suggestions.sleepRoutine'),
+  ],
+});
 
-const mockGoalBreakdown: GoalBreakdown = {
-  goalId: '1',
-  goalTitle: 'إتقان الذكاء الاصطناعي',
+const createMockGoalBreakdown = (goalId: string): GoalBreakdown => ({
+  goalId,
+  goalTitle: tFromStorage('aiAssistant.mock.goalBreakdown.goalTitle'),
   suggestedTasks: [
     {
-      title: 'قراءة كتاب مقدمة في الذكاء الاصطناعي',
+      title: tFromStorage('aiAssistant.mock.goalBreakdown.tasks.readIntroBook'),
       estimatedDuration: 120,
       suggestedTime: '19:00',
-      priority: 'high'
+      priority: 'high',
     },
     {
-      title: 'إكمال دورة تعليمية عبر الإنترنت',
+      title: tFromStorage('aiAssistant.mock.goalBreakdown.tasks.completeOnlineCourse'),
       estimatedDuration: 60,
       suggestedTime: '10:00',
-      priority: 'medium'
+      priority: 'medium',
     },
     {
-      title: 'تطبيق مشروع صغير باستخدام TensorFlow',
+      title: tFromStorage('aiAssistant.mock.goalBreakdown.tasks.buildTensorflowProject'),
       estimatedDuration: 180,
       suggestedTime: '14:00',
-      priority: 'low'
-    }
-  ]
-};
+      priority: 'low',
+    },
+  ],
+});
 
-// خدمة المساعد الذكي
+const createMockSuggestions = (): string[] => [
+  tFromStorage('aiAssistant.mock.suggestions.scheduleMorning'),
+  tFromStorage('aiAssistant.mock.suggestions.smallTaskEarly'),
+  tFromStorage('aiAssistant.mock.suggestions.breakDownGoal'),
+  tFromStorage('aiAssistant.mock.suggestions.weekProgress'),
+  tFromStorage('aiAssistant.mock.suggestions.focusTimeWindow'),
+];
+
+const createMockResponses = (): string[] => [
+  tFromStorage('aiAssistant.mock.responses.organizePriorities'),
+  tFromStorage('aiAssistant.mock.responses.morningHardTasks'),
+  tFromStorage('aiAssistant.mock.responses.lowPriorityReminders'),
+  tFromStorage('aiAssistant.mock.responses.moodImprovesEarly'),
+  tFromStorage('aiAssistant.mock.responses.breakIntoSteps'),
+];
+
+// AI assistant service
 const aiAssistantService = {
   /**
-   * الحصول على تحليل الإنتاجية
+   * Get productivity analysis
    */
   getProductivityAnalysis: async (): Promise<ProductivityAnalysis> => {
     try {
       const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
       if (!token) {
-        throw new Error('المستخدم غير مسجل الدخول');
+        throw new Error('User not logged in');
       }
 
-      // في بيئة الإنتاج، سنستخدم طلب API حقيقي
+      // In production, we would use a real API request
       // const response = await axios.get(`${API_URL}/ai/productivity-analysis`, {
       //   headers: { Authorization: `Bearer ${token}` }
       // });
       // return response.data;
 
-      // للاختبار، نستخدم بيانات تجريبية
+      // Mock data
       return new Promise(resolve => {
         setTimeout(() => {
-          resolve(mockProductivityAnalysis);
-        }, 1500); // تأخير لمحاكاة طلب الشبكة
+          resolve(createMockProductivityAnalysis());
+        }, 1500); // simulate network delay
       });
     } catch (error) {
-      console.error('فشل في الحصول على تحليل الإنتاجية:', error);
+      console.error('Failed to get productivity analysis:', error);
       throw error;
     }
   },
 
   /**
-   * الحصول على تحليل المزاج
+   * Get mood analysis
    */
   getMoodAnalysis: async (): Promise<MoodAnalysis> => {
     try {
       const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
       if (!token) {
-        throw new Error('المستخدم غير مسجل الدخول');
+        throw new Error('User not logged in');
       }
 
-      // في بيئة الإنتاج، سنستخدم طلب API حقيقي
+      // In production, we would use a real API request
       // const response = await axios.get(`${API_URL}/ai/mood-analysis`, {
       //   headers: { Authorization: `Bearer ${token}` }
       // });
       // return response.data;
 
-      // للاختبار، نستخدم بيانات تجريبية
+      // Mock data
       return new Promise(resolve => {
         setTimeout(() => {
-          resolve(mockMoodAnalysis);
-        }, 1500); // تأخير لمحاكاة طلب الشبكة
+          resolve(createMockMoodAnalysis());
+        }, 1500); // simulate network delay
       });
     } catch (error) {
-      console.error('فشل في الحصول على تحليل المزاج:', error);
+      console.error('Failed to get mood analysis:', error);
       throw error;
     }
   },
 
   /**
-   * تحليل هدف وتقسيمه إلى مهام
+   * Analyze a goal and break it down into tasks
    */
   analyzeGoal: async (goalId: string): Promise<GoalBreakdown> => {
     try {
       const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
       if (!token) {
-        throw new Error('المستخدم غير مسجل الدخول');
+        throw new Error('User not logged in');
       }
 
-      // في بيئة الإنتاج، سنستخدم طلب API حقيقي
+      // In production, we would use a real API request
       // const response = await axios.get(`${API_URL}/ai/goal-analysis/${goalId}`, {
       //   headers: { Authorization: `Bearer ${token}` }
       // });
       // return response.data;
 
-      // للاختبار، نستخدم بيانات تجريبية
+      // Mock data
       return new Promise(resolve => {
         setTimeout(() => {
-          resolve({
-            ...mockGoalBreakdown,
-            goalId
-          });
-        }, 2000); // تأخير لمحاكاة طلب الشبكة
+          resolve(createMockGoalBreakdown(goalId));
+        }, 2000); // simulate network delay
       });
     } catch (error) {
-      console.error('فشل في تحليل الهدف:', error);
+      console.error('Failed to analyze goal:', error);
       throw error;
     }
   },
 
   /**
-   * الحصول على اقتراح من المساعد الذكي
+   * Get a suggestion from the assistant
    */
   getSuggestion: async (): Promise<AssistantMessage> => {
     try {
       const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
       if (!token) {
-        throw new Error('المستخدم غير مسجل الدخول');
+        throw new Error('User not logged in');
       }
 
-      // في بيئة الإنتاج، سنستخدم طلب API حقيقي
+      // In production, we would use a real API request
       // const response = await axios.get(`${API_URL}/ai/suggestion`, {
       //   headers: { Authorization: `Bearer ${token}` }
       // });
       // return response.data;
 
-      // للاختبار، نستخدم بيانات تجريبية
-      const suggestions = [
-        'لاحظت أنك تكمل معظم مهامك في الصباح. هل تريد أن أقترح جدولًا يستفيد من هذا النمط؟',
-        'يبدو أن مزاجك يتحسن عندما تكمل المهام في وقت مبكر. حاول البدء بمهمة صغيرة كل يوم!',
-        'هل تعلم أن تقسيم هدفك الكبير إلى مهام أصغر يمكن أن يزيد من فرص إكماله بنسبة 70٪؟',
-        'لقد أكملت 80٪ من مهامك هذا الأسبوع! استمر في العمل الجيد!',
-        'أفضل وقت للتركيز على المهام الصعبة هو بين الساعة 9 و 11 صباحًا وفقًا لأنماطك.'
-      ];
+      const suggestions = createMockSuggestions();
 
       return new Promise(resolve => {
         setTimeout(() => {
@@ -266,38 +276,31 @@ const aiAssistantService = {
             type: 'suggestion',
             timestamp: new Date()
           });
-        }, 1000); // تأخير لمحاكاة طلب الشبكة
+        }, 1000); // simulate network delay
       });
     } catch (error) {
-      console.error('فشل في الحصول على اقتراح:', error);
+      console.error('Failed to get suggestion:', error);
       throw error;
     }
   },
 
   /**
-   * إرسال رسالة إلى المساعد الذكي والحصول على رد
+   * Send a message and get a response
    */
   sendMessage: async (message: string): Promise<AssistantMessage> => {
     try {
       const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
       if (!token) {
-        throw new Error('المستخدم غير مسجل الدخول');
+        throw new Error('User not logged in');
       }
 
-      // في بيئة الإنتاج، سنستخدم طلب API حقيقي
+      // In production, we would use a real API request
       // const response = await axios.post(`${API_URL}/ai/chat`, { message }, {
       //   headers: { Authorization: `Bearer ${token}` }
       // });
       // return response.data;
 
-      // للاختبار، نستخدم بيانات تجريبية
-      const responses = [
-        'يمكنني مساعدتك في تنظيم مهامك بشكل أفضل. ما هي أولوياتك الحالية؟',
-        'بناءً على أنماطك السابقة، أقترح العمل على المهام الصعبة في الصباح عندما يكون تركيزك في أعلى مستوياته.',
-        'لاحظت أنك تميل إلى تأجيل المهام ذات الأولوية المنخفضة. هل تريد مني تذكيرك بها؟',
-        'تحليل بياناتك يظهر أن مزاجك يتحسن عندما تكمل المهام في وقت مبكر من اليوم. هل ترغب في تجربة جدول جديد؟',
-        'أرى أنك تعمل على هدف طويل المدى. دعني أساعدك في تقسيمه إلى خطوات أصغر يمكن تحقيقها.'
-      ];
+      const responses = createMockResponses();
 
       return new Promise(resolve => {
         setTimeout(() => {
@@ -307,10 +310,10 @@ const aiAssistantService = {
             type: 'text',
             timestamp: new Date()
           });
-        }, 1500); // تأخير لمحاكاة طلب الشبكة
+        }, 1500); // simulate network delay
       });
     } catch (error) {
-      console.error('فشل في إرسال الرسالة:', error);
+      console.error('Failed to send message:', error);
       throw error;
     }
   }

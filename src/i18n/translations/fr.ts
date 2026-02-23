@@ -82,6 +82,9 @@ export const fr: TranslationKeys = {
   // Tasks
   tasks: {
     title: "Tâches",
+    defaults: {
+      generalCategory: "Général",
+    },
     addTask: "Ajouter une tâche",
     newTask: "Nouvelle tâche",
     editTask: "Modifier la tâche",
@@ -169,19 +172,105 @@ export const fr: TranslationKeys = {
 
   // Mood
   mood: {
-    title: "Suivi d'humeur",
-    howFeeling: "Comment vous sentez-vous ?",
-    moods: {
-      happy: "Heureux",
-      good: "Bien",
-      neutral: "Neutre",
-      sad: "Triste",
-      stressed: "Stressé",
+    title: "Humeur",
+    headerTitle: "Suivi de l’humeur et de l’énergie",
+    headerSubtitle: "Comprenez votre état mental et son lien avec la productivité",
+    quickLog: "Saisie rapide",
+    filters: {
+      title: "Filtrer les entrées",
+      all: "Tout",
+      thisWeek: "Cette semaine",
+      thisMonth: "Ce mois-ci",
+      highMood: "Bonne humeur",
+      lowMood: "Humeur basse",
     },
-    addNote: "Ajouter une note",
-    notePlaceholder: "Qu'avez-vous en tête ?",
-    history: "Historique d'humeur",
-    noHistory: "Pas encore d'entrées d'humeur",
+    stats: {
+      avgMood: "Humeur moyenne",
+      avgEnergy: "Énergie moyenne",
+      avgProductivity: "Productivité moyenne",
+      trackingDays: "Jours de suivi",
+    },
+    today: {
+      title: "Point du jour",
+      howFeel: "Comment vous sentez-vous aujourd’hui ?",
+      energyLevel: "Niveau d’énergie",
+      notesOptional: "Notes (optionnel)",
+      notesPlaceholder: "Comment s’est passée votre journée ? Qu’est-ce qui a influencé votre humeur ?",
+      saveEntry: "Enregistrer",
+    },
+    scale: {
+      bad: "Mauvais",
+      excellent: "Excellent",
+      low: "Faible",
+      high: "Élevé",
+    },
+    ai: {
+      title: "Analyse intelligente de l’humeur",
+      tipLabel: "💡 Astuce",
+    },
+    correlation: {
+      strong: {
+        title: "Forte corrélation positive",
+        description: "Votre humeur influence fortement votre productivité",
+        suggestion: "Gardez les activités qui améliorent votre humeur",
+      },
+      moderate: {
+        title: "Corrélation modérée",
+        description: "L’humeur a un effet modéré sur la productivité",
+        suggestion: "Concentrez-vous sur des techniques de gestion de l’humeur",
+      },
+    },
+    tabs: {
+      week: "Semaine",
+      month: "Mois",
+      year: "Année",
+    },
+    history: {
+      last7Days: "7 derniers jours",
+      calendarView: "Vue calendrier",
+      badges: {
+        mood: "Humeur : {{value}}/10",
+        energy: "Énergie : {{value}}/10",
+        productivity: "Productivité : {{value}}%",
+      },
+      mini: {
+        mood: "Humeur",
+        energy: "Énergie",
+        productivity: "Productivité",
+      },
+    },
+    year: {
+      title: "Statistiques annuelles",
+      bestMood: "Meilleure humeur",
+      highestEnergy: "Énergie maximale",
+      trackingDays: "Jours de suivi",
+      monthlyTrends: "Tendances mensuelles",
+      row: {
+        mood: "Humeur",
+        energy: "Énergie",
+        productivity: "Productivité",
+      },
+    },
+    moodLevels: {
+      veryBad: "Très mauvais",
+      bad: "Mauvais",
+      notGood: "Pas bien",
+      okay: "Correct",
+      good: "Bien",
+      veryGood: "Très bien",
+      excellent: "Excellent",
+      great: "Génial",
+      amazing: "Incroyable",
+      onTop: "Au top",
+    },
+    sampleNotes: {
+      greatDay: "Super journée ! J’ai terminé mes tâches facilement",
+      bitTired: "Je me sens un peu fatigué",
+      bestState: "Au meilleur de ma forme ! Beaucoup d’énergie",
+      goodBalanced: "Une journée bien équilibrée",
+      hardToFocus: "Difficile de me concentrer",
+      excitedAchievement: "Je me sens motivé et accompli",
+    },
   },
 
   // Settings
@@ -264,6 +353,104 @@ export const fr: TranslationKeys = {
     greeting: "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
   },
 
+  aiAssistant: {
+    tabs: {
+      chat: "Chat",
+      productivity: "Productivité",
+      mood: "Humeur",
+      goals: "Objectifs",
+    },
+    chat: {
+      inputPlaceholder: "Écrivez votre message ici...",
+      getSuggestionTitle: "Obtenir une suggestion",
+    },
+    common: {
+      noData: "Aucune donnée disponible",
+      minutes: "{{minutes}} min",
+    },
+    errors: {
+      sendMessage: "Échec de l'envoi du message. Veuillez réessayer.",
+      productivity: "Impossible d'obtenir l'analyse de productivité. Veuillez réessayer.",
+      mood: "Impossible d'obtenir l'analyse de l'humeur. Veuillez réessayer.",
+    },
+    productivity: {
+      analyzing: "Analyse des données de productivité...",
+      completionRate: "Taux d'achèvement des tâches",
+      timesTitle: "Moments de productivité",
+      mostProductiveDay: "Jour le plus productif",
+      mostProductiveTime: "Période la plus productive",
+      improvementsTitle: "Suggestions pour améliorer la productivité",
+      analyzeButton: "Analyser la productivité",
+    },
+    mood: {
+      analyzing: "Analyse des données d'humeur...",
+      averageMood: "Humeur moyenne",
+      correlationsTitle: "Corrélations",
+      correlations: {
+        productivity: "Productivité",
+        sleep: "Sommeil",
+        exercise: "Exercice",
+      },
+      suggestionsTitle: "Suggestions pour améliorer l'humeur",
+      analyzeButton: "Analyser l'humeur",
+      trends: {
+        improving: "En amélioration",
+        declining: "En baisse",
+        stable: "Stable",
+      },
+    },
+    goals: {
+      suggestedTasks: "Tâches suggérées :",
+      noGoals: "Aucun objectif analysé pour le moment",
+      hint: "Analysez un objectif depuis la page Objectifs",
+    },
+    priority: {
+      high: "Élevée",
+      medium: "Moyenne",
+      low: "Faible",
+    },
+    mock: {
+      productivity: {
+        mostProductiveDay: "Mardi",
+        mostProductiveTime: "10:00 - 12:00",
+        suggestedImprovements: {
+          morningHardTasks: "Planifier les tâches difficiles le matin",
+          shortBreaks: "Faire de courtes pauses toutes les 45 minutes",
+          fewerAfternoonMeetings: "Réduire les réunions l'après-midi",
+        },
+      },
+      mood: {
+        suggestions: {
+          meditation: "Pratiquer la méditation 10 minutes par jour",
+          moreActivity: "Augmenter l'activité physique",
+          sleepRoutine: "Maintenir une routine de sommeil régulière",
+        },
+      },
+      goalBreakdown: {
+        goalTitle: "Maîtriser l'intelligence artificielle",
+        tasks: {
+          readIntroBook: "Lire un livre d'introduction à l'IA",
+          completeOnlineCourse: "Suivre un cours en ligne",
+          buildTensorflowProject: "Réaliser un petit projet avec TensorFlow",
+        },
+      },
+      suggestions: {
+        scheduleMorning: "J'ai remarqué que vous terminez la plupart de vos tâches le matin. Voulez-vous que je vous propose un planning basé sur ce modèle ?",
+        smallTaskEarly: "Votre humeur semble s'améliorer lorsque vous terminez des tâches tôt. Essayez de commencer par une petite tâche chaque jour !",
+        breakDownGoal: "Saviez-vous que découper un grand objectif en petites tâches peut augmenter les chances de réussite de 70 % ?",
+        weekProgress: "Vous avez terminé 80 % de vos tâches cette semaine ! Continuez comme ça !",
+        focusTimeWindow: "D'après vos habitudes, le meilleur moment pour se concentrer sur des tâches difficiles est entre 9 h et 11 h.",
+      },
+      responses: {
+        organizePriorities: "Je peux vous aider à mieux organiser vos tâches. Quelles sont vos priorités actuelles ?",
+        morningHardTasks: "D'après vos habitudes, je vous conseille de faire les tâches difficiles le matin, lorsque votre concentration est au maximum.",
+        lowPriorityReminders: "J'ai remarqué que vous reportez souvent les tâches à faible priorité. Voulez-vous que je vous les rappelle ?",
+        moodImprovesEarly: "Vos données montrent que votre humeur s'améliore lorsque vous terminez des tâches tôt dans la journée. Voulez-vous essayer un nouveau planning ?",
+        breakIntoSteps: "Je vois que vous travaillez sur un objectif à long terme. Je peux vous aider à le découper en étapes plus petites et réalisables.",
+      },
+    },
+  },
+
   // Notifications & Messages
   notifications: {
     success: "Succès",
@@ -276,6 +463,15 @@ export const fr: TranslationKeys = {
   landing: {
     heroTitle: "Atteignez vos objectifs avec une motivation alimentée par l'IA",
     heroSubtitle: "Suivez vos tâches, développez vos habitudes et restez motivé avec des insights intelligents",
+    hero: {
+      titlePrefix: "Atteignez vos objectifs avec",
+      animatedPhrases: {
+        ai: "l'IA",
+        peakProductivity: "une productivité maximale",
+      },
+      subtitle: "MotivAI vous aide à organiser vos tâches, atteindre vos objectifs et suivre vos progrès grâce à une IA qui comprend vos besoins et vous motive chaque jour.",
+      imageAlt: "Plateforme MotivAI pour gérer les tâches et les objectifs",
+    },
     getStarted: "Commencer",
     learnMore: "En savoir plus",
     features: {
@@ -293,6 +489,69 @@ export const fr: TranslationKeys = {
       title: "Prêt à transformer votre productivité ?",
       subtitle: "Rejoignez des milliers d'utilisateurs qui atteignent leurs objectifs",
       button: "Commencez gratuitement aujourd'hui",
+      salesModal: {
+        title: "Contacter l'équipe commerciale",
+        name: "Nom",
+        email: "E-mail",
+        message: "Message",
+        send: "Envoyer",
+        cancel: "Annuler",
+        successAlert: "Votre message a été envoyé avec succès ! Notre équipe commerciale vous contactera bientôt.",
+      },
+    },
+    featuresSection: {
+      badge: "Fonctionnalités uniques",
+      titleHighlight: "Fonctionnalités",
+      titleRest: "pour être plus productif",
+      subtitle: "Découvrez comment MotivAI peut transformer votre gestion des tâches et des objectifs grâce à des technologies d'IA avancées.",
+      cards: {
+        advancedAi: {
+          title: "IA avancée",
+          description: "Un coach intelligent qui comprend vos habitudes de travail et propose des suggestions personnalisées pour améliorer votre productivité et votre motivation quotidienne.",
+        },
+        smartGoals: {
+          title: "Gestion intelligente des objectifs",
+          description: "Définissez vos objectifs et suivez vos progrès avec une décomposition automatique des tâches et des plans d'action clairs.",
+        },
+        autoScheduling: {
+          title: "Planification automatique",
+          description: "Intégration avec Google Calendar pour planifier automatiquement vos tâches tout en évitant les conflits.",
+        },
+        analytics: {
+          title: "Analyses et statistiques",
+          description: "Rapports détaillés sur votre productivité et votre taux d'achèvement, avec des insights pour améliorer les performances.",
+        },
+        focusMode: {
+          title: "Mode concentration",
+          description: "Sessions Pomodoro personnalisées avec musique de concentration et suivi des intervalles de productivité.",
+        },
+        privacy: {
+          title: "Sécurité et confidentialité",
+          description: "Vos données sont protégées selon des normes de sécurité élevées, avec des options de contrôle de la confidentialité.",
+        },
+      },
+      highlights: {
+        tasks: {
+          imageAlt: "Gestion des tâches",
+          title: "Gestion avancée des tâches",
+          description: "Un système intelligent pour organiser vos tâches avec estimation du temps, priorisation automatique et suivi visuel des progrès.",
+          bullets: {
+            autoPrioritization: "Priorisation automatique",
+            smartEstimation: "Estimation intelligente du temps",
+            adaptiveReminders: "Rappels personnalisés et adaptatifs",
+          },
+        },
+        goals: {
+          imageAlt: "Suivi des objectifs",
+          title: "Atteignez vos objectifs pas à pas",
+          description: "Transformez vos ambitions en plans d'action clairs avec suivi continu des progrès et conseils intelligents pour réussir.",
+          bullets: {
+            breakdown: "Découper les objectifs en étapes actionnables",
+            visualTracking: "Suivi visuel des progrès et des réussites",
+            smartMotivation: "Motivation intelligente et conseils personnalisés",
+          },
+        },
+      },
     },
   },
 
@@ -302,6 +561,125 @@ export const fr: TranslationKeys = {
     privacy: "Politique de confidentialité",
     terms: "Conditions d'utilisation",
     contact: "Nous contacter",
+    description: "Une plateforme intelligente pour gérer les tâches et les objectifs, afin d'atteindre une productivité maximale grâce à une IA avancée.",
+    location: "Bani-Suef, Égypte",
+    copyright: "© {{year}} MotivAI.",
+    sections: {
+      support: "Support",
+      company: "Entreprise",
+      legal: "Légal",
+    },
+    links: {
+      contact: "Nous contacter",
+      about: "À propos de MotivAI",
+      blog: "Blog",
+      terms: "Conditions générales",
+      privacy: "Politique de confidentialité",
+    },
+  },
+
+  // Test Page
+  test: {
+    pageTitle: "Page de test de l'application",
+    cards: {
+      basicTests: {
+        title: "Tests des fonctionnalités de base",
+        description: "Tester l'authentification et les fonctionnalités de base",
+      },
+      api: {
+        title: "Test de connexion API",
+        description: "Vérifier la connexion au serveur API",
+      },
+      ai: {
+        title: "Test de l'assistant IA",
+        description: "Tester les fonctionnalités de l'assistant IA",
+      },
+      buttons: {
+        title: "Test des boutons",
+        description: "Tester les interactions des boutons dans l'application",
+      },
+      database: {
+        title: "Test de la base de données",
+        description: "Tester les opérations de la base de données",
+      },
+      appStatus: {
+        title: "État de l'application",
+        description: "Résumé de l'état de l'application et des tests",
+      },
+    },
+    tests: {
+      login: "Test de connexion",
+      logout: "Test de déconnexion",
+      buttons: "Test des boutons",
+      database: "Test de la base de données",
+    },
+    status: {
+      success: "Succès",
+      failure: "Échec",
+    },
+    actions: {
+      running: "Exécution...",
+      runTests: "Lancer les tests",
+      testing: "Test en cours...",
+      testConnection: "Tester la connexion",
+      activateAi: "Activer l'assistant IA",
+      testButtons: "Tester les boutons",
+      testDatabase: "Tester la base de données",
+    },
+    toasts: {
+      testsSuccessTitle: "Tests réussis",
+      testsFailureTitle: "Certains tests ont échoué",
+      testsSuccessDesc: "Tous les tests ont été réussis !",
+      testsFailureDesc: "Certains tests ont échoué. Veuillez consulter les résultats.",
+      errorTitle: "Erreur",
+      errorRunningTestsDesc: "Une erreur s'est produite lors de l'exécution des tests.",
+      apiSuccessTitle: "Connexion réussie",
+      apiFailureTitle: "Échec de connexion",
+      apiSuccessDesc: "Connexion au serveur API réussie !",
+      apiFailureDesc: "Impossible de se connecter au serveur API. Veuillez vérifier vos paramètres de connexion.",
+      errorTestingApiDesc: "Une erreur s'est produite lors du test de la connexion API.",
+      aiActivatedTitle: "Assistant IA activé",
+      aiActivatedDesc: "Vous pouvez maintenant utiliser l'assistant IA via le bouton en bas de l'écran.",
+      testSuccessTitle: "Test réussi",
+      testFailureTitle: "Test échoué",
+      buttonsSuccessDesc: "Les boutons ont été testés avec succès !",
+      buttonsFailureDesc: "Le test des boutons a échoué.",
+      databaseSuccessDesc: "Les opérations de base de données ont été testées avec succès !",
+      databaseFailureDesc: "Le test des opérations de base de données a échoué.",
+    },
+    errors: {
+      runTests: "Erreur lors de l'exécution des tests :",
+      testApi: "Erreur lors du test de la connexion API :",
+    },
+    apiStatus: {
+      connectedTitle: "Connexion réussie",
+      failedTitle: "Échec de connexion",
+      connectedDesc: "Connexion au serveur API réussie. Vous pouvez maintenant utiliser les fonctionnalités de l'application.",
+      failedDesc: "Impossible de se connecter au serveur API. Veuillez vérifier vos paramètres ou réessayer plus tard.",
+    },
+    aiStats: {
+      messages: "Messages",
+      productivity: "Analyse de productivité",
+      mood: "Analyse de l'humeur",
+      goals: "Analyse des objectifs",
+      available: "Disponible",
+      notAvailable: "Non disponible",
+      goalsCount: "{{count}} objectifs",
+    },
+    appStatus: {
+      auth: {
+        title: "Authentification",
+        description: "Les pages de connexion et d'inscription sont reliées aux services d'authentification. Les utilisateurs peuvent créer des comptes et se connecter.",
+      },
+      mobile: {
+        title: "Compatibilité mobile",
+        description: "L'interface est optimisée pour les appareils mobiles. Les utilisateurs peuvent accéder à l'application depuis n'importe quel appareil.",
+      },
+      buttonsDb: {
+        title: "Boutons et base de données",
+        description: "Les boutons et les opérations de base de données ont été testés pour garantir leur bon fonctionnement. Les utilisateurs peuvent interagir avec l'application en toute fluidité.",
+      },
+    },
   },
 
   // Errors
@@ -313,6 +691,29 @@ export const fr: TranslationKeys = {
     serverErrorMessage: "Une erreur s'est produite. Veuillez réessayer plus tard.",
     networkError: "Erreur réseau",
     networkErrorMessage: "Veuillez vérifier votre connexion Internet.",
+    service: {
+      serverConnection: "Erreur de connexion au serveur",
+      tasks: {
+        fetch: "Erreur lors de la récupération des tâches",
+        notFound: "Tâche introuvable",
+        create: "Erreur lors de la création de la tâche",
+        update: "Erreur lors de la mise à jour de la tâche",
+        delete: "Erreur lors de la suppression de la tâche",
+      },
+      goals: {
+        fetch: "Erreur lors de la récupération des objectifs",
+        notFound: "Objectif introuvable",
+        create: "Erreur lors de la création de l'objectif",
+        update: "Erreur lors de la mise à jour de l'objectif",
+        delete: "Erreur lors de la suppression de l'objectif",
+      },
+      auth: {
+        register: "Erreur lors de l'inscription",
+        invalidCredentials: "E-mail ou mot de passe incorrect",
+        updateProfile: "Erreur lors de la mise à jour du profil",
+        changePassword: "Erreur lors du changement de mot de passe",
+      },
+    },
   },
 
   // Time & Dates

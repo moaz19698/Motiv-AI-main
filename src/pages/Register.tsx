@@ -10,11 +10,13 @@ import { useToast } from "@/components/ui/use-toast";
 import authService from "@/services/authService";
 import { useAuth } from "@/context/auth-context";
 import BrandLogo from "@/components/BrandLogo";
+import { useLanguage } from "@/i18n";
 
 const Register = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { login } = useAuth();
+  const { t, dir, isRTL } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -28,48 +30,48 @@ const Register = () => {
     e.preventDefault();
     setError("");
 
-    // التحقق من تطابق كلمات المرور
+    // Validate password confirmation
     if (password !== confirmPassword) {
-      setError("كلمات المرور غير متطابقة");
+      setError(t('auth.passwordMismatch'));
       return;
     }
 
-    // التحقق من الموافقة على الشروط
+    // Validate acceptance of terms
     if (!agreeTerms) {
-      setError("يجب الموافقة على الشروط والأحكام للمتابعة");
+      setError(t('auth.mustAgreeTerms'));
       return;
     }
 
     setIsLoading(true);
     
     try {
-      // استدعاء خدمة إنشاء الحساب
+      // Call register service
       const userData = await authService.register({ name, email, password });
       
-      // تحديث حالة المصادقة
+      // Update auth state
       login(userData, userData.token);
       
-      // عرض رسالة نجاح
+      // Show success toast
       toast({
-        title: "تم إنشاء الحساب بنجاح",
-        description: "مرحبًا بك في تطبيق MotivAI",
+        title: t('auth.registerSuccess'),
+        description: t('auth.registerWelcome'),
         variant: "success",
       });
       
-      // الانتقال إلى لوحة التحكم
+      // Navigate to dashboard
       navigate("/dashboard");
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);
       } else {
-        setError("حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى.");
+        setError(t('auth.registerError'));
       }
     } finally {
       setIsLoading(false);
     }
   };
 
-  // التحقق من قوة كلمة المرور
+  // Password strength indicator
   const getPasswordStrength = () => {
     if (!password) return { strength: 0, text: "" };
     
@@ -86,23 +88,23 @@ const Register = () => {
     switch (strength) {
       case 0:
       case 1:
-        text = "ضعيفة جداً";
+        text = t('auth.passwordStrength.veryWeak');
         color = "bg-destructive";
         break;
       case 2:
-        text = "ضعيفة";
+        text = t('auth.passwordStrength.weak');
         color = "bg-destructive/70";
         break;
       case 3:
-        text = "متوسطة";
+        text = t('auth.passwordStrength.medium');
         color = "bg-amber-500";
         break;
       case 4:
-        text = "قوية";
+        text = t('auth.passwordStrength.strong');
         color = "bg-lime-500";
         break;
       case 5:
-        text = "قوية جداً";
+        text = t('auth.passwordStrength.veryStrong');
         color = "bg-success";
         break;
     }
@@ -113,16 +115,16 @@ const Register = () => {
   const passwordStrength = getPasswordStrength();
 
   return (
-    <div className="min-h-screen bg-gradient-soft flex flex-col items-center justify-center p-4 rtl">
+    <div className={`min-h-screen bg-gradient-soft flex flex-col items-center justify-center p-4 ${isRTL ? 'rtl' : 'ltr'}`} dir={dir}>
       <div className="w-full max-w-md">
         {/* Logo */}
         <BrandLogo className="mb-8 w-fit mx-auto" size="lg" />
 
         <Card className="border-border shadow-medium">
           <CardHeader className="space-y-1">
-            <CardTitle className="text-2xl font-bold text-center">إنشاء حساب جديد</CardTitle>
+            <CardTitle className="text-2xl font-bold text-center">{t('auth.registerTitle')}</CardTitle>
             <CardDescription className="text-center text-muted-foreground">
-              أدخل بياناتك لإنشاء حساب جديد
+              {t('auth.registerSubtitle')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -133,14 +135,14 @@ const Register = () => {
             )}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name">الاسم الكامل</Label>
+                <Label htmlFor="name">{t('auth.fullName')}</Label>
                 <div className="relative">
-                  <User className="absolute right-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                  <User className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-2.5 h-5 w-5 text-muted-foreground`} />
                   <Input
                     id="name"
                     type="text"
-                    placeholder="محمد أحمد"
-                    className="pr-10"
+                    placeholder={t('auth.fullNamePlaceholder')}
+                    className={isRTL ? 'pr-10' : 'pl-10'}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -148,14 +150,14 @@ const Register = () => {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email">البريد الإلكتروني</Label>
+                <Label htmlFor="email">{t('auth.email')}</Label>
                 <div className="relative">
-                  <Mail className="absolute right-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                  <Mail className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-2.5 h-5 w-5 text-muted-foreground`} />
                   <Input
                     id="email"
                     type="email"
-                    placeholder="your@email.com"
-                    className="pr-10"
+                    placeholder={t('auth.emailPlaceholder')}
+                    className={isRTL ? 'pr-10' : 'pl-10'}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -163,13 +165,13 @@ const Register = () => {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="password">كلمة المرور</Label>
+                <Label htmlFor="password">{t('auth.password')}</Label>
                 <div className="relative">
-                  <Lock className="absolute right-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                  <Lock className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-2.5 h-5 w-5 text-muted-foreground`} />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    className="pr-10"
+                    className={isRTL ? 'pr-10' : 'pl-10'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -177,7 +179,7 @@ const Register = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute left-3 top-2.5 text-muted-foreground hover:text-foreground"
+                    className={`absolute ${isRTL ? 'left-3' : 'right-3'} top-2.5 text-muted-foreground hover:text-foreground`}
                   >
                     {showPassword ? (
                       <EyeOff className="h-5 w-5" />
@@ -195,19 +197,19 @@ const Register = () => {
                       />
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      قوة كلمة المرور: {passwordStrength.text}
+                      {t('auth.passwordStrength.label')}: {passwordStrength.text}
                     </p>
                   </div>
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword">تأكيد كلمة المرور</Label>
+                <Label htmlFor="confirmPassword">{t('auth.confirmPassword')}</Label>
                 <div className="relative">
-                  <Lock className="absolute right-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                  <Lock className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-2.5 h-5 w-5 text-muted-foreground`} />
                   <Input
                     id="confirmPassword"
                     type={showPassword ? "text" : "password"}
-                    className="pr-10"
+                    className={isRTL ? 'pr-10' : 'pl-10'}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
@@ -225,13 +227,13 @@ const Register = () => {
                   htmlFor="terms"
                   className="text-sm font-normal cursor-pointer"
                 >
-                  أوافق على{" "}
+                  {t('auth.agreeTo')}{" "}
                   <Link to="/terms" className="text-primary hover:underline">
-                    الشروط والأحكام
+                    {t('auth.termsAndConditions')}
                   </Link>{" "}
-                  و{" "}
+                  {t('common.and')}{" "}
                   <Link to="/privacy" className="text-primary hover:underline">
-                    سياسة الخصوصية
+                    {t('auth.privacyPolicy')}
                   </Link>
                 </Label>
               </div>
@@ -240,15 +242,15 @@ const Register = () => {
                 className="w-full bg-gradient-ai hover:opacity-90"
                 disabled={isLoading}
               >
-                {isLoading ? "جاري إنشاء الحساب..." : "إنشاء حساب"}
+                {isLoading ? t('auth.registering') : t('auth.register')}
               </Button>
             </form>
           </CardContent>
           <CardFooter className="flex flex-col space-y-4">
             <div className="text-center text-sm text-muted-foreground">
-              لديك حساب بالفعل؟{" "}
+              {t('auth.hasAccount')}{" "}
               <Link to="/login" className="text-primary hover:underline">
-                تسجيل الدخول
+                {t('auth.login')}
               </Link>
             </div>
             <Button
@@ -256,8 +258,8 @@ const Register = () => {
               className="w-full"
               onClick={() => navigate("/")}
             >
-              <ArrowLeft className="ml-2 h-4 w-4" />
-              العودة للصفحة الرئيسية
+              <ArrowLeft className={`${isRTL ? 'ml-2' : 'mr-2'} h-4 w-4`} />
+              {t('auth.backToHome')}
             </Button>
           </CardFooter>
         </Card>

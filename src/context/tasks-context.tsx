@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import * as taskService from "@/services/taskService";
 import { STORAGE_KEYS } from "@/config";
+import { useLanguage } from "@/i18n";
 
 export type Task = {
   id: number;
@@ -9,7 +10,7 @@ export type Task = {
   description: string;
   dueDate: string;      // "YYYY-MM-DD"
   time: string;         // "HH:MM"
-  estimatedTime: string; // "2 ساعة"
+  estimatedTime: string; // "2 hours"
   completed: boolean;
   completionNote?: string;
   category?: string;
@@ -48,7 +49,64 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isAuthenticated = () => !!localStorage.getItem(STORAGE_KEYS.TOKEN);
+  const { t } = useLanguage();
+
+  const isAuthenticated = useCallback(
+    () => !!localStorage.getItem(STORAGE_KEYS.TOKEN),
+    []
+  );
+
+  const loadFromLocalStorage = useCallback(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Task[];
+        if (Array.isArray(parsed)) setTasks(parsed);
+      } else {
+        // Seed demo tasks (English) when no tasks exist yet.
+        setTasks([
+          {
+            id: 1,
+            title: "Review new client project",
+            description: "Review requirements and prepare an execution plan",
+            dueDate: getTodayISODate(),
+            time: "09:00",
+            estimatedTime: "2 hours",
+            completed: false,
+          },
+          {
+            id: 2,
+            title: "Write an AI article",
+            description: "Write an article about AI applications in business",
+            dueDate: getTodayISODate(),
+            time: "11:30",
+            estimatedTime: "3 hours",
+            completed: false,
+          },
+          {
+            id: 3,
+            title: "Learn what's new in React",
+            description: "Explore React 18 features and build small examples",
+            dueDate: getTodayISODate(),
+            time: "16:00",
+            estimatedTime: "4 hours",
+            completed: false,
+          },
+          {
+            id: 4,
+            title: "Development team meeting",
+            description: "Discuss the product launch plan",
+            dueDate: getTodayISODate(),
+            time: "14:00",
+            estimatedTime: "1 hour",
+            completed: false,
+          },
+        ]);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   // Fetch tasks from API or localStorage
   const fetchTasks = useCallback(async () => {
@@ -64,7 +122,7 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
           description: t.description || "",
           dueDate: t.dueDate ? new Date(t.dueDate).toISOString().split("T")[0] : getTodayISODate(),
           time: t.time || "09:00",
-          estimatedTime: t.estimatedTime || "1 ساعة",
+          estimatedTime: t.estimatedTime || "—",
           completed: t.completed || false,
           completionNote: t.completionNote,
           category: t.category,
@@ -73,7 +131,7 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
         setTasks(mappedTasks);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(mappedTasks));
       } catch (err: any) {
-        setError(err.message || "حدث خطأ في جلب المهام");
+        setError(err.message || t('errors.service.tasks.fetch'));
         // Fallback to localStorage
         loadFromLocalStorage();
       } finally {
@@ -82,59 +140,7 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
     } else {
       loadFromLocalStorage();
     }
-  }, []);
-
-  const loadFromLocalStorage = () => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Task[];
-        if (Array.isArray(parsed)) setTasks(parsed);
-      } else {
-        // seed demo tasks
-        setTasks([
-          {
-            id: 1,
-            title: "مراجعة مشروع العميل الجديد",
-            description: "مراجعة وتحليل متطلبات المشروع الجديد وإعداد خطة العمل",
-            dueDate: getTodayISODate(),
-            time: "09:00",
-            estimatedTime: "2 ساعة",
-            completed: false,
-          },
-          {
-            id: 2,
-            title: "كتابة مقال عن الذكاء الاصطناعي",
-            description: "كتابة مقال شامل عن تطبيقات الذكاء الاصطناعي في الأعمال",
-            dueDate: getTodayISODate(),
-            time: "11:30",
-            estimatedTime: "3 ساعات",
-            completed: false,
-          },
-          {
-            id: 3,
-            title: "تعلم React الجديد",
-            description: "دراسة الميزات الجديدة في React 18 وتطبيق أمثلة عملية",
-            dueDate: getTodayISODate(),
-            time: "16:00",
-            estimatedTime: "4 ساعات",
-            completed: false,
-          },
-          {
-            id: 4,
-            title: "اجتماع فريق التطوير",
-            description: "مناقشة خطة الإطلاق للمنتج الجديد",
-            dueDate: getTodayISODate(),
-            time: "14:00",
-            estimatedTime: "1 ساعة",
-            completed: false,
-          },
-        ]);
-      }
-    } catch {
-      // ignore
-    }
-  };
+  }, [isAuthenticated, loadFromLocalStorage, t]);
 
   // ✅ load initial
   useEffect(() => {
@@ -170,7 +176,7 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
           time: data.time,
           estimatedTime: data.estimatedTime,
           completed: data.completed,
-          category: data.category || "عامة",
+          category: data.category || t('tasks.defaults.generalCategory'),
         });
         // Update with server ID
         setTasks((prev) =>
@@ -251,7 +257,7 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
       getTodayTasks,
       fetchTasks,
     }),
-    [tasks, isLoading, error, fetchTasks]
+    [tasks, isLoading, error, fetchTasks, addTask, updateTask, removeTask, toggleComplete]
   );
 
   return <TasksContext.Provider value={value}>{children}</TasksContext.Provider>;

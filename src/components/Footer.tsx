@@ -1,28 +1,31 @@
 import { Mail, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import BrandLogo from "@/components/BrandLogo";
+import { useLanguage } from "@/i18n";
 
 const Footer = () => {
+  const { t, isRTL } = useLanguage();
+
   const footerLinks = {
     support: {
-      title: "الدعم",
+      title: t("footer.sections.support"),
       links: [
 
-        { name: "تواصل معنا", href: "/contact" },
+        { name: t("footer.links.contact"), href: "/contact" },
       ]
     },
     company: {
-      title: "الشركة",
+      title: t("footer.sections.company"),
       links: [
-        { name: "عن MotivAI", href: "/about" },
-        { name: "المدونة", href: "/blog" },
+        { name: t("footer.links.about"), href: "/about" },
+        { name: t("footer.links.blog"), href: "/blog" },
       ]
     },
     legal: {
-      title: "قانوني",
+      title: t("footer.sections.legal"),
       links: [
-        { name: "الشروط والأحكام", href: "/terms" },
-        { name: "سياسة الخصوصية", href: "/privacy" },
+        { name: t("footer.links.terms"), href: "/terms" },
+        { name: t("footer.links.privacy"), href: "/privacy" },
       ]
     }
   };
@@ -37,24 +40,24 @@ const Footer = () => {
           <div className="lg:col-span-3">
             <BrandLogo className="mb-6" size="lg" />
             <p className="text-muted-foreground space-arabic leading-relaxed mb-6 max-w-md">
-              منصة ذكية لإدارة المهام والأهداف تساعدك على تحقيق أقصى إنتاجية مع الذكاء الاصطناعي المتقدم.
+              {t("footer.description")}
             </p>
             
             {/* Contact Info */}
             <div className="space-y-3">
-              <div className="flex items-center space-x-3 space-x-reverse hover:text-primary transition-colors duration-200 group">
+              <div className={`flex items-center space-x-3 ${isRTL ? "space-x-reverse" : ""} hover:text-primary transition-colors duration-200 group`}>
                 <Mail className="h-4 w-4 text-primary group-hover:scale-110 transition-transform duration-200" />
                 <span className="text-sm">motivai@gmail.com</span>
               </div>
       
-              <div className="flex items-center space-x-3 space-x-reverse hover:text-primary transition-colors duration-200 group">
+              <div className={`flex items-center space-x-3 ${isRTL ? "space-x-reverse" : ""} hover:text-primary transition-colors duration-200 group`}>
                 <MapPin className="h-4 w-4 text-primary group-hover:scale-110 transition-transform duration-200" />
-                <span className="text-sm">Bani-Suef, Egypt</span>
+                <span className="text-sm">{t("footer.location")}</span>
               </div>
             </div>
             
             {/* Social Media */}
-            <div className="flex items-center space-x-4 space-x-reverse mt-6">
+            <div className={`flex items-center space-x-4 ${isRTL ? "space-x-reverse" : ""} mt-6`}>
               <a href="#" className="h-8 w-8 bg-background rounded-full flex items-center justify-center border border-border hover:bg-primary hover:text-white hover:border-primary transition-colors duration-200">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
               </a>
@@ -95,7 +98,7 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="mt-12 pt-8 border-t border-border flex justify-center items-center">
           <p className="text-muted-foreground text-sm space-arabic text-center">
-            © 2026 MotivAI.
+            {t("footer.copyright", { year: new Date().getFullYear() })}
           </p>
           
         </div>

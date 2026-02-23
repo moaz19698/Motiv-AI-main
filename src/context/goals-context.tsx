@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
 import * as goalService from "@/services/goalService";
 import { STORAGE_KEYS } from "@/config";
+import { useLanguage } from "@/i18n";
 
 export type Step = {
   id: number;
@@ -8,7 +9,7 @@ export type Step = {
   description: string;
   dueDate: string; // YYYY-MM-DD
   time: string; // HH:MM
-  estimatedTime: string; // "2 ساعة"
+  estimatedTime: string; // "2 hours"
   completed: boolean;
 };
 
@@ -56,79 +57,79 @@ export const calcGoalProgress = (steps: Step[]) => {
 const seedGoals = (): Goal[] => [
   {
     id: 1,
-    title: "إتقان الذكاء الاصطناعي",
-    description: "تعلم أساسيات وتطبيقات الذكاء الاصطناعي في الأعمال",
+    title: "Master artificial intelligence",
+    description: "Learn AI fundamentals and business applications",
     startDate: todayISO(),
     endDate: "2026-05-01",
     progress: 0,
     steps: [
       {
         id: 11,
-        title: "دراسة الأساسيات",
-        description: "مفاهيم ML/DL + أمثلة بسيطة",
+        title: "Study the basics",
+        description: "ML/DL concepts + simple examples",
         dueDate: todayISO(),
         time: "10:00",
-        estimatedTime: "2 ساعة",
+        estimatedTime: "2 hours",
         completed: true,
       },
       {
         id: 12,
-        title: "إنجاز مشروع عملي",
-        description: "تطبيق صغير (تصنيف/تنبؤ) مع تقرير مختصر",
+        title: "Build a practical project",
+        description: "A small classification/prediction app + short report",
         dueDate: "2026-03-01",
         time: "12:00",
-        estimatedTime: "3 ساعات",
+        estimatedTime: "3 hours",
         completed: false,
       },
       {
         id: 13,
-        title: "الحصول على شهادة",
-        description: "اختيار مسار + مذاكرة + امتحان",
+        title: "Get a certificate",
+        description: "Pick a track + study + exam",
         dueDate: "2026-04-01",
         time: "11:00",
-        estimatedTime: "2 ساعة",
+        estimatedTime: "2 hours",
         completed: false,
       },
     ],
-    aiSuggestion: "خصص ساعتين يوميًا صباحًا + راجع أسبوعيًا التقدم.",
+    aiSuggestion: "Block 2 hours every morning and review progress weekly.",
   },
   {
     id: 2,
-    title: "تطوير تطبيق جديد",
-    description: "إنشاء تطبيق ويب لإدارة المشاريع باستخدام React",
+    title: "Build a new app",
+    description: "Create a project management web app with React",
     startDate: "2026-02-01",
     endDate: "2026-03-15",
     progress: 0,
     steps: [
       {
         id: 21,
-        title: "تصميم واجهة المستخدم",
+        title: "Design the UI",
         description: "Wireframes + UI components",
         dueDate: "2026-02-10",
         time: "14:00",
-        estimatedTime: "2 ساعة",
+        estimatedTime: "2 hours",
         completed: true,
       },
       {
         id: 22,
-        title: "تطوير الواجهة الأمامية",
+        title: "Build the frontend",
         description: "Pages + routing + state",
         dueDate: "2026-02-25",
         time: "16:00",
-        estimatedTime: "4 ساعات",
+        estimatedTime: "4 hours",
         completed: false,
       },
       {
         id: 23,
-        title: "الاختبار والنشر",
+        title: "Test and deploy",
         description: "QA + deploy",
         dueDate: "2026-03-10",
         time: "13:00",
-        estimatedTime: "2 ساعة",
+        estimatedTime: "2 hours",
         completed: false,
       },
     ],
-    aiSuggestion: "قريب من الانتهاء — ركّز على الاختبارات أولًا.",
+    aiSuggestion: "You're close—focus on testing first.",
   },
 ];
 
@@ -137,7 +138,28 @@ export const GoalsProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isAuthenticated = () => !!localStorage.getItem(STORAGE_KEYS.TOKEN);
+  const { t } = useLanguage();
+
+  const isAuthenticated = useCallback(
+    () => !!localStorage.getItem(STORAGE_KEYS.TOKEN),
+    []
+  );
+
+  const loadFromLocalStorage = useCallback(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Goal[];
+        if (Array.isArray(parsed)) {
+          setGoals(parsed);
+          return;
+        }
+      }
+    } catch {
+      // ignore
+    }
+    setGoals(seedGoals());
+  }, []);
 
   // Fetch goals from API or localStorage
   const fetchGoals = useCallback(async () => {
@@ -160,7 +182,7 @@ export const GoalsProvider = ({ children }: { children: React.ReactNode }) => {
         setGoals(mappedGoals);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(mappedGoals));
       } catch (err: any) {
-        setError(err.message || "حدث خطأ في جلب الأهداف");
+        setError(err.message || t('errors.service.goals.fetch'));
         // Fallback to localStorage
         loadFromLocalStorage();
       } finally {
@@ -169,23 +191,7 @@ export const GoalsProvider = ({ children }: { children: React.ReactNode }) => {
     } else {
       loadFromLocalStorage();
     }
-  }, []);
-
-  const loadFromLocalStorage = () => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Goal[];
-        if (Array.isArray(parsed)) {
-          setGoals(parsed);
-          return;
-        }
-      }
-    } catch {
-      // ignore
-    }
-    setGoals(seedGoals());
-  };
+  }, [isAuthenticated, loadFromLocalStorage, t]);
 
   useEffect(() => {
     fetchGoals();

@@ -1,29 +1,29 @@
 import { useState, useEffect } from 'react';
 
 /**
- * هوك لتحديد ما إذا كان حجم الشاشة يطابق استعلام الوسائط المحدد
- * @param query استعلام الوسائط للتحقق منه (مثل "(max-width: 768px)")
- * @returns قيمة منطقية تشير إلى ما إذا كان استعلام الوسائط مطابقًا
+ * Hook to determine whether the screen size matches the given media query.
+ * @param query The media query to evaluate (e.g. "(max-width: 768px)")
+ * @returns A boolean indicating whether the media query matches.
  */
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState<boolean>(false);
 
   useEffect(() => {
-    // تحقق من دعم المتصفح لـ matchMedia
+    // Ensure the browser supports matchMedia
     const mediaQuery = window.matchMedia(query);
     
-    // تعيين الحالة الأولية
+    // Set initial state
     setMatches(mediaQuery.matches);
 
-    // إنشاء مستمع للتغييرات
+    // Listen for changes
     const handleChange = (event: MediaQueryListEvent) => {
       setMatches(event.matches);
     };
 
-    // إضافة مستمع الحدث
+    // Attach event listener
     mediaQuery.addEventListener('change', handleChange);
 
-    // تنظيف المستمع عند إلغاء تحميل المكون
+    // Cleanup listener on unmount
     return () => {
       mediaQuery.removeEventListener('change', handleChange);
     };

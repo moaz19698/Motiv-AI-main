@@ -1,91 +1,91 @@
 /**
- * أدوات مساعدة للاختبار
- * 
- * هذا الملف يحتوي على وظائف مساعدة لاختبار التطبيق والتحقق من صحة عمله
+ * Test utilities
+ *
+ * Helper functions used by the app's internal test page.
  */
 
 import { STORAGE_KEYS } from '@/config';
 
 /**
- * اختبار تسجيل الدخول
- * يقوم بمحاكاة عملية تسجيل الدخول واختبار ما إذا كانت البيانات قد تم تخزينها بشكل صحيح
+ * Login test
+ * Simulates login and verifies localStorage persistence.
  */
 export const testLogin = (): boolean => {
   try {
-    // بيانات اختبار
+    // Test data
     const testUser = {
       id: 'test-user-id',
-      name: 'مستخدم اختبار',
+      name: 'Test User',
       email: 'test@example.com',
     };
     const testToken = 'test-token-123';
 
-    // تخزين بيانات الاختبار
+    // Store test data
     localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(testUser));
     localStorage.setItem(STORAGE_KEYS.TOKEN, testToken);
 
-    // التحقق من صحة التخزين
+    // Verify persistence
     const storedUser = localStorage.getItem(STORAGE_KEYS.USER);
     const storedToken = localStorage.getItem(STORAGE_KEYS.TOKEN);
 
     const isUserCorrect = storedUser === JSON.stringify(testUser);
     const isTokenCorrect = storedToken === testToken;
 
-    // تنظيف بيانات الاختبار
+    // Cleanup test data
     localStorage.removeItem(STORAGE_KEYS.USER);
     localStorage.removeItem(STORAGE_KEYS.TOKEN);
 
     return isUserCorrect && isTokenCorrect;
   } catch (error) {
-    console.error('فشل اختبار تسجيل الدخول:', error);
+    console.error('Login test failed:', error);
     return false;
   }
 };
 
 /**
- * اختبار تسجيل الخروج
- * يقوم بمحاكاة عملية تسجيل الخروج واختبار ما إذا كانت البيانات قد تم حذفها بشكل صحيح
+ * Logout test
+ * Simulates logout and verifies localStorage removal.
  */
 export const testLogout = (): boolean => {
   try {
-    // بيانات اختبار
+    // Test data
     const testUser = {
       id: 'test-user-id',
-      name: 'مستخدم اختبار',
+      name: 'Test User',
       email: 'test@example.com',
     };
     const testToken = 'test-token-123';
 
-    // تخزين بيانات الاختبار
+    // Store test data
     localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(testUser));
     localStorage.setItem(STORAGE_KEYS.TOKEN, testToken);
 
-    // محاكاة تسجيل الخروج
+    // Simulate logout
     localStorage.removeItem(STORAGE_KEYS.USER);
     localStorage.removeItem(STORAGE_KEYS.TOKEN);
 
-    // التحقق من صحة الحذف
+    // Verify removal
     const storedUser = localStorage.getItem(STORAGE_KEYS.USER);
     const storedToken = localStorage.getItem(STORAGE_KEYS.TOKEN);
 
     return storedUser === null && storedToken === null;
   } catch (error) {
-    console.error('فشل اختبار تسجيل الخروج:', error);
+    console.error('Logout test failed:', error);
     return false;
   }
 };
 
-// تم إزالة وظيفة اختبار الإشعارات
+// Notification tests removed
 
 /**
- * تشغيل جميع الاختبارات
- * يقوم بتشغيل جميع اختبارات التطبيق والإبلاغ عن النتائج
+ * Run all tests
+ * Executes available tests and returns a summary.
  */
 export const runAllTests = (): { success: boolean; results: Record<string, boolean> } => {
   const results = {
     login: testLogin(),
     logout: testLogout(),
-    // تم إزالة اختبار الإشعارات
+    // notification test removed
     buttons: testButtonFunctionality(),
     database: testDatabaseOperations()
   };
@@ -96,55 +96,51 @@ export const runAllTests = (): { success: boolean; results: Record<string, boole
 };
 
 /**
- * اختبار اتصال API
- * يقوم باختبار الاتصال بخادم API
+ * API connection test
+ * Simulates an API connectivity check.
  */
 export const testApiConnection = async (): Promise<boolean> => {
   try {
-    // في بيئة الإنتاج، سنقوم بإجراء طلب فعلي إلى الخادم
+    // In production, we would call the server.
     // const response = await fetch(`${API_URL}/health`);
     // return response.ok;
 
-    // محاكاة طلب API مع تأخير لمحاكاة الشبكة
+    // Simulate API request with a delay
     return new Promise((resolve) => {
       setTimeout(() => {
-        // للاختبار، نتظاهر بأن الاتصال ناجح
-        // يمكن تغيير هذه القيمة لاختبار حالة الفشل
+        // For testing: assume connectivity is successful.
         resolve(true);
       }, 1000);
     });
   } catch (error) {
-    console.error('فشل اختبار اتصال API:', error);
+    console.error('API connection test failed:', error);
     return false;
   }
 };
 
 /**
- * اختبار تفاعل الأزرار
- * يقوم باختبار وظائف الأزرار المختلفة في التطبيق
+ * Button functionality test
  */
 export const testButtonFunctionality = (): boolean => {
   try {
-    // محاكاة اختبار وظائف الأزرار
-    // في التطبيق الفعلي، سنقوم باختبار تفاعل الأزرار مع واجهة المستخدم
+    // Simulate button interactions.
     return true;
   } catch (error) {
-    console.error('فشل اختبار تفاعل الأزرار:', error);
+    console.error('Button functionality test failed:', error);
     return false;
   }
 };
 
 /**
- * اختبار قاعدة البيانات
- * يقوم باختبار الاتصال بقاعدة البيانات وعمليات CRUD
+ * Database test
+ * Placeholder for CRUD checks.
  */
 export const testDatabaseOperations = (): boolean => {
   try {
-    // محاكاة اختبار عمليات قاعدة البيانات
-    // في التطبيق الفعلي، سنقوم باختبار عمليات CRUD على قاعدة البيانات
+    // Simulate DB operations.
     return true;
   } catch (error) {
-    console.error('فشل اختبار قاعدة البيانات:', error);
+    console.error('Database test failed:', error);
     return false;
   }
 };

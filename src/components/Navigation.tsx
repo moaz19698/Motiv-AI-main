@@ -118,7 +118,7 @@ const Navigation = () => {
     navigate("/");
   };
 
-  // optional: pin/unpin expand (لو حبيت تستخدمه لاحقًا)
+  // optional: pin/unpin expand (if you want to use it later)
   const setPinned = (v: boolean) => {
     setPinnedExpanded(v);
     localStorage.setItem(STORAGE_KEY_SIDEBAR, v ? "1" : "0");
@@ -192,7 +192,7 @@ const Navigation = () => {
                 <Icon className={`h-4 w-4 ${isActive ? "text-primary" : "text-foreground/70"}`} />
               </span>
 
-              {/* ✅ الاسم يظهر فقط عند التوسيع/الهوفر */}
+              {/* Label shows only on expand/hover */}
               <span
                 className={`whitespace-nowrap text-sm font-medium transition-all duration-200 ${
                   expanded ? "opacity-100" : "opacity-0 w-0 overflow-hidden"
@@ -203,7 +203,7 @@ const Navigation = () => {
             </Link>
           </TooltipTrigger>
 
-          {/* ✅ Tooltip يظهر لما السايدبار مقفول */}
+          {/* Tooltip shows when the sidebar is collapsed */}
           {!expanded && (
             <TooltipContent side="left">
               <p>{item.label}</p>

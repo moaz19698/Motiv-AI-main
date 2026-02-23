@@ -1,5 +1,6 @@
 import axios from "axios";
 import { API_URL, STORAGE_KEYS } from "@/config";
+import { tFromStorage } from "@/i18n/serviceTranslator";
 
 export type StepData = {
   id: number;
@@ -50,9 +51,9 @@ export const getGoals = async (): Promise<GoalData[]> => {
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "حدث خطأ في جلب الأهداف");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.goals.fetch"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 
@@ -63,9 +64,9 @@ export const getGoalById = async (id: string): Promise<GoalData> => {
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "الهدف غير موجود");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.goals.notFound"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 
@@ -79,9 +80,9 @@ export const createGoal = async (goalData: GoalData): Promise<GoalData> => {
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "حدث خطأ في إنشاء الهدف");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.goals.create"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 
@@ -95,9 +96,9 @@ export const updateGoal = async (
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "حدث خطأ في تحديث الهدف");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.goals.update"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 
@@ -107,9 +108,9 @@ export const deleteGoal = async (id: string): Promise<void> => {
     await api.delete(`/goals/${id}`);
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
-      throw new Error(error.response.data.message || "حدث خطأ في حذف الهدف");
+      throw new Error(error.response.data.message || tFromStorage("errors.service.goals.delete"));
     }
-    throw new Error("حدث خطأ في الاتصال بالخادم");
+    throw new Error(tFromStorage("errors.service.serverConnection"));
   }
 };
 
