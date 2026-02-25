@@ -339,7 +339,7 @@ const Dashboard = () => {
                       <div className="flex items-center justify-between">
                         <p className="font-medium text-xs sm:text-sm">{goal.title}</p>
                         <span className="text-xs sm:text-sm text-muted-foreground">
-                          {new Date(goal.endDate).toLocaleDateString(language === 'ar' ? 'ar-SA' : language === 'fr' ? 'fr-FR' : 'en-US')}
+                          {new Date(goal.endDate).toLocaleDateString(language === 'ar' ? 'ar-SA' : 'en-US')}
                         </span>
                       </div>
                       <Progress value={goal.progress} className="h-1.5 sm:h-2" />

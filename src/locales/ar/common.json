@@ -1,0 +1,1006 @@
+{
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "close": "إغلاق",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجاح",
+    "confirm": "تأكيد",
+    "back": "رجوع",
+    "next": "التالي",
+    "submit": "إرسال",
+    "search": "بحث",
+    "filter": "تصفية",
+    "all": "الكل",
+    "none": "لا شيء",
+    "yes": "نعم",
+    "no": "لا",
+    "or": "أو",
+    "and": "و"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "dashboard": "لوحة التحكم",
+    "tasks": "المهام",
+    "goals": "الأهداف",
+    "calendar": "التقويم",
+    "settings": "الإعدادات",
+    "habits": "العادات",
+    "mood": "المزاج",
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "register": "إنشاء حساب",
+    "profile": "الملف الشخصي",
+    "tooltips": {
+      "home": "الصفحة الرئيسية",
+      "dashboard": "لوحة التحكم الرئيسية",
+      "tasks": "إدارة المهام اليومية",
+      "goals": "تتبع وإدارة الأهداف",
+      "calendar": "عرض وتنظيم المواعيد",
+      "settings": "إعدادات الحساب والتطبيق",
+      "habits": "العادات",
+      "mood": "المزاج"
+    }
+  },
+  "dashboard": {
+    "welcome": "مرحباً بك!",
+    "welcomeMessage": "اليوم فرصة جديدة لتحقيق أهدافك",
+    "goalsAchieved": "الأهداف المحققة",
+    "productivityLevel": "مستوى الإنتاجية",
+    "todayTasks": "مهام اليوم",
+    "noTasksToday": "لا توجد مهام بتاريخ اليوم ✅",
+    "activeGoals": "الأهداف النشطة",
+    "noActiveGoals": "لا توجد أهداف نشطة",
+    "progress": "التقدم",
+    "moodNote": "ملاحظة المزاج",
+    "moodNotePlaceholder": "كيف تشعر اليوم؟",
+    "saveMoodNote": "حفظ الملاحظة",
+    "moodNoteSaved": "تم الحفظ ✅",
+    "moodNoteSavedDesc": "اتسجلت ملاحظاتك بنجاح",
+    "moodNoteError": "حصلت مشكلة",
+    "moodNoteErrorDesc": "مش قادر أحفظ دلوقتي",
+    "viewAllGoals": "عرض كل الأهداف",
+    "editTask": "تعديل المهمة",
+    "taskTitle": "عنوان المهمة",
+    "taskDescription": "الوصف",
+    "taskDate": "التاريخ",
+    "taskTime": "الوقت",
+    "refresh": "تحديث"
+  },
+  "tasks": {
+    "title": "المهام",
+    "headerTitle": "إدارة المهام الذكية",
+    "headerSubtitle": "نظم مهامك بسهولة",
+    "defaults": {
+      "generalCategory": "عامة"
+    },
+    "addTask": "إضافة مهمة",
+    "newTask": "مهمة جديدة",
+    "editTask": "تعديل المهمة",
+    "deleteTask": "حذف المهمة",
+    "searchPlaceholder": "ابحث في المهام...",
+    "filters": {
+      "all": "جميع المهام",
+      "completed": "مكتملة",
+      "pending": "قيد التنفيذ"
+    },
+    "views": {
+      "list": "عرض قائمة",
+      "board": "عرض لوحة"
+    },
+    "taskName": "اسم المهمة",
+    "taskNamePlaceholder": "أدخل اسم المهمة",
+    "description": "الوصف",
+    "descriptionPlaceholder": "أضف تفاصيل المهمة (اختياري)",
+    "dueDate": "تاريخ الاستحقاق",
+    "dueTime": "وقت الاستحقاق",
+    "estimatedTime": "الوقت المقدر (اختياري)",
+    "estimatedTimePlaceholder": "مثال: ساعتان",
+    "priority": "الأولوية",
+    "priorities": {
+      "high": "عالية",
+      "medium": "متوسطة",
+      "low": "منخفضة"
+    },
+    "status": {
+      "completed": "مكتملة",
+      "pending": "معلقة",
+      "inProgress": "قيد التنفيذ"
+    },
+    "noTasks": "لا توجد مهام بعد",
+    "addFirstTask": "أضف مهمتك الأولى",
+    "empty": {
+      "search": "لا توجد مهام تطابق البحث"
+    },
+    "markComplete": "تحديد كمكتملة",
+    "markIncomplete": "تحديد كغير مكتملة",
+    "deleteConfirm": "هل أنت متأكد من حذف هذه المهمة؟",
+    "deleteConfirmWithTitle": "هل أنت متأكد من حذف المهمة \"{{title}}\"؟",
+    "taskAdded": "تمت إضافة المهمة بنجاح",
+    "taskUpdated": "تم تحديث المهمة بنجاح",
+    "taskDeleted": "تم حذف المهمة بنجاح",
+    "taskCompleted": "تم إنجاز المهمة! 🎉",
+    "completionNoteLabel": "ملاحظة",
+    "board": {
+      "pending": "قيد التنفيذ",
+      "completed": "مكتملة"
+    },
+    "completionDialog": {
+      "title": "الحالة",
+      "completedTask": "تم إنهاء المهمة:",
+      "completed": "تم إنهاء المهمة",
+      "notePlaceholder": "صف كيف كان الأمر",
+      "save": "حفظ الملاحظة"
+    }
+  },
+  "goals": {
+    "title": "الأهداف",
+    "headerTitle": "إدارة الأهداف الذكية",
+    "headerSubtitle": "كل هدف Roadmap بخطوات واضحة + تواريخ محددة",
+    "addGoal": "إضافة هدف",
+    "newGoal": "هدف جديد",
+    "editGoal": "تعديل الهدف",
+    "deleteGoal": "حذف الهدف",
+    "filters": {
+      "all": "جميع الأهداف",
+      "active": "نشطة",
+      "completed": "مكتملة"
+    },
+    "stats": {
+      "total": "إجمالي الأهداف",
+      "active": "أهداف نشطة",
+      "completed": "مكتملة"
+    },
+    "views": {
+      "list": "عرض قائمة",
+      "board": "عرض لوحة"
+    },
+    "goalName": "اسم الهدف",
+    "goalNamePlaceholder": "أدخل هدفك",
+    "description": "الوصف",
+    "descriptionPlaceholder": "صف هدفك (اختياري)",
+    "startDate": "تاريخ البداية",
+    "endDate": "تاريخ النهاية",
+    "targetDate": "التاريخ المستهدف",
+    "progress": "التقدم",
+    "steps": "الخطوات",
+    "addStep": "إضافة خطوة",
+    "stepPlaceholder": "أدخل الخطوة",
+    "noGoals": "لا توجد أهداف بعد",
+    "addFirstGoal": "أضف هدفك الأول",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا الهدف؟",
+    "deleteConfirmWithTitle": "هل أنت متأكد من حذف الهدف \"{{title}}\"؟",
+    "goalAdded": "تمت إضافة الهدف بنجاح",
+    "goalUpdated": "تم تحديث الهدف بنجاح",
+    "goalDeleted": "تم حذف الهدف بنجاح",
+    "goalCompleted": "تم تحقيق الهدف! 🎯",
+    "activeGoals": "الأهداف النشطة",
+    "completedGoals": "الأهداف المكتملة",
+    "empty": {
+      "filtered": "لا توجد أهداف مطابقة للتصفية."
+    },
+    "dates": {
+      "start": "بداية",
+      "end": "نهاية"
+    },
+    "stepsEmpty": "لا توجد خطوات بعد — ابدأ بإضافة خطوة ✅",
+    "aiSuggestionLabel": "اقتراح ذكي",
+    "kanban": {
+      "planning": "التخطيط",
+      "inProgress": "قيد التنفيذ",
+      "completed": "مكتملة"
+    },
+    "validation": {
+      "invalidGoalDates": "تأكد من كتابة اسم الهدف وأن تاريخ البداية ≤ تاريخ النهاية.",
+      "stepOutOfRange": "تاريخ الخطوة لازم يكون داخل فترة الهدف (من تاريخ البداية إلى تاريخ النهاية)."
+    },
+    "stepDialog": {
+      "new": "إضافة خطوة جديدة",
+      "edit": "تعديل الخطوة",
+      "stepName": "اسم الخطوة",
+      "stepNamePlaceholder": "اكتب اسم الخطوة",
+      "stepDescription": "وصف الخطوة",
+      "stepDescriptionPlaceholder": "وصف مختصر للخطوة (اختياري)",
+      "allowedRange": "مسموح من {{start}} إلى {{end}}"
+    }
+  },
+  "calendar": {
+    "title": "التقويم",
+    "today": "اليوم",
+    "month": "الشهر",
+    "week": "الأسبوع",
+    "day": "اليوم",
+    "noEvents": "لا توجد أحداث لهذا اليوم",
+    "addEvent": "إضافة حدث",
+    "smartTitle": "التقويم الذكي",
+    "smartSubtitle": "جدولة ذكية مع تكامل Google Calendar",
+    "newEvent": "حدث جديد",
+    "quickView": "عرض سريع",
+    "views": {
+      "day": "عرض يومي",
+      "week": "عرض أسبوعي",
+      "month": "عرض شهري"
+    },
+    "todayStats": {
+      "title": "إحصائيات اليوم",
+      "events": "الأحداث",
+      "focusHours": "ساعات التركيز",
+      "meetings": "الاجتماعات",
+      "freeTime": "وقت فارغ"
+    },
+    "eventsCount": "{{count}} أحداث",
+    "online": "أونلاين",
+    "aiOptimized": "محسن بالذكاء الاصطناعي",
+    "sources": {
+      "motivai": "MotivAI",
+      "google": "Google",
+      "external": "خارجي"
+    },
+    "weekOf": "أسبوع {{start}}–{{end}}",
+    "samples": {
+      "teamMeeting": "اجتماع فريق",
+      "writeArticle": "كتابة مقال",
+      "meeting": "اجتماع",
+      "focus": "تركيز"
+    },
+    "integration": {
+      "connectedWithGoogle": "متصل مع Google Calendar",
+      "lastSync": "آخر مزامنة: منذ 5 دقائق",
+      "resync": "إعادة مزامنة",
+      "settings": "إعدادات التكامل"
+    },
+    "ai": {
+      "title": "الجدولة الذكية",
+      "autoSuggestTitle": "🤖 اقتراح تلقائي",
+      "autoSuggestDesc": "3 مهام جاهزة للجدولة",
+      "autoSchedule": "جدولة تلقائية",
+      "idealFocusTitle": "⚡ وقت التركيز المثالي",
+      "idealFocusDesc": "9:00-11:00 صباحاً",
+      "bookNow": "احجز الآن",
+      "schedulingEfficiencyTitle": "📊 كفاءة الجدولة",
+      "schedulingEfficiencyDesc": "92% هذا الأسبوع",
+      "improve": "تحسين"
+    },
+    "sampleEvents": {
+      "devTeamMeeting": "اجتماع فريق التطوير",
+      "meetingRoomA": "قاعة الاجتماعات A",
+      "highPriority": "عالية",
+      "aiArticle": "[MotivAI] كتابة مقال عن الذكاء الاصطناعي",
+      "threeHours": "3 ساعات",
+      "clientLunch": "استراحة غداء مع العميل",
+      "palmRestaurant": "مطعم النخيل",
+      "clientProjectReview": "[MotivAI] مراجعة مشروع العميل",
+      "twoHours": "2 ساعة",
+      "reactWebinar": "حضور ويبينار عن React"
+    }
+  },
+  "habits": {
+    "title": "العادات",
+    "headerTitle": "تتبع العادات الذكي",
+    "headerSubtitle": "ابن عادات إيجابية واحصل على اقتراحات مخصصة",
+    "addHabit": "إضافة عادة",
+    "newHabit": "عادة جديدة",
+    "habitName": "اسم العادة",
+    "frequency": "التكرار",
+    "daily": "يومياً",
+    "weekly": "أسبوعياً",
+    "streak": "السلسلة",
+    "days": "أيام",
+    "noHabits": "لا توجد عادات بعد",
+    "addFirstHabit": "ابدأ في بناء عادات جيدة",
+    "stats": {
+      "today": "اليوم",
+      "activeHabits": "العادات النشطة",
+      "avgProgress": "متوسط التقدم",
+      "bestStreak": "أفضل سلسلة"
+    },
+    "ai": {
+      "title": "رؤى المدرب الذكي",
+      "strongestHabitTitle": "🔥 أقوى عادة",
+      "strongestHabitDesc": "تأمل يومي - 21 يوم",
+      "needsSupportTitle": "⚡ عادة تحتاج دعم",
+      "needsSupportDesc": "ممارسة الرياضة",
+      "successRateTitle": "📈 معدل النجاح",
+      "successRateDesc": "85% هذا الشهر"
+    },
+    "mobileFiltersTitle": "تصفية العادات",
+    "categories": {
+      "learning": "تعلم",
+      "health": "صحة",
+      "creativity": "إبداع",
+      "mentalHealth": "صحة نفسية",
+      "career": "تطوير مهني"
+    },
+    "tabs": {
+      "today": "اليوم",
+      "week": "الأسبوع",
+      "progress": "التقدم"
+    },
+    "weekLabel": "الأسبوع",
+    "currentStreakLabel": "الحالية",
+    "bestStreakLabel": "الأفضل",
+    "currentStreakStat": "السلسلة الحالية",
+    "bestStreakStat": "أفضل سلسلة",
+    "successRate": "معدل النجاح",
+    "streakLevels": {
+      "legendary": "أسطوري",
+      "excellent": "ممتاز",
+      "veryGood": "جيد جداً",
+      "good": "جيد",
+      "beginner": "مبتدئ"
+    },
+    "details": "تفاصيل",
+    "weeklyOverview": "نظرة أسبوعية",
+    "checkmark": "✓",
+    "yearlyProgress": "التقدم السنوي",
+    "percentComplete": "{{percent}}% مكتمل",
+    "achievements": {
+      "title": "الإنجازات الأخيرة",
+      "streak21Title": "سلسلة 21 يوم",
+      "readerTitle": "قارئ مثابر",
+      "readingDays": "{{count}} يوم قراءة",
+      "writerTitle": "كاتب منتج",
+      "writingDays": "{{count}} يوم كتابة"
+    },
+    "sampleHabits": {
+      "reading": {
+        "title": "قراءة 30 دقيقة يومياً",
+        "description": "قراءة كتب تطوير الذات والتكنولوجيا",
+        "aiSuggestion": "أفضل وقت للقراءة: 7:00-7:30 صباحاً"
+      },
+      "exercise": {
+        "title": "ممارسة الرياضة",
+        "description": "تمارين رياضية لمدة 45 دقيقة",
+        "aiSuggestion": "جرب التمرين في المساء لتحسين النوم"
+      },
+      "journaling": {
+        "title": "كتابة يومية",
+        "description": "كتابة 500 كلمة يومياً",
+        "aiSuggestion": "الكتابة الصباحية تحسن الإبداع بنسبة 40%"
+      },
+      "meditation": {
+        "title": "تأمل يومي",
+        "description": "جلسة تأمل لمدة 15 دقيقة",
+        "aiSuggestion": "أنت في أفضل حالاتك! استمر في هذا الإيقاع"
+      },
+      "coding": {
+        "title": "تعلم البرمجة",
+        "description": "ساعة واحدة من البرمجة والتطوير",
+        "aiSuggestion": "ركز على المشاريع العملية لتحسين المهارات"
+      }
+    }
+  },
+  "mood": {
+    "title": "المزاج",
+    "headerTitle": "تتبع المزاج والطاقة",
+    "headerSubtitle": "افهم حالتك النفسية وعلاقتها بالإنتاجية",
+    "quickLog": "تسجيل سريع",
+    "filters": {
+      "title": "تصفية السجلات",
+      "all": "الكل",
+      "thisWeek": "هذا الأسبوع",
+      "thisMonth": "هذا الشهر",
+      "highMood": "مزاج مرتفع",
+      "lowMood": "مزاج منخفض"
+    },
+    "stats": {
+      "avgMood": "متوسط المزاج",
+      "avgEnergy": "متوسط الطاقة",
+      "avgProductivity": "متوسط الإنتاجية",
+      "trackingDays": "أيام التتبع"
+    },
+    "today": {
+      "title": "تسجيل اليوم",
+      "howFeel": "كيف تشعر اليوم؟",
+      "energyLevel": "مستوى الطاقة",
+      "notesOptional": "ملاحظات (اختيارية)",
+      "notesPlaceholder": "كيف كان يومك؟ ما الذي أثر على مزاجك؟",
+      "saveEntry": "حفظ التسجيل"
+    },
+    "scale": {
+      "bad": "سيء",
+      "excellent": "ممتاز",
+      "low": "منخفض",
+      "high": "عالي"
+    },
+    "ai": {
+      "title": "تحليل ذكي للمزاج",
+      "tipLabel": "💡 نصيحة"
+    },
+    "correlation": {
+      "strong": {
+        "title": "ارتباط قوي إيجابي",
+        "description": "مزاجك يؤثر بشكل كبير على إنتاجيتك",
+        "suggestion": "حافظ على الأنشطة التي تحسن مزاجك"
+      },
+      "moderate": {
+        "title": "ارتباط متوسط",
+        "description": "هناك تأثير متوسط للمزاج على الإنتاجية",
+        "suggestion": "ركز على تقنيات إدارة المزاج"
+      }
+    },
+    "tabs": {
+      "week": "الأسبوع",
+      "month": "الشهر",
+      "year": "السنة"
+    },
+    "history": {
+      "last7Days": "آخر 7 أيام",
+      "calendarView": "عرض التقويم",
+      "badges": {
+        "mood": "مزاج: {{value}}/10",
+        "energy": "طاقة: {{value}}/10",
+        "productivity": "إنتاجية: {{value}}%"
+      },
+      "mini": {
+        "mood": "المزاج",
+        "energy": "الطاقة",
+        "productivity": "الإنتاجية"
+      }
+    },
+    "year": {
+      "title": "إحصائيات سنوية",
+      "bestMood": "أفضل مزاج",
+      "highestEnergy": "أعلى طاقة",
+      "trackingDays": "أيام التتبع",
+      "monthlyTrends": "الاتجاهات الشهرية",
+      "row": {
+        "mood": "مزاج",
+        "energy": "طاقة",
+        "productivity": "إنتاجية"
+      }
+    },
+    "moodLevels": {
+      "veryBad": "سيء جداً",
+      "bad": "سيء",
+      "notGood": "ليس جيد",
+      "okay": "مقبول",
+      "good": "جيد",
+      "veryGood": "جيد جداً",
+      "excellent": "ممتاز",
+      "great": "رائع",
+      "amazing": "مذهل",
+      "onTop": "في القمة"
+    },
+    "sampleNotes": {
+      "greatDay": "يوم رائع! أنجزت مهامي بسهولة",
+      "bitTired": "شعور بالتعب قليلاً",
+      "bestState": "في أفضل حالاتي! طاقة عالية جداً",
+      "goodBalanced": "يوم جيد ومتوازن",
+      "hardToFocus": "صعوبة في التركيز",
+      "excitedAchievement": "أشعر بالحماس والإنجاز"
+    }
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "subtitle": "خصص تجربتك وأدر حسابك",
+    "profile": "الملف الشخصي",
+    "appearance": "المظهر",
+    "personalInfo": "المعلومات الشخصية",
+    "firstName": "الاسم الأول",
+    "firstNamePlaceholder": "أدخل الاسم الأول",
+    "lastName": "اسم العائلة",
+    "lastNamePlaceholder": "أدخل اسم العائلة",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "أدخل البريد الإلكتروني",
+    "phone": "الهاتف",
+    "phonePlaceholder": "أدخل رقم الهاتف",
+    "bio": "نبذة",
+    "bioPlaceholder": "أخبرنا عن نفسك",
+    "saveChanges": "حفظ التغييرات",
+    "saving": "جاري الحفظ...",
+    "profileSaved": "تم حفظ الملف الشخصي بنجاح",
+    "profileSaveError": "لم نتمكن من حفظ التغييرات",
+    "theme": "المظهر",
+    "darkMode": "الوضع المظلم",
+    "lightMode": "الوضع الفاتح",
+    "language": "اللغة",
+    "selectLanguage": "اختر اللغة",
+    "themeChanged": "تم تغيير المظهر",
+    "darkModeEnabled": "تم تفعيل الوضع المظلم",
+    "lightModeEnabled": "تم تفعيل الوضع الفاتح",
+    "integrations": "التكاملات",
+    "connected": "متصل",
+    "notConnected": "غير متصل",
+    "lastSync": "آخر مزامنة",
+    "connect": "اتصال",
+    "disconnect": "قطع الاتصال",
+    "notLoggedIn": "غير مسجل الدخول",
+    "pleaseLogin": "يرجى تسجيل الدخول أولاً"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "loginTitle": "تسجيل الدخول",
+    "loginSubtitle": "أدخل بياناتك للوصول إلى حسابك",
+    "logout": "تسجيل الخروج",
+    "register": "إنشاء حساب",
+    "registerTitle": "إنشاء حساب",
+    "registerSubtitle": "أنشئ حساباً جديداً للبدء",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "your@email.com",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "rememberMe": "تذكرني",
+    "noAccount": "ليس لديك حساب؟",
+    "hasAccount": "لديك حساب بالفعل؟",
+    "createAccount": "إنشاء حساب جديد",
+    "loggingIn": "جاري تسجيل الدخول...",
+    "registering": "جاري إنشاء الحساب...",
+    "loginSuccess": "تم تسجيل الدخول بنجاح",
+    "loginWelcome": "مرحباً بك في MotivAI",
+    "loginError": "حدث خطأ أثناء تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+    "registerSuccess": "تم إنشاء الحساب بنجاح",
+    "registerWelcome": "مرحباً بك معنا!",
+    "registerError": "حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى.",
+    "passwordMismatch": "كلمات المرور غير متطابقة",
+    "mustAgreeTerms": "يجب الموافقة على الشروط والأحكام للمتابعة",
+    "agreeTo": "أوافق على",
+    "termsAndConditions": "الشروط والأحكام",
+    "privacyPolicy": "سياسة الخصوصية",
+    "passwordStrength": {
+      "label": "قوة كلمة المرور",
+      "veryWeak": "ضعيفة جداً",
+      "weak": "ضعيفة",
+      "medium": "متوسطة",
+      "strong": "قوية",
+      "veryStrong": "قوية جداً"
+    },
+    "backToHome": "العودة للصفحة الرئيسية",
+    "fullName": "الاسم الكامل",
+    "fullNamePlaceholder": "أدخل اسمك الكامل"
+  },
+  "ai": {
+    "title": "المساعد الذكي",
+    "placeholder": "اسألني أي شيء...",
+    "send": "إرسال",
+    "thinking": "جاري التفكير...",
+    "error": "عذراً، حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "greeting": "مرحباً! كيف يمكنني مساعدتك اليوم؟"
+  },
+  "aiAssistant": {
+    "tabs": {
+      "chat": "المحادثة",
+      "productivity": "الإنتاجية",
+      "mood": "المزاج",
+      "goals": "الأهداف"
+    },
+    "chat": {
+      "inputPlaceholder": "اكتب رسالتك هنا...",
+      "getSuggestionTitle": "الحصول على اقتراح"
+    },
+    "common": {
+      "noData": "لا توجد بيانات متاحة",
+      "minutes": "{{minutes}} دقيقة"
+    },
+    "errors": {
+      "sendMessage": "فشل في إرسال الرسالة. يرجى المحاولة مرة أخرى.",
+      "productivity": "فشل في الحصول على تحليل الإنتاجية. يرجى المحاولة مرة أخرى.",
+      "mood": "فشل في الحصول على تحليل المزاج. يرجى المحاولة مرة أخرى."
+    },
+    "productivity": {
+      "analyzing": "جاري تحليل بيانات الإنتاجية...",
+      "completionRate": "معدل إكمال المهام",
+      "timesTitle": "أوقات الإنتاجية",
+      "mostProductiveDay": "اليوم الأكثر إنتاجية",
+      "mostProductiveTime": "الوقت الأكثر إنتاجية",
+      "improvementsTitle": "اقتراحات لتحسين الإنتاجية",
+      "analyzeButton": "تحليل الإنتاجية"
+    },
+    "mood": {
+      "analyzing": "جاري تحليل بيانات المزاج...",
+      "averageMood": "متوسط المزاج",
+      "correlationsTitle": "العلاقات",
+      "correlations": {
+        "productivity": "الإنتاجية",
+        "sleep": "النوم",
+        "exercise": "التمارين"
+      },
+      "suggestionsTitle": "اقتراحات لتحسين المزاج",
+      "analyzeButton": "تحليل المزاج",
+      "trends": {
+        "improving": "تحسن",
+        "declining": "تراجع",
+        "stable": "مستقر"
+      }
+    },
+    "goals": {
+      "suggestedTasks": "المهام المقترحة:",
+      "noGoals": "لم يتم تحليل أي أهداف بعد",
+      "hint": "قم بتحليل هدف من صفحة الأهداف"
+    },
+    "priority": {
+      "high": "عالية",
+      "medium": "متوسطة",
+      "low": "منخفضة"
+    },
+    "mock": {
+      "productivity": {
+        "mostProductiveDay": "الثلاثاء",
+        "mostProductiveTime": "10:00 - 12:00",
+        "suggestedImprovements": {
+          "morningHardTasks": "جدولة المهام الصعبة في فترة الصباح",
+          "shortBreaks": "أخذ استراحات قصيرة كل 45 دقيقة",
+          "fewerAfternoonMeetings": "تقليل الاجتماعات في فترة ما بعد الظهر"
+        }
+      },
+      "mood": {
+        "suggestions": {
+          "meditation": "ممارسة التأمل لمدة 10 دقائق يومياً",
+          "moreActivity": "زيادة النشاط البدني",
+          "sleepRoutine": "الحفاظ على روتين نوم منتظم"
+        }
+      },
+      "goalBreakdown": {
+        "goalTitle": "إتقان الذكاء الاصطناعي",
+        "tasks": {
+          "readIntroBook": "قراءة كتاب مقدمة في الذكاء الاصطناعي",
+          "completeOnlineCourse": "إكمال دورة تعليمية عبر الإنترنت",
+          "buildTensorflowProject": "تطبيق مشروع صغير باستخدام TensorFlow"
+        }
+      },
+      "suggestions": {
+        "scheduleMorning": "لاحظت أنك تكمل معظم مهامك في الصباح. هل تريد أن أقترح جدولًا يستفيد من هذا النمط؟",
+        "smallTaskEarly": "يبدو أن مزاجك يتحسن عندما تكمل المهام في وقت مبكر. حاول البدء بمهمة صغيرة كل يوم!",
+        "breakDownGoal": "هل تعلم أن تقسيم هدفك الكبير إلى مهام أصغر يمكن أن يزيد من فرص إكماله بنسبة 70٪؟",
+        "weekProgress": "لقد أكملت 80٪ من مهامك هذا الأسبوع! استمر في العمل الجيد!",
+        "focusTimeWindow": "أفضل وقت للتركيز على المهام الصعبة هو بين الساعة 9 و 11 صباحًا وفقًا لأنماطك."
+      },
+      "responses": {
+        "organizePriorities": "يمكنني مساعدتك في تنظيم مهامك بشكل أفضل. ما هي أولوياتك الحالية؟",
+        "morningHardTasks": "بناءً على أنماطك السابقة، أقترح العمل على المهام الصعبة في الصباح عندما يكون تركيزك في أعلى مستوياته.",
+        "lowPriorityReminders": "لاحظت أنك تميل إلى تأجيل المهام ذات الأولوية المنخفضة. هل تريد مني تذكيرك بها؟",
+        "moodImprovesEarly": "تحليل بياناتك يظهر أن مزاجك يتحسن عندما تكمل المهام في وقت مبكر من اليوم. هل ترغب في تجربة جدول جديد؟",
+        "breakIntoSteps": "أرى أنك تعمل على هدف طويل المدى. دعني أساعدك في تقسيمه إلى خطوات أصغر يمكن تحقيقها."
+      }
+    }
+  },
+  "notifications": {
+    "success": "نجاح",
+    "error": "خطأ",
+    "warning": "تحذير",
+    "info": "معلومة",
+    "ui": {
+      "open": "فتح الإشعارات",
+      "title": "الإشعارات",
+      "markAllRead": "تحديد الكل كمقروء",
+      "unread": "غير مقروء",
+      "empty": "لا توجد إشعارات",
+      "searchPlaceholder": "ابحث في الإشعارات...",
+      "tabs": {
+        "all": "الكل",
+        "unread": "غير مقروء",
+        "read": "مقروء"
+      }
+    },
+    "examples": {
+      "welcome": {
+        "title": "مرحباً بك في MotivAI",
+        "body": "لوحة التحكم جاهزة. ابدأ بإضافة أول مهمة أو هدف."
+      },
+      "streak": {
+        "title": "سلسلة إنجاز رائعة!",
+        "body": "أكملت مهاماً لمدة 3 أيام متتالية. استمر!"
+      },
+      "overdue": {
+        "title": "تذكير بالمهمات",
+        "body": "لديك مهمة متأخرة. راجع قائمة المهام للبقاء على المسار."
+      },
+      "calendar": {
+        "title": "تمت مزامنة التقويم",
+        "body": "عرض التقويم محدث. خطط ليومك بثقة."
+      },
+      "goalProgress": {
+        "title": "تقدّم في الأهداف",
+        "body": "عمل ممتاز! لقد أحرزت تقدماً في أحد أهدافك اليوم."
+      },
+      "tip": {
+        "title": "نصيحة",
+        "body": "قسّم الأهداف الكبيرة إلى خطوات صغيرة لتصبح أسهل في الإنجاز."
+      },
+      "mood": {
+        "title": "تسجيل الحالة المزاجية",
+        "body": "كيف تشعر اليوم؟ تسجيل المزاج يساعدك على اكتشاف الأنماط."
+      },
+      "habit": {
+        "title": "تم حفظ العادة",
+        "body": "تمت إضافة عادتك الجديدة بنجاح. الاستمرارية أهم من الشدة."
+      },
+      "ai": {
+        "title": "اقتراح من الذكاء الاصطناعي",
+        "body": "اسأل المساعد لتحليل إنتاجيتك واقتراح تحسينات."
+      },
+      "focus": {
+        "title": "وقت للتركيز",
+        "body": "حدد جلسة تركيز لمدة 25 دقيقة وأزل المشتتات."
+      }
+    }
+  },
+  "landing": {
+    "heroTitle": "حقق أهدافك مع التحفيز المدعوم بالذكاء الاصطناعي",
+    "heroSubtitle": "تتبع مهامك، ابنِ عاداتك، وابقَ متحفزاً مع رؤى ذكية",
+    "hero": {
+      "titlePrefix": "حقق أهدافك مع",
+      "animatedPhrases": {
+        "ai": "الذكاء الاصطناعي",
+        "peakProductivity": "الإنتاجية القصوى"
+      },
+      "subtitle": "MotivAI يساعدك على تنظيم مهامك، تحقيق أهدافك، وتتبع تقدمك بذكاء اصطناعي يفهم احتياجاتك ويحفزك يومياً",
+      "imageAlt": "منصة MotivAI لإدارة المهام والأهداف"
+    },
+    "getStarted": "ابدأ الآن",
+    "learnMore": "اعرف المزيد",
+    "features": {
+      "title": "المميزات",
+      "taskManagement": "إدارة المهام",
+      "taskManagementDesc": "نظم وتتبع مهامك اليومية بكفاءة",
+      "goalTracking": "تتبع الأهداف",
+      "goalTrackingDesc": "حدد وحقق أهدافك طويلة المدى",
+      "aiAssistant": "المساعد الذكي",
+      "aiAssistantDesc": "احصل على تحفيز ورؤى مخصصة",
+      "analytics": "التحليلات",
+      "analyticsDesc": "تصور تقدمك وإنتاجيتك"
+    },
+    "cta": {
+      "title": "هل أنت مستعد لتحويل إنتاجيتك؟",
+      "subtitle": "انضم إلى آلاف المستخدمين الذين يحققون أهدافهم",
+      "button": "ابدأ مجاناً اليوم",
+      "salesModal": {
+        "title": "تواصل مع فريق المبيعات",
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "message": "الرسالة",
+        "send": "إرسال",
+        "cancel": "إلغاء",
+        "successAlert": "تم إرسال رسالتك بنجاح! سيتواصل معك فريق المبيعات قريباً."
+      }
+    },
+    "featuresSection": {
+      "badge": "مميزات فريدة",
+      "titleHighlight": "مميزات",
+      "titleRest": "تجعلك أكثر إنتاجية",
+      "subtitle": "اكتشف كيف يمكن لـ MotivAI أن يغير طريقة إدارتك للمهام والأهداف مع تقنيات الذكاء الاصطناعي المتطورة",
+      "cards": {
+        "advancedAi": {
+          "title": "الذكاء الاصطناعي المتقدم",
+          "description": "مدرب ذكي يفهم أنماط عملك ويقدم اقتراحات مخصصة لتحسين إنتاجيتك وتحفيزك اليومي"
+        },
+        "smartGoals": {
+          "title": "إدارة الأهداف الذكية",
+          "description": "حدد أهدافك وتابع تقدمك مع تقسيم تلقائي للمهام وخطط عمل واضحة"
+        },
+        "autoScheduling": {
+          "title": "جدولة تلقائية",
+          "description": "تكامل مع تقويم Google لجدولة مهامك تلقائياً مع تجنب التعارضات"
+        },
+        "analytics": {
+          "title": "تحليلات وإحصائيات",
+          "description": "تقارير مفصلة عن إنتاجيتك ومعدل إنجازك مع رؤى لتحسين الأداء"
+        },
+        "focusMode": {
+          "title": "وضع التركيز",
+          "description": "جلسات بومودورو مخصصة مع موسيقى تركيز وتتبع فترات الإنتاجية"
+        },
+        "privacy": {
+          "title": "حماية وخصوصية",
+          "description": "بياناتك محمية بأعلى معايير الأمان مع خيارات التحكم في الخصوصية"
+        }
+      },
+      "highlights": {
+        "tasks": {
+          "imageAlt": "إدارة المهام",
+          "title": "إدارة المهام المتقدمة",
+          "description": "نظام ذكي لتنظيم مهامك مع تقدير أوقات الإنجاز، تحديد الأولويات تلقائياً، وتتبع التقدم بشكل مرئي",
+          "bullets": {
+            "autoPrioritization": "تصنيف تلقائي للمهام حسب الأولوية",
+            "smartEstimation": "تقدير ذكي لأوقات الإنجاز",
+            "adaptiveReminders": "تذكيرات مخصصة ومتكيفة"
+          }
+        },
+        "goals": {
+          "imageAlt": "تتبع الأهداف",
+          "title": "تحقيق الأهداف خطوة بخطوة",
+          "description": "حول أحلامك إلى خطط عمل واضحة مع تتبع مستمر للتقدم ونصائح ذكية لتحقيق النجاح",
+          "bullets": {
+            "breakdown": "تقسيم الأهداف إلى مراحل قابلة للتنفيذ",
+            "visualTracking": "تتبع مرئي للتقدم والإنجازات",
+            "smartMotivation": "تحفيز ذكي ونصائح مخصصة"
+          }
+        }
+      }
+    }
+  },
+  "chat": {
+    "open": "فتح مساعد الدردشة",
+    "title": "المساعد",
+    "badge": "ذكاء اصطناعي",
+    "subtitle": "اسأل عن التخطيط للمهام والأهداف",
+    "empty": "ابدأ بإرسال رسالة أو اختر رداً سريعاً.",
+    "inputPlaceholder": "اكتب رسالتك...",
+    "send": "إرسال",
+    "quickReplies": {
+      "productivity": "حلل إنتاجيتي",
+      "suggestTasks": "اقترح مهام",
+      "breakGoal": "قسّم هدف إلى خطوات"
+    },
+    "responses": {
+      "default": "يمكنني مساعدتك في المهام والأهداف والإنتاجية. أخبرني على ماذا تعمل الآن.",
+      "productivity": "شارك ما أنجزته اليوم وما المتبقي، وسأقترح خطة بسيطة لتحسين إنتاجيتك.",
+      "tasks": "أخبرني بهدفك الرئيسي والوقت المتاح لديك وسأقترح قائمة مهام مرتبة بالأولوية.",
+      "goal": "ما هو هدفك وما الموعد النهائي؟ سأقسّمه إلى خطوات صغيرة قابلة للتنفيذ."
+    }
+  },
+  "footer": {
+    "rights": "جميع الحقوق محفوظة",
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الخدمة",
+    "contact": "اتصل بنا",
+    "description": "منصة ذكية لإدارة المهام والأهداف تساعدك على تحقيق أقصى إنتاجية مع الذكاء الاصطناعي المتقدم.",
+    "location": "بني سويف، مصر",
+    "copyright": "© {{year}} MotivAI.",
+    "sections": {
+      "support": "الدعم",
+      "company": "الشركة",
+      "legal": "قانوني"
+    },
+    "links": {
+      "contact": "تواصل معنا",
+      "about": "عن MotivAI",
+      "blog": "المدونة",
+      "terms": "الشروط والأحكام",
+      "privacy": "سياسة الخصوصية"
+    }
+  },
+  "test": {
+    "pageTitle": "صفحة اختبار التطبيق",
+    "cards": {
+      "basicTests": {
+        "title": "اختبارات الوظائف الأساسية",
+        "description": "اختبار وظائف المصادقة والوظائف الأساسية"
+      },
+      "api": {
+        "title": "اختبار اتصال API",
+        "description": "التحقق من الاتصال بخادم API"
+      },
+      "ai": {
+        "title": "اختبار المساعد الذكي",
+        "description": "اختبار وظائف المساعد الذكي"
+      },
+      "buttons": {
+        "title": "اختبار وظائف الأزرار",
+        "description": "اختبار تفاعل الأزرار في التطبيق"
+      },
+      "database": {
+        "title": "اختبار قاعدة البيانات",
+        "description": "اختبار عمليات قاعدة البيانات"
+      },
+      "appStatus": {
+        "title": "حالة التطبيق",
+        "description": "ملخص حالة التطبيق والاختبارات"
+      }
+    },
+    "tests": {
+      "login": "اختبار تسجيل الدخول",
+      "logout": "اختبار تسجيل الخروج",
+      "buttons": "اختبار وظائف الأزرار",
+      "database": "اختبار قاعدة البيانات"
+    },
+    "status": {
+      "success": "نجاح",
+      "failure": "فشل"
+    },
+    "actions": {
+      "running": "جاري التشغيل...",
+      "runTests": "تشغيل الاختبارات",
+      "testing": "جاري الاختبار...",
+      "testConnection": "اختبار الاتصال",
+      "activateAi": "تفعيل المساعد الذكي",
+      "testButtons": "اختبار وظائف الأزرار",
+      "testDatabase": "اختبار قاعدة البيانات"
+    },
+    "toasts": {
+      "testsSuccessTitle": "نجاح الاختبارات",
+      "testsFailureTitle": "فشل بعض الاختبارات",
+      "testsSuccessDesc": "تم اجتياز جميع الاختبارات بنجاح!",
+      "testsFailureDesc": "فشلت بعض الاختبارات. يرجى مراجعة النتائج.",
+      "errorTitle": "خطأ",
+      "errorRunningTestsDesc": "حدث خطأ أثناء تشغيل الاختبارات.",
+      "apiSuccessTitle": "نجاح الاتصال",
+      "apiFailureTitle": "فشل الاتصال",
+      "apiSuccessDesc": "تم الاتصال بخادم API بنجاح!",
+      "apiFailureDesc": "فشل الاتصال بخادم API. يرجى التحقق من إعدادات الاتصال.",
+      "errorTestingApiDesc": "حدث خطأ أثناء اختبار اتصال API.",
+      "aiActivatedTitle": "تم تفعيل المساعد الذكي",
+      "aiActivatedDesc": "يمكنك الآن استخدام المساعد الذكي من خلال الزر الموجود في أسفل الشاشة",
+      "testSuccessTitle": "نجاح الاختبار",
+      "testFailureTitle": "فشل الاختبار",
+      "buttonsSuccessDesc": "تم اختبار وظائف الأزرار بنجاح!",
+      "buttonsFailureDesc": "فشل اختبار وظائف الأزرار.",
+      "databaseSuccessDesc": "تم اختبار عمليات قاعدة البيانات بنجاح!",
+      "databaseFailureDesc": "فشل اختبار عمليات قاعدة البيانات."
+    },
+    "errors": {
+      "runTests": "خطأ أثناء تشغيل الاختبارات:",
+      "testApi": "خطأ أثناء اختبار اتصال API:"
+    },
+    "apiStatus": {
+      "connectedTitle": "تم الاتصال بنجاح",
+      "failedTitle": "فشل الاتصال",
+      "connectedDesc": "تم الاتصال بخادم API بنجاح. يمكنك الآن استخدام وظائف التطبيق.",
+      "failedDesc": "فشل الاتصال بخادم API. يرجى التحقق من إعدادات الاتصال أو المحاولة مرة أخرى لاحقًا."
+    },
+    "aiStats": {
+      "messages": "عدد الرسائل",
+      "productivity": "تحليل الإنتاجية",
+      "mood": "تحليل المزاج",
+      "goals": "تحليل الأهداف",
+      "available": "متاح",
+      "notAvailable": "غير متاح",
+      "goalsCount": "{{count}} هدف"
+    },
+    "appStatus": {
+      "auth": {
+        "title": "المصادقة",
+        "description": "تم ربط صفحات تسجيل الدخول والتسجيل بخدمات المصادقة. يمكن للمستخدمين إنشاء حسابات جديدة وتسجيل الدخول."
+      },
+      "mobile": {
+        "title": "التوافق مع الأجهزة المحمولة",
+        "description": "تم تحسين واجهة المستخدم لتكون متوافقة مع الأجهزة المحمولة. يمكن للمستخدمين الوصول إلى التطبيق من أي جهاز."
+      },
+      "buttonsDb": {
+        "title": "وظائف الأزرار وقاعدة البيانات",
+        "description": "تم اختبار وظائف الأزرار وعمليات قاعدة البيانات للتأكد من عملها بشكل صحيح. يمكن للمستخدمين التفاعل مع التطبيق بسلاسة."
+      }
+    }
+  },
+  "errors": {
+    "notFound": "الصفحة غير موجودة",
+    "notFoundMessage": "الصفحة التي تبحث عنها غير موجودة.",
+    "goHome": "العودة للرئيسية",
+    "serverError": "خطأ في الخادم",
+    "serverErrorMessage": "حدث خطأ ما. يرجى المحاولة لاحقاً.",
+    "networkError": "خطأ في الشبكة",
+    "networkErrorMessage": "يرجى التحقق من اتصالك بالإنترنت.",
+    "service": {
+      "serverConnection": "حدث خطأ في الاتصال بالخادم",
+      "tasks": {
+        "fetch": "حدث خطأ في جلب المهام",
+        "notFound": "المهمة غير موجودة",
+        "create": "حدث خطأ في إنشاء المهمة",
+        "update": "حدث خطأ في تحديث المهمة",
+        "delete": "حدث خطأ في حذف المهمة"
+      },
+      "goals": {
+        "fetch": "حدث خطأ في جلب الأهداف",
+        "notFound": "الهدف غير موجود",
+        "create": "حدث خطأ في إنشاء الهدف",
+        "update": "حدث خطأ في تحديث الهدف",
+        "delete": "حدث خطأ في حذف الهدف"
+      },
+      "auth": {
+        "register": "حدث خطأ أثناء التسجيل",
+        "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+        "updateProfile": "حدث خطأ أثناء تحديث الملف الشخصي",
+        "changePassword": "حدث خطأ أثناء تغيير كلمة المرور"
+      }
+    }
+  },
+  "time": {
+    "today": "اليوم",
+    "yesterday": "أمس",
+    "tomorrow": "غداً",
+    "thisWeek": "هذا الأسبوع",
+    "thisMonth": "هذا الشهر",
+    "ago": "مضت",
+    "in": "في",
+    "minutes": "دقائق",
+    "hours": "ساعات",
+    "days": "أيام",
+    "weeks": "أسابيع",
+    "months": "أشهر"
+  }
+}

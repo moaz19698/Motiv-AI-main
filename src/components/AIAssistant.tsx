@@ -165,7 +165,7 @@ const AIAssistant = () => {
   };
   
   const formatTime = (date: Date) => {
-    const locale = language === 'ar' ? 'ar-EG' : language === 'fr' ? 'fr-FR' : 'en-US';
+    const locale = language === 'ar' ? 'ar-EG' : 'en-US';
     return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(date));
   };
   

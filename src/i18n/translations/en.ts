@@ -688,6 +688,63 @@ export const en = {
     error: "Error",
     warning: "Warning",
     info: "Info",
+
+    ui: {
+      open: "Open notifications",
+      title: "Notifications",
+      markAllRead: "Mark all as read",
+      unread: "Unread",
+      empty: "No notifications",
+      searchPlaceholder: "Search notifications...",
+      tabs: {
+        all: "All",
+        unread: "Unread",
+        read: "Read",
+      },
+    },
+
+    examples: {
+      welcome: {
+        title: "Welcome to MotivAI",
+        body: "Your dashboard is ready. Start by adding your first task or goal.",
+      },
+      streak: {
+        title: "Great streak!",
+        body: "You completed tasks for 3 days in a row. Keep going!",
+      },
+      overdue: {
+        title: "Task reminder",
+        body: "You have an overdue task. Review your tasks list to stay on track.",
+      },
+      calendar: {
+        title: "Calendar synced",
+        body: "Your calendar view is up to date. Plan your day with confidence.",
+      },
+      goalProgress: {
+        title: "Goal progress",
+        body: "Nice work! You made progress on one of your goals today.",
+      },
+      tip: {
+        title: "Tip",
+        body: "Try splitting large goals into small steps to make them easier to complete.",
+      },
+      mood: {
+        title: "Mood check-in",
+        body: "How are you feeling today? Logging your mood can reveal patterns.",
+      },
+      habit: {
+        title: "Habit saved",
+        body: "Your new habit was added successfully. Consistency beats intensity.",
+      },
+      ai: {
+        title: "AI suggestion",
+        body: "Ask the assistant to analyze your productivity and propose improvements.",
+      },
+      focus: {
+        title: "Focus time",
+        body: "Schedule a 25-minute focus session and remove distractions.",
+      },
+    },
   },
 
   // Landing Page
@@ -783,6 +840,28 @@ export const en = {
         cancel: "Cancel",
         successAlert: "Your message has been sent successfully! Our sales team will contact you soon.",
       },
+    },
+  },
+
+  // Chatbot
+  chat: {
+    open: "Open chat assistant",
+    title: "Assistant",
+    badge: "AI",
+    subtitle: "Ask for help planning tasks and goals",
+    empty: "Start by sending a message or choosing a quick reply.",
+    inputPlaceholder: "Type your message...",
+    send: "Send",
+    quickReplies: {
+      productivity: "Analyze my productivity",
+      suggestTasks: "Suggest tasks",
+      breakGoal: "Break a goal into steps",
+    },
+    responses: {
+      default: "I can help with tasks, goals, and productivity. Tell me what you’re working on.",
+      productivity: "Share what you completed today and what’s pending, and I’ll suggest a simple plan to improve your productivity.",
+      tasks: "Tell me your main objective and available time, and I’ll propose a prioritized task list.",
+      goal: "What’s your goal and deadline? I’ll break it into small, actionable steps.",
     },
   },
 

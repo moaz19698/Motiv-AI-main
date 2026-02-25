@@ -37,8 +37,8 @@ const Settings = () => {
       setFirstName(nameParts[0] || "");
       setLastName(nameParts.slice(1).join(" ") || "");
       setEmail(user.email || "");
-      setPhone((user as any).phone || "");
-      setBio((user as any).bio || "");
+      setPhone(user.phone || "");
+      setBio(user.bio || "");
     }
   }, [user]);
 
@@ -84,10 +84,11 @@ const Settings = () => {
         title: t('settings.profileSaved') + " ✅",
         description: t('settings.personalInfo'),
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : undefined;
       toast({
         title: t('common.error'),
-        description: error.message || t('settings.profileSaveError'),
+        description: message || t('settings.profileSaveError'),
         variant: "destructive",
       });
     } finally {

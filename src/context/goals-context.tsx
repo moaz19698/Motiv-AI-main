@@ -181,8 +181,9 @@ export const GoalsProvider = ({ children }: { children: React.ReactNode }) => {
         }));
         setGoals(mappedGoals);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(mappedGoals));
-      } catch (err: any) {
-        setError(err.message || t('errors.service.goals.fetch'));
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : undefined;
+        setError(message || t('errors.service.goals.fetch'));
         // Fallback to localStorage
         loadFromLocalStorage();
       } finally {
@@ -229,7 +230,7 @@ export const GoalsProvider = ({ children }: { children: React.ReactNode }) => {
         setGoals((prev) =>
           prev.map((g) => (g.id === newGoal.id ? { ...g, _id: created._id } : g))
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Failed to create goal on server:", err);
       }
     }
@@ -249,7 +250,7 @@ export const GoalsProvider = ({ children }: { children: React.ReactNode }) => {
           progress: data.progress,
           deadline: data.endDate,
         });
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Failed to update goal on server:", err);
       }
     }
@@ -264,7 +265,7 @@ export const GoalsProvider = ({ children }: { children: React.ReactNode }) => {
     if (isAuthenticated() && goal?._id) {
       try {
         await goalService.deleteGoal(goal._id);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Failed to delete goal on server:", err);
       }
     }

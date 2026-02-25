@@ -1,16 +1,27 @@
 const mongoose = require('mongoose');
 
-const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+// If the database is unavailable, avoid hanging requests waiting for a connection.
+mongoose.set('bufferCommands', false);
 
+const connectDB = async () => {
+  const uri = process.env.MONGO_URI;
+
+  if (!uri) {
+    // eslint-disable-next-line no-console
+    console.warn('[db] MONGO_URI is not set. Starting API without a database connection.');
+    return false;
+  }
+
+  try {
+    const conn = await mongoose.connect(uri);
+    // eslint-disable-next-line no-console
     console.log(`MongoDB Connected: ${conn.connection.host}`);
+    return true;
   } catch (error) {
-    console.error(`Error: ${error.message}`);
-    process.exit(1);
+    // eslint-disable-next-line no-console
+    console.error(`[db] MongoDB connection failed: ${error instanceof Error ? error.message : String(error)}`);
+    // Do not exit the process; allow the API to run (routes may return errors).
+    return false;
   }
 };
 

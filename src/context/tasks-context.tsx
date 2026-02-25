@@ -130,8 +130,9 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
         }));
         setTasks(mappedTasks);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(mappedTasks));
-      } catch (err: any) {
-        setError(err.message || t('errors.service.tasks.fetch'));
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : undefined;
+        setError(message || t('errors.service.tasks.fetch'));
         // Fallback to localStorage
         loadFromLocalStorage();
       } finally {
@@ -184,7 +185,7 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
             t.id === newTask.id ? { ...t, _id: created._id } : t
           )
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Failed to create task on server:", err);
       }
     }
@@ -199,7 +200,7 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
     if (isAuthenticated() && task?._id) {
       try {
         await taskService.updateTask(task._id, patch);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Failed to update task on server:", err);
       }
     }
@@ -214,7 +215,7 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
     if (isAuthenticated() && task?._id) {
       try {
         await taskService.deleteTask(task._id);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Failed to delete task on server:", err);
       }
     }
@@ -232,7 +233,7 @@ export const TasksProvider = ({ children }: { children: React.ReactNode }) => {
     if (isAuthenticated() && task._id) {
       try {
         await taskService.updateTask(task._id, { completed: newCompleted });
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Failed to toggle task on server:", err);
       }
     }

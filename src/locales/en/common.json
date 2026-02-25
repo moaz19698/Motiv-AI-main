@@ -1,0 +1,1006 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No",
+    "or": "or",
+    "and": "and"
+  },
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "tasks": "Tasks",
+    "goals": "Goals",
+    "calendar": "Calendar",
+    "settings": "Settings",
+    "habits": "Habits",
+    "mood": "Mood",
+    "login": "Login",
+    "logout": "Logout",
+    "register": "Sign Up",
+    "profile": "Profile",
+    "tooltips": {
+      "home": "Home Page",
+      "dashboard": "Main Dashboard",
+      "tasks": "Manage Daily Tasks",
+      "goals": "Track and Manage Goals",
+      "calendar": "View and Organize Events",
+      "settings": "Account and App Settings",
+      "habits": "Habits",
+      "mood": "Mood"
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome!",
+    "welcomeMessage": "Today is a new opportunity to achieve your goals",
+    "goalsAchieved": "Goals Achieved",
+    "productivityLevel": "Productivity Level",
+    "todayTasks": "Today's Tasks",
+    "noTasksToday": "No tasks for today ✅",
+    "activeGoals": "Active Goals",
+    "noActiveGoals": "No active goals",
+    "progress": "Progress",
+    "moodNote": "Mood Note",
+    "moodNotePlaceholder": "How are you feeling today?",
+    "saveMoodNote": "Save Note",
+    "moodNoteSaved": "Saved ✅",
+    "moodNoteSavedDesc": "Your notes have been saved successfully",
+    "moodNoteError": "Problem occurred",
+    "moodNoteErrorDesc": "Cannot save right now",
+    "viewAllGoals": "View All Goals",
+    "editTask": "Edit Task",
+    "taskTitle": "Task Title",
+    "taskDescription": "Description",
+    "taskDate": "Date",
+    "taskTime": "Time",
+    "refresh": "Refresh"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "headerTitle": "Smart Task Management",
+    "headerSubtitle": "Organize your tasks easily",
+    "defaults": {
+      "generalCategory": "General"
+    },
+    "addTask": "Add Task",
+    "newTask": "New Task",
+    "editTask": "Edit Task",
+    "deleteTask": "Delete Task",
+    "searchPlaceholder": "Search tasks...",
+    "filters": {
+      "all": "All tasks",
+      "completed": "Completed",
+      "pending": "In progress"
+    },
+    "views": {
+      "list": "List view",
+      "board": "Board view"
+    },
+    "taskName": "Task Name",
+    "taskNamePlaceholder": "Enter task name",
+    "description": "Description",
+    "descriptionPlaceholder": "Add task details (optional)",
+    "dueDate": "Due Date",
+    "dueTime": "Due Time",
+    "estimatedTime": "Estimated time (optional)",
+    "estimatedTimePlaceholder": "e.g. 2 hours",
+    "priority": "Priority",
+    "priorities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "status": {
+      "completed": "Completed",
+      "pending": "Pending",
+      "inProgress": "In Progress"
+    },
+    "noTasks": "No tasks yet",
+    "addFirstTask": "Add your first task",
+    "empty": {
+      "search": "No tasks match your search"
+    },
+    "markComplete": "Mark as Complete",
+    "markIncomplete": "Mark as Incomplete",
+    "deleteConfirm": "Are you sure you want to delete this task?",
+    "deleteConfirmWithTitle": "Are you sure you want to delete the task \"{{title}}\"?",
+    "taskAdded": "Task added successfully",
+    "taskUpdated": "Task updated successfully",
+    "taskDeleted": "Task deleted successfully",
+    "taskCompleted": "Task completed! 🎉",
+    "completionNoteLabel": "Note",
+    "board": {
+      "pending": "In progress",
+      "completed": "Completed"
+    },
+    "completionDialog": {
+      "title": "Status",
+      "completedTask": "Task completed:",
+      "completed": "Task completed",
+      "notePlaceholder": "Describe how it went",
+      "save": "Save note"
+    }
+  },
+  "goals": {
+    "title": "Goals",
+    "headerTitle": "Smart Goal Management",
+    "headerSubtitle": "Each goal is a roadmap with clear steps and dates",
+    "addGoal": "Add Goal",
+    "newGoal": "New Goal",
+    "editGoal": "Edit Goal",
+    "deleteGoal": "Delete Goal",
+    "filters": {
+      "all": "All goals",
+      "active": "Active",
+      "completed": "Completed"
+    },
+    "stats": {
+      "total": "Total Goals",
+      "active": "Active Goals",
+      "completed": "Completed"
+    },
+    "views": {
+      "list": "List view",
+      "board": "Board view"
+    },
+    "goalName": "Goal Name",
+    "goalNamePlaceholder": "Enter your goal",
+    "description": "Description",
+    "descriptionPlaceholder": "Describe your goal (optional)",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "targetDate": "Target Date",
+    "progress": "Progress",
+    "steps": "Steps",
+    "addStep": "Add Step",
+    "stepPlaceholder": "Enter step",
+    "noGoals": "No goals yet",
+    "addFirstGoal": "Add your first goal",
+    "deleteConfirm": "Are you sure you want to delete this goal?",
+    "deleteConfirmWithTitle": "Are you sure you want to delete the goal \"{{title}}\"?",
+    "goalAdded": "Goal added successfully",
+    "goalUpdated": "Goal updated successfully",
+    "goalDeleted": "Goal deleted successfully",
+    "goalCompleted": "Goal achieved! 🎯",
+    "activeGoals": "Active Goals",
+    "completedGoals": "Completed Goals",
+    "empty": {
+      "filtered": "No goals match the current filter."
+    },
+    "dates": {
+      "start": "Start",
+      "end": "End"
+    },
+    "stepsEmpty": "No steps yet — start by adding a step ✅",
+    "aiSuggestionLabel": "Smart suggestion",
+    "kanban": {
+      "planning": "Planning",
+      "inProgress": "In progress",
+      "completed": "Completed"
+    },
+    "validation": {
+      "invalidGoalDates": "Make sure you entered a goal name and that the start date is not after the end date.",
+      "stepOutOfRange": "Step date must be within the goal period (from start date to end date)."
+    },
+    "stepDialog": {
+      "new": "Add New Step",
+      "edit": "Edit Step",
+      "stepName": "Step Name",
+      "stepNamePlaceholder": "Enter step name",
+      "stepDescription": "Step Description",
+      "stepDescriptionPlaceholder": "Short description (optional)",
+      "allowedRange": "Allowed from {{start}} to {{end}}"
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "today": "Today",
+    "month": "Month",
+    "week": "Week",
+    "day": "Day",
+    "noEvents": "No events for this day",
+    "addEvent": "Add Event",
+    "smartTitle": "Smart Calendar",
+    "smartSubtitle": "Smart scheduling with Google Calendar integration",
+    "newEvent": "New Event",
+    "quickView": "Quick view",
+    "views": {
+      "day": "Day view",
+      "week": "Week view",
+      "month": "Month view"
+    },
+    "todayStats": {
+      "title": "Today's stats",
+      "events": "Events",
+      "focusHours": "Focus hours",
+      "meetings": "Meetings",
+      "freeTime": "Free time"
+    },
+    "eventsCount": "{{count}} events",
+    "online": "Online",
+    "aiOptimized": "AI optimized",
+    "sources": {
+      "motivai": "MotivAI",
+      "google": "Google",
+      "external": "External"
+    },
+    "weekOf": "Week {{start}}–{{end}}",
+    "samples": {
+      "teamMeeting": "Team meeting",
+      "writeArticle": "Write article",
+      "meeting": "Meeting",
+      "focus": "Focus"
+    },
+    "integration": {
+      "connectedWithGoogle": "Connected with Google Calendar",
+      "lastSync": "Last sync: 5 minutes ago",
+      "resync": "Resync",
+      "settings": "Integration settings"
+    },
+    "ai": {
+      "title": "Smart scheduling",
+      "autoSuggestTitle": "🤖 Auto suggestion",
+      "autoSuggestDesc": "3 tasks ready to schedule",
+      "autoSchedule": "Auto schedule",
+      "idealFocusTitle": "⚡ Ideal focus time",
+      "idealFocusDesc": "9:00–11:00 AM",
+      "bookNow": "Book now",
+      "schedulingEfficiencyTitle": "📊 Scheduling efficiency",
+      "schedulingEfficiencyDesc": "92% this week",
+      "improve": "Improve"
+    },
+    "sampleEvents": {
+      "devTeamMeeting": "Development team meeting",
+      "meetingRoomA": "Meeting room A",
+      "highPriority": "High",
+      "aiArticle": "[MotivAI] Write an article about AI",
+      "threeHours": "3 hours",
+      "clientLunch": "Client lunch break",
+      "palmRestaurant": "Palm restaurant",
+      "clientProjectReview": "[MotivAI] Client project review",
+      "twoHours": "2 hours",
+      "reactWebinar": "Attend a React webinar"
+    }
+  },
+  "habits": {
+    "title": "Habits",
+    "headerTitle": "Smart Habit Tracking",
+    "headerSubtitle": "Build positive habits and get personalized suggestions",
+    "addHabit": "Add Habit",
+    "newHabit": "New Habit",
+    "habitName": "Habit Name",
+    "frequency": "Frequency",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "streak": "Streak",
+    "days": "days",
+    "noHabits": "No habits yet",
+    "addFirstHabit": "Start building good habits",
+    "stats": {
+      "today": "Today",
+      "activeHabits": "Active habits",
+      "avgProgress": "Average progress",
+      "bestStreak": "Best streak"
+    },
+    "ai": {
+      "title": "Smart coach insights",
+      "strongestHabitTitle": "🔥 Strongest habit",
+      "strongestHabitDesc": "Daily meditation - 21 days",
+      "needsSupportTitle": "⚡ Habit needs support",
+      "needsSupportDesc": "Exercise",
+      "successRateTitle": "📈 Success rate",
+      "successRateDesc": "85% this month"
+    },
+    "mobileFiltersTitle": "Filter habits",
+    "categories": {
+      "learning": "Learning",
+      "health": "Health",
+      "creativity": "Creativity",
+      "mentalHealth": "Mental health",
+      "career": "Career development"
+    },
+    "tabs": {
+      "today": "Today",
+      "week": "Week",
+      "progress": "Progress"
+    },
+    "weekLabel": "Week",
+    "currentStreakLabel": "Current",
+    "bestStreakLabel": "Best",
+    "currentStreakStat": "Current streak",
+    "bestStreakStat": "Best streak",
+    "successRate": "Success rate",
+    "streakLevels": {
+      "legendary": "Legendary",
+      "excellent": "Excellent",
+      "veryGood": "Very good",
+      "good": "Good",
+      "beginner": "Beginner"
+    },
+    "details": "Details",
+    "weeklyOverview": "Weekly overview",
+    "checkmark": "✓",
+    "yearlyProgress": "Yearly progress",
+    "percentComplete": "{{percent}}% complete",
+    "achievements": {
+      "title": "Recent achievements",
+      "streak21Title": "21-day streak",
+      "readerTitle": "Consistent reader",
+      "readingDays": "{{count}} days reading",
+      "writerTitle": "Productive writer",
+      "writingDays": "{{count}} days writing"
+    },
+    "sampleHabits": {
+      "reading": {
+        "title": "Read for 30 minutes daily",
+        "description": "Read self-development and technology books",
+        "aiSuggestion": "Best reading time: 7:00–7:30 AM"
+      },
+      "exercise": {
+        "title": "Exercise",
+        "description": "45 minutes of workout",
+        "aiSuggestion": "Try exercising in the evening to improve sleep"
+      },
+      "journaling": {
+        "title": "Daily writing",
+        "description": "Write 500 words daily",
+        "aiSuggestion": "Morning writing boosts creativity by 40%"
+      },
+      "meditation": {
+        "title": "Daily meditation",
+        "description": "15-minute meditation session",
+        "aiSuggestion": "You're doing great — keep this rhythm"
+      },
+      "coding": {
+        "title": "Learn programming",
+        "description": "One hour of coding and development",
+        "aiSuggestion": "Focus on practical projects to improve skills"
+      }
+    }
+  },
+  "mood": {
+    "title": "Mood",
+    "headerTitle": "Mood & Energy Tracking",
+    "headerSubtitle": "Understand your mental state and its relation to productivity",
+    "quickLog": "Quick log",
+    "filters": {
+      "title": "Filter entries",
+      "all": "All",
+      "thisWeek": "This week",
+      "thisMonth": "This month",
+      "highMood": "High mood",
+      "lowMood": "Low mood"
+    },
+    "stats": {
+      "avgMood": "Average mood",
+      "avgEnergy": "Average energy",
+      "avgProductivity": "Average productivity",
+      "trackingDays": "Tracking days"
+    },
+    "today": {
+      "title": "Today's check-in",
+      "howFeel": "How do you feel today?",
+      "energyLevel": "Energy level",
+      "notesOptional": "Notes (optional)",
+      "notesPlaceholder": "How was your day? What affected your mood?",
+      "saveEntry": "Save entry"
+    },
+    "scale": {
+      "bad": "Bad",
+      "excellent": "Excellent",
+      "low": "Low",
+      "high": "High"
+    },
+    "ai": {
+      "title": "Smart mood insights",
+      "tipLabel": "💡 Tip"
+    },
+    "correlation": {
+      "strong": {
+        "title": "Strong positive correlation",
+        "description": "Your mood strongly impacts your productivity",
+        "suggestion": "Keep the activities that improve your mood"
+      },
+      "moderate": {
+        "title": "Moderate correlation",
+        "description": "Mood has a moderate effect on productivity",
+        "suggestion": "Focus on mood management techniques"
+      }
+    },
+    "tabs": {
+      "week": "Week",
+      "month": "Month",
+      "year": "Year"
+    },
+    "history": {
+      "last7Days": "Last 7 days",
+      "calendarView": "Calendar view",
+      "badges": {
+        "mood": "Mood: {{value}}/10",
+        "energy": "Energy: {{value}}/10",
+        "productivity": "Productivity: {{value}}%"
+      },
+      "mini": {
+        "mood": "Mood",
+        "energy": "Energy",
+        "productivity": "Productivity"
+      }
+    },
+    "year": {
+      "title": "Yearly stats",
+      "bestMood": "Best mood",
+      "highestEnergy": "Highest energy",
+      "trackingDays": "Tracking days",
+      "monthlyTrends": "Monthly trends",
+      "row": {
+        "mood": "Mood",
+        "energy": "Energy",
+        "productivity": "Productivity"
+      }
+    },
+    "moodLevels": {
+      "veryBad": "Very bad",
+      "bad": "Bad",
+      "notGood": "Not good",
+      "okay": "Okay",
+      "good": "Good",
+      "veryGood": "Very good",
+      "excellent": "Excellent",
+      "great": "Great",
+      "amazing": "Amazing",
+      "onTop": "On top"
+    },
+    "sampleNotes": {
+      "greatDay": "Great day! I finished my tasks easily",
+      "bitTired": "Feeling a bit tired",
+      "bestState": "At my best! Very high energy",
+      "goodBalanced": "A good, balanced day",
+      "hardToFocus": "Had trouble focusing",
+      "excitedAchievement": "Feeling excited and accomplished"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Customize your experience and manage your account",
+    "profile": "Profile",
+    "appearance": "Appearance",
+    "personalInfo": "Personal Information",
+    "firstName": "First Name",
+    "firstNamePlaceholder": "Enter first name",
+    "lastName": "Last Name",
+    "lastNamePlaceholder": "Enter last name",
+    "email": "Email",
+    "emailPlaceholder": "Enter email",
+    "phone": "Phone",
+    "phonePlaceholder": "Enter phone number",
+    "bio": "Bio",
+    "bioPlaceholder": "Tell us about yourself",
+    "saveChanges": "Save Changes",
+    "saving": "Saving...",
+    "profileSaved": "Profile saved successfully",
+    "profileSaveError": "Could not save changes",
+    "theme": "Theme",
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode",
+    "language": "Language",
+    "selectLanguage": "Select Language",
+    "themeChanged": "Theme changed",
+    "darkModeEnabled": "Dark mode enabled",
+    "lightModeEnabled": "Light mode enabled",
+    "integrations": "Integrations",
+    "connected": "Connected",
+    "notConnected": "Not Connected",
+    "lastSync": "Last sync",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "notLoggedIn": "Not logged in",
+    "pleaseLogin": "Please login first"
+  },
+  "auth": {
+    "login": "Login",
+    "loginTitle": "Sign In",
+    "loginSubtitle": "Enter your credentials to access your account",
+    "logout": "Logout",
+    "register": "Sign Up",
+    "email": "Email",
+    "emailPlaceholder": "your@email.com",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "registerTitle": "Create a new account",
+    "registerSubtitle": "Create a new account to get started",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "forgotPassword": "Forgot password?",
+    "rememberMe": "Remember me",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "createAccount": "Create Account",
+    "loggingIn": "Signing in...",
+    "registering": "Creating account...",
+    "loginSuccess": "Login successful",
+    "loginWelcome": "Welcome to MotivAI",
+    "loginError": "Error during login. Please try again.",
+    "registerSuccess": "Account created successfully",
+    "registerWelcome": "Welcome aboard!",
+    "passwordMismatch": "Passwords do not match",
+    "mustAgreeTerms": "You must agree to the terms and conditions to continue",
+    "agreeTo": "I agree to",
+    "termsAndConditions": "Terms and Conditions",
+    "privacyPolicy": "Privacy Policy",
+    "passwordStrength": {
+      "label": "Password strength",
+      "veryWeak": "Very weak",
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong",
+      "veryStrong": "Very strong"
+    },
+    "registerError": "Error during registration. Please try again.",
+    "backToHome": "Back to Home"
+  },
+  "ai": {
+    "title": "AI Assistant",
+    "placeholder": "Ask me anything...",
+    "send": "Send",
+    "thinking": "Thinking...",
+    "error": "Sorry, something went wrong. Please try again.",
+    "greeting": "Hello! How can I help you today?"
+  },
+  "aiAssistant": {
+    "tabs": {
+      "chat": "Chat",
+      "productivity": "Productivity",
+      "mood": "Mood",
+      "goals": "Goals"
+    },
+    "chat": {
+      "inputPlaceholder": "Type your message here...",
+      "getSuggestionTitle": "Get a suggestion"
+    },
+    "common": {
+      "noData": "No data available",
+      "minutes": "{{minutes}} min"
+    },
+    "errors": {
+      "sendMessage": "Failed to send message. Please try again.",
+      "productivity": "Failed to get productivity analysis. Please try again.",
+      "mood": "Failed to get mood analysis. Please try again."
+    },
+    "productivity": {
+      "analyzing": "Analyzing productivity data...",
+      "completionRate": "Task completion rate",
+      "timesTitle": "Productivity times",
+      "mostProductiveDay": "Most productive day",
+      "mostProductiveTime": "Most productive time",
+      "improvementsTitle": "Suggestions to improve productivity",
+      "analyzeButton": "Analyze productivity"
+    },
+    "mood": {
+      "analyzing": "Analyzing mood data...",
+      "averageMood": "Average mood",
+      "correlationsTitle": "Correlations",
+      "correlations": {
+        "productivity": "Productivity",
+        "sleep": "Sleep",
+        "exercise": "Exercise"
+      },
+      "suggestionsTitle": "Suggestions to improve mood",
+      "analyzeButton": "Analyze mood",
+      "trends": {
+        "improving": "Improving",
+        "declining": "Declining",
+        "stable": "Stable"
+      }
+    },
+    "goals": {
+      "suggestedTasks": "Suggested tasks:",
+      "noGoals": "No goals analyzed yet",
+      "hint": "Analyze a goal from the Goals page"
+    },
+    "priority": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "mock": {
+      "productivity": {
+        "mostProductiveDay": "Tuesday",
+        "mostProductiveTime": "10:00 - 12:00",
+        "suggestedImprovements": {
+          "morningHardTasks": "Schedule hard tasks in the morning",
+          "shortBreaks": "Take short breaks every 45 minutes",
+          "fewerAfternoonMeetings": "Reduce meetings in the afternoon"
+        }
+      },
+      "mood": {
+        "suggestions": {
+          "meditation": "Practice meditation for 10 minutes daily",
+          "moreActivity": "Increase physical activity",
+          "sleepRoutine": "Maintain a consistent sleep routine"
+        }
+      },
+      "goalBreakdown": {
+        "goalTitle": "Master artificial intelligence",
+        "tasks": {
+          "readIntroBook": "Read an introductory AI book",
+          "completeOnlineCourse": "Complete an online course",
+          "buildTensorflowProject": "Build a small project using TensorFlow"
+        }
+      },
+      "suggestions": {
+        "scheduleMorning": "I noticed you complete most tasks in the morning. Want me to suggest a schedule that takes advantage of this pattern?",
+        "smallTaskEarly": "Your mood seems to improve when you complete tasks early. Try starting with a small task each day!",
+        "breakDownGoal": "Did you know breaking a big goal into smaller tasks can increase completion chances by 70%?",
+        "weekProgress": "You completed 80% of your tasks this week! Keep up the great work!",
+        "focusTimeWindow": "Based on your patterns, the best time to focus on hard tasks is between 9 and 11 AM."
+      },
+      "responses": {
+        "organizePriorities": "I can help you organize your tasks better. What are your current priorities?",
+        "morningHardTasks": "Based on your patterns, I suggest doing hard tasks in the morning when your focus is at its peak.",
+        "lowPriorityReminders": "I noticed you tend to postpone low-priority tasks. Would you like me to remind you about them?",
+        "moodImprovesEarly": "Your data shows your mood improves when you finish tasks early in the day. Would you like to try a new schedule?",
+        "breakIntoSteps": "I see you're working on a long-term goal. Let me help you break it down into smaller, achievable steps."
+      }
+    }
+  },
+  "notifications": {
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info",
+    "ui": {
+      "open": "Open notifications",
+      "title": "Notifications",
+      "markAllRead": "Mark all as read",
+      "unread": "Unread",
+      "empty": "No notifications",
+      "searchPlaceholder": "Search notifications...",
+      "tabs": {
+        "all": "All",
+        "unread": "Unread",
+        "read": "Read"
+      }
+    },
+    "examples": {
+      "welcome": {
+        "title": "Welcome to MotivAI",
+        "body": "Your dashboard is ready. Start by adding your first task or goal."
+      },
+      "streak": {
+        "title": "Great streak!",
+        "body": "You completed tasks for 3 days in a row. Keep going!"
+      },
+      "overdue": {
+        "title": "Task reminder",
+        "body": "You have an overdue task. Review your tasks list to stay on track."
+      },
+      "calendar": {
+        "title": "Calendar synced",
+        "body": "Your calendar view is up to date. Plan your day with confidence."
+      },
+      "goalProgress": {
+        "title": "Goal progress",
+        "body": "Nice work! You made progress on one of your goals today."
+      },
+      "tip": {
+        "title": "Tip",
+        "body": "Try splitting large goals into small steps to make them easier to complete."
+      },
+      "mood": {
+        "title": "Mood check-in",
+        "body": "How are you feeling today? Logging your mood can reveal patterns."
+      },
+      "habit": {
+        "title": "Habit saved",
+        "body": "Your new habit was added successfully. Consistency beats intensity."
+      },
+      "ai": {
+        "title": "AI suggestion",
+        "body": "Ask the assistant to analyze your productivity and propose improvements."
+      },
+      "focus": {
+        "title": "Focus time",
+        "body": "Schedule a 25-minute focus session and remove distractions."
+      }
+    }
+  },
+  "landing": {
+    "heroTitle": "Achieve Your Goals with AI-Powered Motivation",
+    "heroSubtitle": "Track your tasks, build habits, and stay motivated with intelligent insights",
+    "hero": {
+      "titlePrefix": "Achieve your goals with",
+      "animatedPhrases": {
+        "ai": "AI",
+        "peakProductivity": "Peak productivity"
+      },
+      "subtitle": "MotivAI helps you organize tasks, achieve goals, and track your progress with AI that understands your needs and motivates you daily.",
+      "imageAlt": "MotivAI platform for managing tasks and goals"
+    },
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "features": {
+      "title": "Features",
+      "taskManagement": "Task Management",
+      "taskManagementDesc": "Organize and track your daily tasks efficiently",
+      "goalTracking": "Goal Tracking",
+      "goalTrackingDesc": "Set and achieve your long-term goals",
+      "aiAssistant": "AI Assistant",
+      "aiAssistantDesc": "Get personalized motivation and insights",
+      "analytics": "Analytics",
+      "analyticsDesc": "Visualize your progress and productivity"
+    },
+    "featuresSection": {
+      "badge": "Unique features",
+      "titleHighlight": "Features",
+      "titleRest": "that make you more productive",
+      "subtitle": "Discover how MotivAI can change the way you manage tasks and goals with advanced AI technologies.",
+      "cards": {
+        "advancedAi": {
+          "title": "Advanced AI",
+          "description": "A smart coach that understands your work patterns and provides personalized suggestions to boost your productivity and daily motivation."
+        },
+        "smartGoals": {
+          "title": "Smart goal management",
+          "description": "Set goals and track progress with automatic task breakdowns and clear action plans."
+        },
+        "autoScheduling": {
+          "title": "Automatic scheduling",
+          "description": "Integrate with Google Calendar to schedule your tasks automatically while avoiding conflicts."
+        },
+        "analytics": {
+          "title": "Analytics & insights",
+          "description": "Detailed reports on your productivity and completion rate with insights to improve performance."
+        },
+        "focusMode": {
+          "title": "Focus mode",
+          "description": "Custom Pomodoro sessions with focus music and productivity interval tracking."
+        },
+        "privacy": {
+          "title": "Security & privacy",
+          "description": "Your data is protected with high security standards and flexible privacy controls."
+        }
+      },
+      "highlights": {
+        "tasks": {
+          "imageAlt": "Task management",
+          "title": "Advanced task management",
+          "description": "A smart system to organize your tasks with time estimation, automatic prioritization, and visual progress tracking.",
+          "bullets": {
+            "autoPrioritization": "Automatic prioritization",
+            "smartEstimation": "Smart completion-time estimation",
+            "adaptiveReminders": "Personalized, adaptive reminders"
+          }
+        },
+        "goals": {
+          "imageAlt": "Goal tracking",
+          "title": "Achieve goals step by step",
+          "description": "Turn your dreams into clear action plans with continuous progress tracking and smart tips for success.",
+          "bullets": {
+            "breakdown": "Break goals into actionable milestones",
+            "visualTracking": "Visual tracking of progress and achievements",
+            "smartMotivation": "Smart motivation and personalized tips"
+          }
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready to Transform Your Productivity?",
+      "subtitle": "Join thousands of users achieving their goals",
+      "button": "Start Free Today",
+      "salesModal": {
+        "title": "Contact Sales",
+        "name": "Name",
+        "email": "Email",
+        "message": "Message",
+        "send": "Send",
+        "cancel": "Cancel",
+        "successAlert": "Your message has been sent successfully! Our sales team will contact you soon."
+      }
+    }
+  },
+  "chat": {
+    "open": "Open chat assistant",
+    "title": "Assistant",
+    "badge": "AI",
+    "subtitle": "Ask for help planning tasks and goals",
+    "empty": "Start by sending a message or choosing a quick reply.",
+    "inputPlaceholder": "Type your message...",
+    "send": "Send",
+    "quickReplies": {
+      "productivity": "Analyze my productivity",
+      "suggestTasks": "Suggest tasks",
+      "breakGoal": "Break a goal into steps"
+    },
+    "responses": {
+      "default": "I can help with tasks, goals, and productivity. Tell me what you’re working on.",
+      "productivity": "Share what you completed today and what’s pending, and I’ll suggest a simple plan to improve your productivity.",
+      "tasks": "Tell me your main objective and available time, and I’ll propose a prioritized task list.",
+      "goal": "What’s your goal and deadline? I’ll break it into small, actionable steps."
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "contact": "Contact Us",
+    "description": "A smart platform for managing tasks and goals that helps you achieve peak productivity with advanced AI.",
+    "location": "Bani-Suef, Egypt",
+    "copyright": "© {{year}} MotivAI.",
+    "sections": {
+      "support": "Support",
+      "company": "Company",
+      "legal": "Legal"
+    },
+    "links": {
+      "contact": "Contact us",
+      "about": "About MotivAI",
+      "blog": "Blog",
+      "terms": "Terms & Conditions",
+      "privacy": "Privacy policy"
+    }
+  },
+  "test": {
+    "pageTitle": "App Test Page",
+    "cards": {
+      "basicTests": {
+        "title": "Core functionality tests",
+        "description": "Test authentication and basic functionality"
+      },
+      "api": {
+        "title": "API connection test",
+        "description": "Verify connectivity to the API server"
+      },
+      "ai": {
+        "title": "AI assistant test",
+        "description": "Test AI assistant capabilities"
+      },
+      "buttons": {
+        "title": "Button functionality test",
+        "description": "Test button interactions in the app"
+      },
+      "database": {
+        "title": "Database test",
+        "description": "Test database operations"
+      },
+      "appStatus": {
+        "title": "App status",
+        "description": "Summary of app status and tests"
+      }
+    },
+    "tests": {
+      "login": "Login test",
+      "logout": "Logout test",
+      "buttons": "Buttons test",
+      "database": "Database test"
+    },
+    "status": {
+      "success": "Success",
+      "failure": "Failure"
+    },
+    "actions": {
+      "running": "Running...",
+      "runTests": "Run tests",
+      "testing": "Testing...",
+      "testConnection": "Test connection",
+      "activateAi": "Activate AI assistant",
+      "testButtons": "Test buttons",
+      "testDatabase": "Test database"
+    },
+    "toasts": {
+      "testsSuccessTitle": "Tests passed",
+      "testsFailureTitle": "Some tests failed",
+      "testsSuccessDesc": "All tests passed successfully!",
+      "testsFailureDesc": "Some tests failed. Please review the results.",
+      "errorTitle": "Error",
+      "errorRunningTestsDesc": "An error occurred while running the tests.",
+      "apiSuccessTitle": "Connected",
+      "apiFailureTitle": "Connection failed",
+      "apiSuccessDesc": "Connected to the API server successfully!",
+      "apiFailureDesc": "Failed to connect to the API server. Please check your connection settings.",
+      "errorTestingApiDesc": "An error occurred while testing the API connection.",
+      "aiActivatedTitle": "AI assistant activated",
+      "aiActivatedDesc": "You can now use the AI assistant from the button at the bottom of the screen.",
+      "testSuccessTitle": "Test passed",
+      "testFailureTitle": "Test failed",
+      "buttonsSuccessDesc": "Button functionality tested successfully!",
+      "buttonsFailureDesc": "Button functionality test failed.",
+      "databaseSuccessDesc": "Database operations tested successfully!",
+      "databaseFailureDesc": "Database operations test failed."
+    },
+    "errors": {
+      "runTests": "Error while running tests:",
+      "testApi": "Error while testing API connection:"
+    },
+    "apiStatus": {
+      "connectedTitle": "Connected successfully",
+      "failedTitle": "Connection failed",
+      "connectedDesc": "Connected to the API server successfully. You can now use app features.",
+      "failedDesc": "Failed to connect to the API server. Please check your settings or try again later."
+    },
+    "aiStats": {
+      "messages": "Messages",
+      "productivity": "Productivity analysis",
+      "mood": "Mood analysis",
+      "goals": "Goals analysis",
+      "available": "Available",
+      "notAvailable": "Not available",
+      "goalsCount": "{{count}} goals"
+    },
+    "appStatus": {
+      "auth": {
+        "title": "Authentication",
+        "description": "Login and registration pages are connected to auth services. Users can create accounts and sign in."
+      },
+      "mobile": {
+        "title": "Mobile compatibility",
+        "description": "The UI is optimized for mobile devices. Users can access the app from any device."
+      },
+      "buttonsDb": {
+        "title": "Buttons & database",
+        "description": "Buttons and database operations have been tested to ensure they work correctly. Users can interact with the app smoothly."
+      }
+    }
+  },
+  "errors": {
+    "notFound": "Page Not Found",
+    "notFoundMessage": "The page you're looking for doesn't exist.",
+    "goHome": "Go Home",
+    "serverError": "Server Error",
+    "serverErrorMessage": "Something went wrong. Please try again later.",
+    "networkError": "Network Error",
+    "networkErrorMessage": "Please check your internet connection.",
+    "service": {
+      "serverConnection": "Server connection error",
+      "tasks": {
+        "fetch": "Error fetching tasks",
+        "notFound": "Task not found",
+        "create": "Error creating task",
+        "update": "Error updating task",
+        "delete": "Error deleting task"
+      },
+      "goals": {
+        "fetch": "Error fetching goals",
+        "notFound": "Goal not found",
+        "create": "Error creating goal",
+        "update": "Error updating goal",
+        "delete": "Error deleting goal"
+      },
+      "auth": {
+        "register": "Error during registration",
+        "invalidCredentials": "Email or password is incorrect",
+        "updateProfile": "Error updating profile",
+        "changePassword": "Error changing password"
+      }
+    }
+  },
+  "time": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow",
+    "thisWeek": "This Week",
+    "thisMonth": "This Month",
+    "ago": "ago",
+    "in": "in",
+    "minutes": "minutes",
+    "hours": "hours",
+    "days": "days",
+    "weeks": "weeks",
+    "months": "months"
+  }
+}

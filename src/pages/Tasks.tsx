@@ -47,12 +47,18 @@ const Tasks = () => {
   const { tasks, addTask, updateTask, removeTask, toggleComplete } = useTasks();
   const { t, dir, isRTL, language } = useLanguage();
 
-  const locale = language === "ar" ? "ar-SA" : language === "fr" ? "fr-FR" : "en-US";
+  const locale = language === "ar" ? "ar-SA" : "en-US";
   const formatDate = (isoDate: string) => new Date(isoDate).toLocaleDateString(locale);
 
-  const [filter, setFilter] = useState<"all" | "completed" | "pending">("all");
+  type TaskFilter = "all" | "completed" | "pending";
+  type TaskView = "list" | "board";
+
+  const [filter, setFilter] = useState<TaskFilter>("all");
   const [searchTerm, setSearchTerm] = useState("");
-  const [view, setView] = useState<"list" | "board">("list");
+  const [view, setView] = useState<TaskView>("list");
+
+  const isTaskFilter = (v: string): v is TaskFilter => v === "all" || v === "completed" || v === "pending";
+  const isTaskView = (v: string): v is TaskView => v === "list" || v === "board";
 
   // =========================
   // ✅ Add/Edit Dialog State
@@ -175,8 +181,7 @@ const Tasks = () => {
     setNoteTaskId(task.id);
 
     // If Task has a completionNote field, show it when opening the dialog
-    // @ts-ignore
-    setCompletionNote((task as any).completionNote || "");
+    setCompletionNote(task.completionNote || "");
 
     setIsNoteOpen(true);
   };
@@ -192,7 +197,6 @@ const Tasks = () => {
 
     // Store the note on the task itself (you may want to add completionNote to the Task type in context)
     updateTask(noteTaskId, {
-      // @ts-ignore
       completionNote: completionNote.trim(),
       // If you'd like to store the completion timestamp:
       // completedAt: new Date().toISOString(),
@@ -280,7 +284,12 @@ const Tasks = () => {
             </div>
 
             <div className="hidden sm:flex gap-2 w-full sm:w-auto">
-              <Select value={filter} onValueChange={(v) => setFilter(v as any)}>
+              <Select
+                value={filter}
+                onValueChange={(v) => {
+                  if (isTaskFilter(v)) setFilter(v);
+                }}
+              >
                 <SelectTrigger className="flex-1 sm:w-[170px] h-10">
                   <SelectValue placeholder={t("common.filter")} />
                 </SelectTrigger>
@@ -297,7 +306,9 @@ const Tasks = () => {
         {/* View Tabs */}
         <Tabs
           value={view}
-          onValueChange={(v) => setView(v as any)}
+          onValueChange={(v) => {
+            if (isTaskView(v)) setView(v);
+          }}
           className="w-full"
         >
           <div className="flex justify-end">
@@ -368,12 +379,10 @@ const Tasks = () => {
                           ) : null}
 
                           {/* Show completionNote after completion (if available) */}
-                          {/* @ts-ignore */}
-                          {(task as any).completionNote ? (
+                          {task.completionNote ? (
                             <p className="text-xs text-muted-foreground mt-2">
                               <span className="font-medium">{t("tasks.completionNoteLabel")}:</span>{" "}
-                              {/* @ts-ignore */}
-                              {(task as any).completionNote}
+                              {task.completionNote}
                             </p>
                           ) : null}
 
@@ -478,12 +487,10 @@ const Tasks = () => {
                             </p>
                           ) : null}
 
-                          {/* @ts-ignore */}
-                          {(task as any).completionNote ? (
+                          {task.completionNote ? (
                             <p className="text-xs text-muted-foreground mt-2">
                               <span className="font-medium">{t("tasks.completionNoteLabel")}:</span>{" "}
-                              {/* @ts-ignore */}
-                              {(task as any).completionNote}
+                              {task.completionNote}
                             </p>
                           ) : null}
                         </div>

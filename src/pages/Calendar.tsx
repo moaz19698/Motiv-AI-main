@@ -7,12 +7,33 @@ import { Calendar } from "@/components/ui/calendar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLanguage } from "@/i18n";
 
+type CalendarEventType = "meeting" | "focus" | "learning";
+type CalendarEventSource = "google" | "motivai" | "external";
+
+type CalendarEvent = {
+  id: number;
+  title: string;
+  time: string;
+  date: string;
+  type: CalendarEventType;
+  source: CalendarEventSource;
+  attendees?: number;
+  location?: string;
+  priority?: string;
+  duration?: string;
+  aiOptimized?: boolean;
+  online?: boolean;
+};
+
 const CalendarPage = () => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
-  const [view, setView] = useState<'month' | 'week' | 'day'>('month');
+  type CalendarView = "month" | "week" | "day";
+  const [view, setView] = useState<CalendarView>("month");
   const { t, dir, isRTL, language } = useLanguage();
 
-  const locale = language === 'ar' ? 'ar-SA' : language === 'fr' ? 'fr-FR' : 'en-US';
+  const isCalendarView = (v: string): v is CalendarView => v === "month" || v === "week" || v === "day";
+
+  const locale = language === 'ar' ? 'ar-SA' : 'en-US';
   const formatFullDate = (date: Date) =>
     new Intl.DateTimeFormat(locale, {
       weekday: 'long',
@@ -27,7 +48,7 @@ const CalendarPage = () => {
   const formatMonthDay = (date: Date) =>
     new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(date);
 
-  const events = [
+  const events: CalendarEvent[] = [
     {
       id: 1,
       title: t('calendar.sampleEvents.devTeamMeeting'),
@@ -90,14 +111,14 @@ const CalendarPage = () => {
   const weekEnd = new Date(weekStart);
   weekEnd.setDate(weekStart.getDate() + 6);
 
-  const getEventColor = (event: any) => {
+  const getEventColor = (event: CalendarEvent) => {
     if (event.source === 'motivai') return 'bg-gradient-ai/20 border-primary/40';
     if (event.type === 'meeting') return 'bg-blue-500/20 border-blue-500/40';
     if (event.type === 'learning') return 'bg-purple-500/20 border-purple-500/40';
     return 'bg-muted border-border';
   };
 
-  const getEventIcon = (event: any) => {
+  const getEventIcon = (event: CalendarEvent) => {
     if (event.type === 'meeting') return <Users className="w-3 h-3" />;
     if (event.type === 'focus') return <Brain className="w-3 h-3" />;
     if (event.type === 'learning') return <Video className="w-3 h-3" />;
@@ -252,7 +273,13 @@ const CalendarPage = () => {
 
           {/* Main Calendar View */}
           <div className="lg:col-span-3">
-            <Tabs value={view} onValueChange={(v) => setView(v as any)} className="w-full">
+            <Tabs
+              value={view}
+              onValueChange={(v) => {
+                if (isCalendarView(v)) setView(v);
+              }}
+              className="w-full"
+            >
               <TabsList className="grid w-full max-w-md grid-cols-3">
                 <TabsTrigger value="day">{t('calendar.day')}</TabsTrigger>
                 <TabsTrigger value="week">{t('calendar.week')}</TabsTrigger>

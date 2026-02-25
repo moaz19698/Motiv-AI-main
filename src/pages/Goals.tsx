@@ -48,7 +48,11 @@ const todayISO = () => {
   return `${yyyy}-${mm}-${dd}`;
 };
 
-const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
+const clampISODate = (date: string, min: string, max: string) => {
+  if (date < min) return min;
+  if (date > max) return max;
+  return date;
+};
 
 
 const isDateWithin = (date: string, start: string, end: string) => {
@@ -58,7 +62,7 @@ const isDateWithin = (date: string, start: string, end: string) => {
 
 const Goals = () => {
   const { t, dir, isRTL, language } = useLanguage();
-  const locale = language === "ar" ? "ar-SA" : language === "fr" ? "fr-FR" : "en-US";
+  const locale = language === "ar" ? "ar-SA" : "en-US";
   const formatDate = (isoDate: string) => new Date(isoDate).toLocaleDateString(locale);
 
   const [filter, setFilter] = useState<Filter>("all");
@@ -202,7 +206,7 @@ const Goals = () => {
     setStepGoalId(goal.id);
     resetStepForm();
     // Default date within the goal range
-    setStepDate(clamp(todayISO() as any, goal.startDate as any, goal.endDate as any) as any);
+    setStepDate(clampISODate(todayISO(), goal.startDate, goal.endDate));
     setStepTime("10:00");
     setIsStepDialogOpen(true);
   };

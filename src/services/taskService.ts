@@ -1,6 +1,6 @@
 import axios from "axios";
 import { API_URL, STORAGE_KEYS } from "@/config";
-import { tFromStorage } from "@/i18n/serviceTranslator";
+import { tFromStorage } from "@/i18n";
 
 export type TaskData = {
   _id?: string;

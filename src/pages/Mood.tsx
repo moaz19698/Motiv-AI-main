@@ -15,7 +15,7 @@ const Mood = () => {
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const { t, dir, isRTL, language } = useLanguage();
 
-  const locale = language === 'ar' ? 'ar-SA' : language === 'fr' ? 'fr-FR' : 'en-US';
+  const locale = language === 'ar' ? 'ar-SA' : 'en-US';
   // Aug 1, 2021 is a Sunday; used only to generate localized weekday names.
   const weekDayNamesLong = Array.from({ length: 7 }, (_, i) =>
     new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(new Date(2021, 7, 1 + i))

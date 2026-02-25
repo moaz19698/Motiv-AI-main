@@ -2,7 +2,7 @@ import axios from 'axios';
 import { API_URL, STORAGE_KEYS } from '@/config';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { tFromStorage } from '@/i18n/serviceTranslator';
+import { tFromStorage } from '@/i18n';
 
 // Data types
 export type AssistantMessageType = 'text' | 'suggestion' | 'analysis' | 'motivation';

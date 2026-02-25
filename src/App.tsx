@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Layout from "./components/Layout";
-import AIAssistant from "./components/AIAssistant";
+import ChatbotSheet from "./components/ChatbotSheet";
 
 import Index from "./pages/Index";
 import Dashboard from "./pages/Dashboard";
@@ -36,6 +36,7 @@ const App = () => (
         <AuthProvider>
           <TasksProvider>
             <GoalsProvider>
+              <ChatbotSheet />
               <BrowserRouter>
               <Routes>
                 <Route path="/" element={<Index />} />

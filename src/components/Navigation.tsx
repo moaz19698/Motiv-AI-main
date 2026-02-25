@@ -23,6 +23,7 @@ import {
   UserPlus,
   Globe,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -30,11 +31,12 @@ import BrandLogo from "@/components/BrandLogo";
 import authService from "@/services/authService";
 import { useLanguage, Language, LANGUAGES } from "@/i18n";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import NotificationsPopover from "@/components/NotificationsPopover";
 
 const STORAGE_KEY_SIDEBAR = "motivai_sidebar_expanded";
 
 type NavItem = {
-  icon: any;
+  icon: LucideIcon;
   label: string;
   href: string;
   tooltip: string;
@@ -252,8 +254,11 @@ const Navigation = () => {
 
       {/* Bottom controls */}
       <div className="p-3 space-y-2 border-t border-border/60">
-        {/* ✅ Language Switcher */}
-        <LanguageSwitcher variant="compact" className="w-full justify-center" />
+        {/* ✅ Language + Notifications */}
+        <div className="flex items-center justify-center gap-2">
+          <LanguageSwitcher variant="compact" className="" />
+          <NotificationsPopover />
+        </div>
 
         {/* ✅ Logout above dark mode */}
         {isLoggedIn ? (
